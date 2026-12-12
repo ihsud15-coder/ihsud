@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>투시도 분석 과제 보고서</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --panel: #f8fafc;
+      --border: #dce1e8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-hover: #15803d;
+      --danger: #dc2626;
+      --accent: #0d9488;
+      --accent-light: #f0fdfa;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* 상단 고정 헤더 */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .header-left { display: flex; align-items: center; gap: 16px; }
+    .brand { font-size: 1.2rem; font-weight: 800; color: #0f172a; }
+    .mode-tabs {
+      display: flex;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 10px;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      padding: 9px 15px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
+    .btn-primary { background: var(--primary); color: #ffffff; border: none; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #ffffff; border: none; }
+    .btn-success:hover { background: var(--success-hover); }
+
+    /* 메인 컨테이너 */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 24px 20px 90px;
+    }
+
+    /* 상단 학생 정보 입력 바 */
+    .info-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 24px;
+      margin-bottom: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+    .info-inputs { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    input[type="text"] {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      min-width: 220px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: var(--primary); }
+
+    /* 문제 카드 리스트 */
+    .report-list {
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+    .quiz-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    /* 카드 상단 헤더 */
+    .card-header {
+      background: #ffffff;
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .card-title { font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 10px; color: #0f172a; }
+    .badge-status {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .badge-status.done {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    /* 툴바 영역 (시인성 강화된 큰 버튼과 슬라이더) */
+    .controls-bar {
+      padding: 14px 22px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .group-label {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #334155;
+      margin-right: 4px;
+    }
+
+    /* 투시 선택 & 작도 도구 버튼 */
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #334155;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .pill-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+    .pill-btn.tool-active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+    }
+
+    /* 슬라이더 박스 */
+    .slider-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      background: #ffffff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1.5px solid #cbd5e1;
+    }
+    input[type="range"] {
+      width: 115px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* 밝은 캔버스 작업 영역 */
+    .canvas-wrapper {
+      width: 100%;
+      background: #e9edf2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow-x: auto;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      cursor: crosshair;
+      background: #ffffff;
+      border-radius: 6px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.12);
+    }
+
+    /* 카드 하단 소실점 목록 & 메모 */
+    .card-footer {
+      padding: 14px 22px;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .vp-tags { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .vp-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .vp-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .vp-del {
+      background: none;
+      border: none;
+      color: var(--danger);
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-left: 4px;
+    }
+
+    /* 선생님 일괄 검토 화면 */
+    .review-dropzone {
+      border: 2.5px dashed var(--primary);
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      margin-bottom: 24px;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .review-dropzone:hover { background: var(--primary-light); }
+    .review-student-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .student-chip {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .student-chip.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="brand">📐 투시도 분석 과제 보고서</div>
+    <div class="mode-tabs">
+      <button class="tab-btn active" id="tabStudent" onclick="switchView('student')">✍️ 학생 작성 모드</button>
+      <button class="tab-btn" id="tabReview" onclick="switchView('review')">👨‍🏫 학원 일괄 검토 모드</button>
+    </div>
+  </div>
+
+  <div class="header-right" id="studentHeaderActions">
+    <span id="progressText" style="font-size:0.9rem; font-weight:700; color:#475569; margin-right:6px;">완료: 0 / 0</span>
+    <label class="btn" style="cursor:pointer;">
+      📁 사진 여러 장 추가
+      <input type="file" id="multiImageInput" accept="image/*" multiple style="display:none;" onchange="handleMultiImageUpload(event)" />
+    </label>
+    <button class="btn" onclick="exportProgressBackup()">💾 임시 백업</button>
+    <label class="btn" style="cursor:pointer;">
+      📂 백업 불러오기
+      <input type="file" accept=".json" style="display:none;" onchange="importSingleWork(event)" />
+    </label>
+    <button class="btn btn-success" onclick="submitHomeworkFile()">📥 최종 숙제 제출 저장</button>
+  </div>
+</header>
+
+<!-- 1. 학생 작성 화면 -->
+<div class="container" id="studentView">
+  <div class="info-bar">
+    <div class="info-inputs">
+      <input type="text" id="studentName" placeholder="학생 이름 (예: 홍길동)" oninput="autoSaveLocal()" />
+      <input type="text" id="studentClass" placeholder="반 / 학번 (예: 입시반 A)" oninput="autoSaveLocal()" />
+    </div>
+    <div style="font-size:0.86rem; color:#475569; line-height:1.6;">
+      💡 <b>소실점이 사진 바깥 아주 멀리 있을 때</b>는 <b>[사진 크기(줌)]</b> 슬라이더를 줄여 바깥 여백을 넓히세요.<br>
+      🌐 <b>5점 투시</b> 선택 후 첫 번째 점을 찍으면 중심 직선과 <b>지구본 모양 곡선 그리드</b>가 자동 생성됩니다.
+    </div>
+  </div>
+
+  <div class="report-list" id="reportList"></div>
+</div>
+
+<!-- 2. 선생님 일괄 검토 화면 -->
+<div class="container hidden" id="reviewView">
+  <div class="review-dropzone" onclick="document.getElementById('reviewFilesInput').click()">
+    <h2 style="margin-bottom:8px; color:#0f172a;">📂 학생들이 제출한 숙제 파일(.json)을 한꺼번에 선택하세요</h2>
+    <p style="color:var(--muted); font-size:0.95rem;">여러 명의 파일을 동시에 불러오면 학생별로 전환하며 20장 전체를 쭈르륵 검토할 수 있습니다.</p>
+    <input type="file" id="reviewFilesInput" accept=".json" multiple style="display:none;" onchange="handleReviewFiles(event.target.files)" />
+  </div>
+
+  <div class="review-student-tabs" id="reviewStudentTabs"></div>
+  <div class="report-list" id="reviewReportList"></div>
+</div>
+
+<script>
+  /**
+   * [선생님용 깃허브 이미지 목록 설정]
+   * 깃허브 저장소의 images/ 폴더에 사진 20장을 올린 뒤 아래 배열에 파일 경로를 적어두세요.
+   */
+  const PRESET_IMAGES = [
+    // 예시: "images/01.jpg", "images/02.jpg"
+  ];
+
+  // 밝은 배경과 어두운 원화 모두에서 선명하게 보이는 고대비 색상 팔레트
+  const VP_COLORS = ["#ef4444", "#2563eb", "#16a34a", "#d97706", "#9333ea"];
+
+  let items = [];
+  let reviewedSubmissions = [];
+  let activeReviewIndex = 0;
+
+  window.onload = () => {
+    const saved = localStorage.getItem("perspective_report_v2");
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved);
+        document.getElementById("studentName").value = parsed.studentName || "";
+        document.getElementById("studentClass").value = parsed.studentClass || "";
+        if (parsed.items && parsed.items.length > 0) {
+          items = parsed.items;
+          renderAllCards();
+          return;
+        }
+      } catch (e) {}
+    }
+
+    if (PRESET_IMAGES.length > 0) {
+      PRESET_IMAGES.forEach((src, idx) => {
+        items.push(createEmptyItem(idx + 1, `문제 ${idx + 1}`, src));
+      });
+    } else {
+      items.push(createEmptyItem(1, "문제 1 (우측 상단 [📁 사진 여러 장 추가]로 20장을 한 번에 불러오세요)", ""));
+    }
+    renderAllCards();
+  };
+
+  function createEmptyItem(index, title, imageSrc) {
+    return {
+      id: "item_" + Date.now() + "_" + index + "_" + Math.random().toString(36).slice(2, 6),
+      title: title,
+      image: imageSrc,
+      perspective: null, // 1 | 2 | 3 | 5
+      tool: "vp",        // 'vp' | 'hl'
+      imgScale: 0.72,    // 0.35 ~ 1.0 (작게 줄일수록 바깥 여백이 넓어져 먼 소실점을 찍기 쉬움)
+      globeRadius: 0.75, // 5점 투시 지구본 반지름 배율 (0.4 ~ 1.6)
+      rayOpacity: 0.38,
+      vps: [],           // [{ xRatio, yRatio, color }]
+      hl: null,          // { yRatio, angle }
+      memo: ""
+    };
+  }
+
+  function handleMultiImageUpload(e) {
+    const files = Array.from(e.target.files);
+    if (!files.length) return;
+
+    files.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+
+    if (items.length === 1 && !items[0].image) {
+      items = [];
+    }
+
+    let loadedCount = 0;
+    const startIdx = items.length;
+
+    files.forEach((file, i) => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        items[startIdx + i] = createEmptyItem(
+          startIdx + i + 1,
+          `문제 ${startIdx + i + 1} - ${file.name}`,
+          ev.target.result
+        );
+        loadedCount++;
+        if (loadedCount === files.length) {
+          renderAllCards();
+          autoSaveLocal();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function renderAllCards() {
+    const list = document.getElementById("reportList");
+    list.innerHTML = "";
+
+    items.forEach((item, idx) => {
+      const card = buildQuizCardElement(item, idx, false);
+      list.appendChild(card);
+      initCanvasForItem(item, `canvas_${idx}`, false);
+    });
+
+    updateProgress();
+  }
+
+  function buildQuizCardElement(item, idx, isReadOnly) {
+    const card = document.createElement("div");
+    card.className = "quiz-card";
+    card.id = `card_${idx}`;
+
+    const isDone = item.perspective && item.vps.length > 0 && (item.perspective === 5 || item.hl);
+    const isFivePoint = item.perspective === 5;
+
+    card.innerHTML = `
+      <div class="card-header">
+        <div class="card-title">
+          <span style="color:var(--primary);">#${idx + 1}</span>
+          <span>${item.title}</span>
+          <span class="badge-status ${isDone ? "done" : ""}" id="status_${idx}">
+            ${isDone ? "작도 완료" : "작도 중"}
+          </span>
+        </div>
+        ${!isReadOnly ? `
+        <div style="display:flex; gap:8px;">
+          <label class="pill-btn" style="cursor:pointer;">
+            🖼️ 사진 변경
+            <input type="file" accept="image/*" style="display:none;" onchange="replaceSingleImage(event, ${idx})" />
+          </label>
+          <button class="pill-btn" style="color:var(--danger); border-color:#fecaca;" onclick="resetItemDrawings(${idx})">🗑️ 작도 초기화</button>
+        </div>` : `<div style="font-weight:800; font-size:1rem; color:var(--primary);">${item.perspective ? item.perspective + "점 투시" : "투시 미선택"}</div>`}
+      </div>
+
+      ${!isReadOnly ? `
+      <div class="controls-bar">
+        <!-- 1행: 투시 유형 + 작도 도구 -->
+        <div class="controls-row">
+          <div class="control-group">
+            <span class="group-label">1) 투시 선택:</span>
+            ${[1, 2, 3, 5].map(p => `
+              <button class="pill-btn ${item.perspective === p ? "active" : ""}"
+                      id="persp_${idx}_${p}"
+                      onclick="setPerspective(${idx}, ${p})">${p}점 투시</button>
+            `).join("")}
+          </div>
+
+          <div class="control-group">
+            <span class="group-label">2) 작도 도구:</span>
+            <button class="pill-btn ${item.tool === "vp" ? "tool-active" : ""}"
+                    id="tool_vp_${idx}"
+                    onclick="setItemTool(${idx}, 'vp')">
+              ${isFivePoint ? "🌐 중심 소실점 찍기" : "📍 소실점 찍기"}
+            </button>
+            <button class="pill-btn ${item.tool === "hl" ? "tool-active" : ""}"
+                    id="tool_hl_${idx}"
+                    onclick="setItemTool(${idx}, 'hl')">➖ 지평선 긋기</button>
+          </div>
+        </div>
+
+        <!-- 2행: 사진 크기(줌), 지평선 기울기, 5점투시 지구본 크기, 선 투명도 -->
+        <div class="controls-row">
+          <div class="control-group">
+            <div class="slider-wrap" title="사진을 줄이면 바깥 여백이 넓어져 멀리 있는 소실점도 찍을 수 있습니다.">
+              <span>🔍 사진 크기(여백확보): <b id="zoom_txt_${idx}">${Math.round((item.imgScale || 0.72) * 100)}%</b></span>
+              <input type="range" min="35" max="100" step="5" value="${Math.round((item.imgScale || 0.72) * 100)}"
+                     oninput="changeImgScale(${idx}, this.value)" />
+            </div>
+
+            <div class="slider-wrap">
+              <span>📐 지평선 각도: <b id="ang_txt_${idx}">${item.hl ? item.hl.angle : 0}°</b></span>
+              <input type="range" min="-45" max="45" step="0.5" value="${item.hl ? item.hl.angle : 0}"
+                     oninput="changeHLAngle(${idx}, this.value)" />
+            </div>
+
+            <div class="slider-wrap ${isFivePoint ? "" : "hidden"}" id="globe_ctrl_${idx}">
+              <span>🌐 지구본 크기: <b id="globe_txt_${idx}">${Math.round((item.globeRadius || 0.75) * 100)}%</b></span>
+              <input type="range" min="35" max="170" step="5" value="${Math.round((item.globeRadius || 0.75) * 100)}"
+                     oninput="changeGlobeRadius(${idx}, this.value)" />
+            </div>
+
+            <div class="slider-wrap">
+              <span>선 진하기:</span>
+              <input type="range" min="15" max="90" value="${Math.round(item.rayOpacity * 100)}"
+                     oninput="changeRayOpacity(${idx}, this.value)" />
+            </div>
+          </div>
+        </div>
+      </div>` : ""}
+
+      <div class="canvas-wrapper">
+        <canvas id="${isReadOnly ? "rev_canvas_" + idx : "canvas_" + idx}"></canvas>
+      </div>
+
+      <div class="card-footer">
+        <div class="vp-tags" id="vptags_${idx}"></div>
+        <input type="text" placeholder="학생 메모 (소실점 위치나 투시 특징 메모)"
+               value="${item.memo || ""}"
+               ${isReadOnly ? "readonly" : `oninput="items[${idx}].memo = this.value; autoSaveLocal();"`}
+               style="min-width:300px; padding:8px 12px; font-size:0.86rem;" />
+      </div>
+    `;
+
+    return card;
+  }
+
+  // 캔버스 영역 크기 및 이미지 배치 계산 (사진 축소 시 바깥 여백이 넓어지는 구조)
+  function computeLayout(canvas, img, item) {
+    // 고정된 넉넉한 작업 도화지 크기 (세로 긴 그림도 여백 확보 가능)
+    const stageW = 1140;
+    const aspect = img ? (img.height / img.width) : 0.65;
+    // 기본 기준 높이를 잡고, 세로가 길면 도화지도 비례해서 충분히 확보
+    const baseImgW = 860;
+    const baseImgH = Math.min(960, Math.round(baseImgW * aspect));
+    const stageH = Math.max(660, baseImgH + 260);
+
+    canvas.width = stageW;
+    canvas.height = stageH;
+
+    const scale = item.imgScale || 0.72;
+    let drawW = Math.round(baseImgW * scale);
+    let drawH = Math.round(drawW * aspect);
+
+    // 세로가 너무 길 경우 도화지 높이 안에 여백을 두고 들어가도록 보정
+    if (drawH > stageH * scale) {
+      drawH = Math.round(stageH * scale);
+      drawW = Math.round(drawH / aspect);
+    }
+
+    const offsetX = Math.round((stageW - drawW) / 2);
+    const offsetY = Math.round((stageH - drawH) / 2);
+
+    return { x: offsetX, y: offsetY, w: drawW, h: drawH };
+  }
+
+  function initCanvasForItem(item, canvasId, isReadOnly) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    if (!item.image) {
+      const r = computeLayout(canvas, null, item);
+      item._imgRect = r;
+      renderCanvas(canvas, ctx, null, r, item);
+      return;
+    }
+
+    const img = new Image();
+    img.onload = () => {
+      const r = computeLayout(canvas, img, item);
+      item._imgObj = img;
+      item._imgRect = r;
+
+      renderCanvas(canvas, ctx, img, r, item);
+      if (!isReadOnly) {
+        updateVPTags(item, canvasId.split("_")[1]);
+        bindCanvasEvents(canvas, item, parseInt(canvasId.split("_")[1], 10));
+      }
+    };
+    img.src = item.image;
+  }
+
+  function bindCanvasEvents(canvas, item, idx) {
+    let draggingIdx = -1;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (canvas.width / rect.width),
+        y: (e.clientY - rect.top) * (canvas.height / rect.height)
+      };
+    }
+
+    canvas.onmousedown = (e) => {
+      if (!item._imgRect) return;
+      const pos = getPos(e);
+      const r = item._imgRect;
+
+      // 기존 찍힌 소실점 드래그 이동 확인
+      for (let i = 0; i < item.vps.length; i++) {
+        const vx = r.x + item.vps[i].xRatio * r.w;
+        const vy = r.y + item.vps[i].yRatio * r.h;
+        if (Math.hypot(vx - pos.x, vy - pos.y) < 18) {
+          draggingIdx = i;
+          return;
+        }
+      }
+
+      if (item.tool === "vp") {
+        if (!item.perspective) {
+          alert("먼저 상단에서 [1점 / 2점 / 3점 / 5점 투시] 중 하나를 선택해주세요!");
+          return;
+        }
+
+        // 5점 투시는 첫 번째 점(중심점)만 찍으면 나머지 4방향 곡선 지구본이 자동 생성됨
+        const maxVP = item.perspective === 5 ? 1 : item.perspective;
+        if (item.vps.length >= maxVP) {
+          if (item.perspective === 5) {
+            // 5점 투시에서는 새로 클릭한 위치로 중심 소실점을 바로 이동
+            item.vps[0].xRatio = Number(((pos.x - r.x) / r.w).toFixed(4));
+            item.vps[0].yRatio = Number(((pos.y - r.y) / r.h).toFixed(4));
+            // 지평선 높이도 중심 소실점 높이에 자동 동기화
+            item.hl = {
+              yRatio: item.vps[0].yRatio,
+              angle: item.hl ? item.hl.angle : 0
+            };
+          } else {
+            alert(`${item.perspective}점 투시는 소실점을 최대 ${maxVP}개까지만 찍을 수 있습니다.\n기존 점을 드래그해 이동하거나 삭제 후 다시 찍어주세요.`);
+            return;
+          }
+        } else {
+          const xRatio = Number(((pos.x - r.x) / r.w).toFixed(4));
+          const yRatio = Number(((pos.y - r.y) / r.h).toFixed(4));
+          item.vps.push({
+            xRatio,
+            yRatio,
+            color: VP_COLORS[item.vps.length % VP_COLORS.length]
+          });
+          // 5점 투시 첫 점 클릭 시 지평선 높이도 해당 높이에 자동 맞춤
+          if (item.perspective === 5) {
+            item.hl = { yRatio, angle: item.hl ? item.hl.angle : 0 };
+          }
+        }
+
+        redrawItem(idx);
+        updateVPTags(item, idx);
+        updateProgress();
+        autoSaveLocal();
+      } else if (item.tool === "hl") {
+        const prevAngle = item.hl ? item.hl.angle : 0;
+        item.hl = {
+          yRatio: Number(((pos.y - r.y) / r.h).toFixed(4)),
+          angle: prevAngle
+        };
+        redrawItem(idx);
+        updateProgress();
+        autoSaveLocal();
+      }
+    };
+
+    canvas.onmousemove = (e) => {
+      if (draggingIdx === -1 || !item._imgRect) return;
+      const pos = getPos(e);
+      const r = item._imgRect;
+      item.vps[draggingIdx].xRatio = Number(((pos.x - r.x) / r.w).toFixed(4));
+      item.vps[draggingIdx].yRatio = Number(((pos.y - r.y) / r.h).toFixed(4));
+
+      // 5점 투시 중심점을 드래그할 때 지평선 높이도 함께 따라감
+      if (item.perspective === 5 && draggingIdx === 0 && item.hl) {
+        item.hl.yRatio = item.vps[0].yRatio;
+      }
+      redrawItem(idx);
+    };
+
+    window.addEventListener("mouseup", () => {
+      if (draggingIdx !== -1) {
+        draggingIdx = -1;
+        updateVPTags(item, idx);
+        autoSaveLocal();
+      }
+    });
+  }
+
+  function redrawItem(idx) {
+    const item = items[idx];
+    const canvas = document.getElementById(`canvas_${idx}`);
+    if (!canvas) return;
+    const r = computeLayout(canvas, item._imgObj, item);
+    item._imgRect = r;
+    renderCanvas(canvas, canvas.getContext("2d"), item._imgObj, r, item);
+  }
+
+  // 핵심 렌더링 엔진 (밝은 배경 + 1/2점 직교선 + 5점 지구본 어안 곡선)
+  function renderCanvas(canvas, ctx, img, r, item) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // 1. 밝은 흰색/아이보리 작업 도화지 배경
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    // 바깥 여백 안내 그리드 (연한 모눈)
+    ctx.strokeStyle = "#f1f5f9";
+    ctx.lineWidth = 1;
+    for (let gx = 0; gx < canvas.width; gx += 40) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke();
+    }
+    for (let gy = 0; gy < canvas.height; gy += 40) {
+      ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke();
+    }
+
+    // 2. 원본 사진 그리기
+    if (img) {
+      ctx.save();
+      ctx.shadowColor = "rgba(15, 23, 42, 0.16)";
+      ctx.shadowBlur = 14;
+      ctx.drawImage(img, r.x, r.y, r.w, r.h);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(r.x, r.y, r.w, r.h);
+      ctx.fillStyle = "#64748b";
+      ctx.font = "bold 16px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("우측 상단 [📁 사진 여러 장 추가] 버튼을 눌러 배경 사진을 불러오세요.", canvas.width / 2, canvas.height / 2);
+    }
+
+    // 사진 외곽선 테두리
+    ctx.strokeStyle = "#94a3b8";
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(r.x, r.y, r.w, r.h);
+
+    const hlAngleDeg = item.hl ? item.hl.angle : 0;
+    const hlAngleRad = (hlAngleDeg * Math.PI) / 180;
+    const maxLen = Math.hypot(canvas.width, canvas.height) * 1.6;
+
+    // 3. [1점 / 2점 투시] 지평선과 90도 각도 맞춘 직교 보조선
+    if (item.perspective === 1 || item.perspective === 2) {
+      ctx.save();
+      ctx.strokeStyle = "#0d9488";
+      ctx.globalAlpha = Math.min(0.45, item.rayOpacity * 0.85);
+      ctx.lineWidth = 1.1;
+
+      const centerX = canvas.width / 2;
+      const centerY = item.hl ? (r.y + item.hl.yRatio * r.h) : (canvas.height / 2);
+      ctx.translate(centerX, centerY);
+      ctx.rotate(hlAngleRad);
+
+      const step = 65;
+      // 세로 수직선 (1점, 2점 공통)
+      for (let x = -maxLen; x <= maxLen; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, -maxLen);
+        ctx.lineTo(x, maxLen);
+        ctx.stroke();
+      }
+      // 가로 수평선 (1점 투시 전용)
+      if (item.perspective === 1) {
+        for (let y = -maxLen; y <= maxLen; y += step) {
+          ctx.beginPath();
+          ctx.moveTo(-maxLen, y);
+          ctx.lineTo(maxLen, y);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    // 4. [5점 투시 전용] 중심 소실점(직선 십자) + 4방향 곡선 지구본(어안) 그리드
+    if (item.perspective === 5 && item.vps && item.vps.length > 0) {
+      const centerVP = item.vps[0];
+      const cx = r.x + centerVP.xRatio * r.w;
+      const cy = r.y + centerVP.yRatio * r.h;
+      const baseDiag = Math.hypot(r.w, r.h) * 0.65;
+      const R = baseDiag * (item.globeRadius || 0.75); // 지구본 반지름
+
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(hlAngleRad);
+
+      // 4-1. 중심을 지나는 수직·수평 직선 축 (처음 찍은 점의 높이와 수직 중심선)
+      ctx.strokeStyle = "#0d9488";
+      ctx.globalAlpha = Math.min(0.95, item.rayOpacity + 0.35);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(-R * 1.15, 0);
+      ctx.lineTo(R * 1.15, 0);
+      ctx.moveTo(0, -R * 1.15);
+      ctx.lineTo(0, R * 1.15);
+      ctx.stroke();
+
+      // 4-2. 지구본 외곽 원 (상·하·좌·우 4개 극점 소실점을 잇는 구면 경계)
+      ctx.strokeStyle = "#9333ea";
+      ctx.globalAlpha = Math.min(0.85, item.rayOpacity + 0.25);
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(0, 0, R, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // 4-3. 상·하 소실점(0, ±R)으로 휘어 모이는 세로 경도 곡선들
+      ctx.strokeStyle = "#2563eb";
+      ctx.globalAlpha = item.rayOpacity;
+      ctx.lineWidth = 1.4;
+      const curveSteps = [-0.85, -0.65, -0.45, -0.25, 0.25, 0.45, 0.65, 0.85];
+      curveSteps.forEach(t => {
+        const midX = t * R;
+        // 세 점 (0, -R), (midX, 0), (0, +R)을 지나는 원호(Arc) 계산
+        const circleCenterX = (midX * midX - R * R) / (2 * midX);
+        const arcRadius = Math.abs(midX - circleCenterX);
+        const startAng = Math.atan2(-R, -circleCenterX);
+        const endAng = Math.atan2(R, -circleCenterX);
+        ctx.beginPath();
+        ctx.arc(circleCenterX, 0, arcRadius, startAng, endAng, midX > 0);
+        ctx.stroke();
+      });
+
+      // 4-4. 좌·우 소실점(±R, 0)으로 휘어 모이는 가로 위도 곡선들
+      ctx.strokeStyle = "#ef4444";
+      curveSteps.forEach(t => {
+        const midY = t * R;
+        // 세 점 (-R, 0), (0, midY), (+R, 0)을 지나는 원호(Arc) 계산
+        const circleCenterY = (midY * midY - R * R) / (2 * midY);
+        const arcRadius = Math.abs(midY - circleCenterY);
+        const startAng = Math.atan2(-circleCenterY, -R);
+        const endAng = Math.atan2(-circleCenterY, R);
+        ctx.beginPath();
+        ctx.arc(0, circleCenterY, arcRadius, startAng, endAng, midY < 0);
+        ctx.stroke();
+      });
+
+      // 4-5. 외곽 4개 극점 소실점(상/하/좌/우) 자동 마커 표시
+      const poles = [
+        { x: 0, y: -R, label: "상단 VP" },
+        { x: 0, y: R, label: "하단 VP" },
+        { x: -R, y: 0, label: "좌측 VP" },
+        { x: R, y: 0, label: "우측 VP" }
+      ];
+      ctx.globalAlpha = 0.95;
+      poles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+        ctx.fillStyle = "#9333ea";
+        ctx.fill();
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#6b21a8";
+        ctx.font = "bold 12px sans-serif";
+        ctx.fillText(p.label, p.x + 8, p.y - 6);
+      });
+
+      ctx.restore();
+    }
+
+    // 5. 지평선 (HL) 그리기 (1, 2, 3점 투시일 때 표시, 5점 투시는 중심 직선이 지평선 역할)
+    if (item.hl && item.perspective !== 5) {
+      const hy = r.y + item.hl.yRatio * r.h;
+      ctx.save();
+      ctx.translate(canvas.width / 2, hy);
+      ctx.rotate(hlAngleRad);
+
+      ctx.beginPath();
+      ctx.moveTo(-maxLen, 0);
+      ctx.lineTo(maxLen, 0);
+      ctx.strokeStyle = "#0d9488";
+      ctx.lineWidth = 2.8;
+      ctx.setLineDash([12, 6]);
+      ctx.stroke();
+
+      // 텍스트 가독성을 위한 흰색 배경 라벨
+      ctx.setLineDash([]);
+      const labelTxt = `지평선 (HL / ${hlAngleDeg}°)`;
+      ctx.font = "bold 13px sans-serif";
+      const tw = ctx.measureText(labelTxt).width;
+      ctx.fillStyle = "rgba(255,255,255,0.9)";
+      ctx.fillRect(-r.w / 2 + 8, -24, tw + 10, 20);
+      ctx.fillStyle = "#0f766e";
+      ctx.fillText(labelTxt, -r.w / 2 + 13, -9);
+      ctx.restore();
+    }
+
+    // 6. 소실점(VP) 마커 및 (1·2·3점 투시용) 직선 방사형 보조선
+    const rayCount = 36;
+    (item.vps || []).forEach((vp, i) => {
+      const vx = r.x + vp.xRatio * r.w;
+      const vy = r.y + vp.yRatio * r.h;
+
+      // 5점 투시가 아닐 때만 직선 방사형 보조선 출력
+      if (item.perspective !== 5) {
+        ctx.save();
+        ctx.strokeStyle = vp.color;
+        ctx.globalAlpha = item.rayOpacity;
+        ctx.lineWidth = 1.3;
+
+        for (let k = 0; k < rayCount; k++) {
+          const theta = (k * 2 * Math.PI) / rayCount;
+          ctx.beginPath();
+          ctx.moveTo(vx, vy);
+          ctx.lineTo(vx + Math.cos(theta) * maxLen, vy + Math.sin(theta) * maxLen);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      // 소실점 마커 (시인성 좋은 큰 원 + 흰 테두리)
+      ctx.beginPath();
+      ctx.arc(vx, vy, 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = vp.color;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      // 라벨 배경 박스
+      const vpLabel = item.perspective === 5 ? "중심 VP (높이)" : `VP${i + 1}`;
+      ctx.font = "bold 13px sans-serif";
+      const lw = ctx.measureText(vpLabel).width;
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillRect(vx + 10, vy - 22, lw + 8, 19);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillText(vpLabel, vx + 14, vy - 8);
+    });
+  }
+
+  // 문항별 컨트롤 조작 함수
+  function setPerspective(idx, p) {
+    const item = items[idx];
+    item.perspective = p;
+
+    // 5점 투시로 바꿀 경우 기존 점이 여러 개면 첫 번째 점만 남김
+    const maxAllowed = p === 5 ? 1 : p;
+    if (item.vps.length > maxAllowed) {
+      item.vps = item.vps.slice(0, maxAllowed);
+    }
+
+    [1, 2, 3, 5].forEach(num => {
+      const btn = document.getElementById(`persp_${idx}_${num}`);
+      if (btn) btn.classList.toggle("active", num === p);
+    });
+
+    // 지구본 크기 조절 슬라이더 표시 토글
+    const globeCtrl = document.getElementById(`globe_ctrl_${idx}`);
+    if (globeCtrl) globeCtrl.classList.toggle("hidden", p !== 5);
+
+    const toolVpBtn = document.getElementById(`tool_vp_${idx}`);
+    if (toolVpBtn) toolVpBtn.innerText = p === 5 ? "🌐 중심 소실점 찍기" : "📍 소실점 찍기";
+
+    updateVPTags(item, idx);
+    redrawItem(idx);
+    updateProgress();
+    autoSaveLocal();
+  }
+
+  function setItemTool(idx, tool) {
+    items[idx].tool = tool;
+    document.getElementById(`tool_vp_${idx}`).classList.toggle("tool-active", tool === "vp");
+    document.getElementById(`tool_hl_${idx}`).classList.toggle("tool-active", tool === "hl");
+  }
+
+  function changeImgScale(idx, val) {
+    items[idx].imgScale = val / 100;
+    document.getElementById(`zoom_txt_${idx}`).innerText = val + "%";
+    redrawItem(idx);
+    autoSaveLocal();
+  }
+
+  function changeGlobeRadius(idx, val) {
+    items[idx].globeRadius = val / 100;
+    document.getElementById(`globe_txt_${idx}`).innerText = val + "%";
+    redrawItem(idx);
+    autoSaveLocal();
+  }
+
+  function changeHLAngle(idx, val) {
+    const item = items[idx];
+    if (!item.hl) {
+      item.hl = { yRatio: 0.5, angle: parseFloat(val) };
+    } else {
+      item.hl.angle = parseFloat(val);
+    }
+    document.getElementById(`ang_txt_${idx}`).innerText = val + "°";
+    redrawItem(idx);
+    updateProgress();
+    autoSaveLocal();
+  }
+
+  function changeRayOpacity(idx, val) {
+    items[idx].rayOpacity = val / 100;
+    redrawItem(idx);
+  }
+
+  function removeVP(idx, vpIdx) {
+    items[idx].vps.splice(vpIdx, 1);
+    updateVPTags(items[idx], idx);
+    redrawItem(idx);
+    updateProgress();
+    autoSaveLocal();
+  }
+
+  function updateVPTags(item, idx) {
+    const container = document.getElementById(`vptags_${idx}`);
+    if (!container) return;
+    if (!item.vps.length) {
+      container.innerHTML = `<span style="font-size:0.84rem; color:var(--muted);">찍힌 소실점이 없습니다.</span>`;
+      return;
+    }
+    container.innerHTML = item.vps.map((vp, i) => `
+      <span class="vp-chip">
+        <span class="vp-dot" style="background:${vp.color}"></span>
+        ${item.perspective === 5 ? "중심 VP" : "VP" + (i + 1)} (${Math.round(vp.xRatio * 100)}%, ${Math.round(vp.yRatio * 100)}%)
+        <button class="vp-del" onclick="removeVP(${idx}, ${i})">✕</button>
+      </span>
+    `).join("");
+  }
+
+  function resetItemDrawings(idx) {
+    items[idx].vps = [];
+    items[idx].hl = null;
+    items[idx].perspective = null;
+    [1, 2, 3, 5].forEach(num => {
+      const btn = document.getElementById(`persp_${idx}_${num}`);
+      if (btn) btn.classList.remove("active");
+    });
+    const globeCtrl = document.getElementById(`globe_ctrl_${idx}`);
+    if (globeCtrl) globeCtrl.classList.add("hidden");
+    updateVPTags(items[idx], idx);
+    redrawItem(idx);
+    updateProgress();
+    autoSaveLocal();
+  }
+
+  function replaceSingleImage(e, idx) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      items[idx].image = ev.target.result;
+      items[idx].title = `문제 ${idx + 1} - ${file.name}`;
+      renderAllCards();
+      autoSaveLocal();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function updateProgress() {
+    let doneCount = 0;
+    items.forEach((item, idx) => {
+      const isDone = item.perspective && item.vps.length > 0 && (item.perspective === 5 || item.hl);
+      if (isDone) doneCount++;
+      const badge = document.getElementById(`status_${idx}`);
+      if (badge) {
+        badge.className = "badge-status" + (isDone ? " done" : "");
+        badge.innerText = isDone ? "작도 완료" : "작도 중";
+      }
+    });
+    document.getElementById("progressText").innerText = `완료: ${doneCount} / ${items.length}`;
+  }
+
+  function autoSaveLocal() {
+    try {
+      const cleanItems = items.map(({ _imgObj, _imgRect, ...rest }) => rest);
+      const payload = {
+        studentName: document.getElementById("studentName").value,
+        studentClass: document.getElementById("studentClass").value,
+        items: cleanItems
+      };
+      localStorage.setItem("perspective_report_v2", JSON.stringify(payload));
+    } catch (e) {}
+  }
+
+  function exportProgressBackup() {
+    const cleanItems = items.map(({ _imgObj, _imgRect, ...rest }) => rest);
+    const payload = {
+      type: "perspective_backup",
+      savedAt: new Date().toISOString(),
+      studentName: document.getElementById("studentName").value.trim(),
+      studentClass: document.getElementById("studentClass").value.trim(),
+      items: cleanItems
+    };
+    downloadJSON(payload, `투시도작업백업_${payload.studentName || "미입력"}.json`);
+  }
+
+  function submitHomeworkFile() {
+    const name = document.getElementById("studentName").value.trim();
+    const cls = document.getElementById("studentClass").value.trim();
+    if (!name) {
+      alert("상단에 학생 이름을 먼저 입력해주세요!");
+      document.getElementById("studentName").focus();
+      return;
+    }
+
+    const cleanItems = items.map(({ _imgObj, _imgRect, ...rest }) => rest);
+    const payload = {
+      type: "perspective_submission",
+      submittedAt: new Date().toLocaleString("ko-KR"),
+      studentName: name,
+      studentClass: cls,
+      items: cleanItems
+    };
+    downloadJSON(payload, `투시도과제제출_${cls ? cls + "_" : ""}${name}.json`);
+  }
+
+  function downloadJSON(obj, filename) {
+    const blob = new Blob([JSON.stringify(obj)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+  }
+
+  function importSingleWork(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      try {
+        const data = JSON.parse(ev.target.result);
+        if (data.items) {
+          document.getElementById("studentName").value = data.studentName || "";
+          document.getElementById("studentClass").value = data.studentClass || "";
+          items = data.items;
+          renderAllCards();
+          alert(`총 ${items.length}장의 작업 내역을 불러왔습니다.`);
+        }
+      } catch (err) {
+        alert("올바른 작업 파일이 아닙니다.");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function switchView(mode) {
+    document.getElementById("tabStudent").classList.toggle("active", mode === "student");
+    document.getElementById("tabReview").classList.toggle("active", mode === "review");
+    document.getElementById("studentView").classList.toggle("hidden", mode !== "student");
+    document.getElementById("studentHeaderActions").classList.toggle("hidden", mode !== "student");
+    document.getElementById("reviewView").classList.toggle("hidden", mode !== "review");
+  }
+
+  function handleReviewFiles(fileList) {
+    const files = Array.from(fileList);
+    if (!files.length) return;
+
+    reviewedSubmissions = [];
+    let count = 0;
+
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.items) {
+            reviewedSubmissions.push(data);
+          }
+        } catch (e) {}
+        count++;
+        if (count === files.length && reviewedSubmissions.length > 0) {
+          renderReviewTabs();
+          selectReviewStudent(0);
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  function renderReviewTabs() {
+    const tabs = document.getElementById("reviewStudentTabs");
+    tabs.innerHTML = reviewedSubmissions.map((sub, i) => `
+      <button class="student-chip ${i === activeReviewIndex ? "active" : ""}" onclick="selectReviewStudent(${i})">
+        👤 ${sub.studentClass ? `[${sub.studentClass}] ` : ""}${sub.studentName || "이름없음"} (${sub.items.length}장)
+      </button>
+    `).join("");
+  }
+
+  function selectReviewStudent(index) {
+    activeReviewIndex = index;
+    renderReviewTabs();
+
+    const sub = reviewedSubmissions[index];
+    const container = document.getElementById("reviewReportList");
+    container.innerHTML = "";
+
+    sub.items.forEach((item, idx) => {
+      const card = buildQuizCardElement(item, idx, true);
+      container.appendChild(card);
+      initCanvasForItem(item, `rev_canvas_${idx}`, true);
+    });
+  }
+</script>
+</body>
+</html>
