@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>상인 인트로 만화학원 | 포트폴리오 학생 정기 보고서</title>
+<style>
+  :root {
+    --blue: #0068b7;
+    --blue-light: #eef6fc;
+    --pink: #e6007e;
+    --pink-light: #fdf0f7;
+    --orange: #ef7d1a;
+    --ink: #222933;
+    --muted: #66727f;
+    --line: #d4dce4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: #e9eef3;
+    color: var(--ink);
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    font-size: 11.5px;
+    line-height: 1.45;
+  }
+
+  /* 상단 툴바 (인쇄 시 숨김) */
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 8px 12px;
+    background: #ffffff;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .toolbar .group {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #f3f6f9;
+    padding: 3px;
+    border-radius: 6px;
+  }
+  .toolbar select {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 11.2px;
+    font-weight: 700;
+    color: var(--ink);
+    background: #fff;
+  }
+  #studentSelect { min-width: 120px; }
+  #roundSelect { min-width: 85px; }
+  .toolbar .preset-btn,
+  .toolbar .tool-btn {
+    border: 0;
+    border-radius: 5px;
+    padding: 5px 8px;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    font-size: 10.8px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .toolbar .preset-btn.active {
+    background: #fff;
+    color: var(--blue);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .toolbar .tool-btn {
+    background: #eef2f6;
+    color: var(--ink);
+  }
+  .toolbar .tool-btn:hover { background: #dfe6ee; }
+  .toolbar .tool-btn.danger { color: #b42318; background: #fef3f2; }
+  .toolbar .print-btn {
+    border: 0;
+    border-radius: 6px;
+    padding: 6px 13px;
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    font-size: 11.2px;
+    cursor: pointer;
+  }
+  .toolbar .print-btn:hover { background: #005494; }
+  .save-status {
+    font-size: 10.5px;
+    color: var(--blue);
+    font-weight: 700;
+    padding: 0 4px;
+  }
+
+  /* A4 페이지 */
+  .page {
+    width: 210mm;
+    height: 297mm;
+    margin: 18px auto;
+    padding: 10.5mm 13mm 9.5mm;
+    background: #ffffff;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+  .top-stripe {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--blue) 0%, var(--blue) 68%, var(--pink) 68%, var(--pink) 100%);
+  }
+
+  /* 헤더 */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 7px;
+    margin-bottom: 7px;
+    border-bottom: 2.5px solid var(--blue);
+  }
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .logo-box {
+    width: 50mm;
+    height: 22mm;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .logo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .logo-placeholder {
+    font-size: 9px;
+    color: var(--muted);
+    text-align: center;
+    border: 1px dashed #b8c4d0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+  }
+  .title-block .eyebrow {
+    display: inline-block;
+    background: var(--pink);
+    color: #fff;
+    font-size: 8.3px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-bottom: 3px;
+  }
+  .title-block h1 {
+    font-size: 19.5px;
+    margin: 0;
+    color: var(--blue);
+    letter-spacing: -0.4px;
+  }
+  .title-block .sub {
+    color: var(--muted);
+    font-size: 9.2px;
+    margin-top: 2px;
+  }
+  .period {
+    text-align: right;
+    font-size: 9.4px;
+    color: var(--muted);
+    line-height: 1.75;
+    white-space: nowrap;
+  }
+  .period span[contenteditable] {
+    color: var(--ink);
+    font-weight: 600;
+    border-bottom: 1px solid #c5cfd8;
+    padding: 0 3px;
+  }
+  .round-badge {
+    display: inline-block;
+    background: var(--blue-light);
+    color: var(--blue);
+    border: 1px solid #bdd7ee;
+    border-radius: 4px;
+    padding: 0 6px;
+    font-weight: 800;
+    font-size: 9.2px;
+  }
+
+  /* 학생 정보 바 */
+  .meta {
+    display: grid;
+    grid-template-columns: 0.95fr 0.55fr 1.5fr;
+    gap: 12px;
+    background: var(--blue-light);
+    border: 1px solid #cde0f0;
+    border-radius: 6px;
+    padding: 5.5px 12px;
+    margin-bottom: 7px;
+  }
+  .linefield {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .linefield b { font-size: 10.5px; color: var(--blue); }
+  .linefield .val {
+    flex: 1;
+    min-height: 16px;
+    border-bottom: 1px solid #9ab8d4;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 0 3px;
+  }
+
+  /* 섹션 */
+  .section {
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 6.5px 10px 7.5px;
+    margin-bottom: 6.5px;
+    background: #fff;
+  }
+  .section.highlight { border: 1.5px solid var(--blue); }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 5px;
+  }
+  .num {
+    min-width: 20px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 4px;
+    background: var(--blue);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+  .num.pink { background: var(--pink); }
+  h2 { font-size: 11.8px; margin: 0; color: var(--ink); }
+  .hint { margin-left: auto; color: #84919e; font-size: 8.8px; }
+
+  /* 01. 작품 비교 */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 20px 1fr;
+    align-items: stretch;
+    gap: 6px;
+  }
+  .compare-card {
+    border: 1px solid #d7e0e8;
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: #fafcff;
+  }
+  .compare-card.after {
+    border-color: var(--pink);
+    background: #fffafe;
+  }
+  .compare-head {
+    padding: 4px 8px;
+    font-size: 9.8px;
+    font-weight: 800;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #eef4fa;
+    color: var(--blue);
+  }
+  .compare-card.after .compare-head {
+    background: var(--pink-light);
+    color: var(--pink);
+  }
+  .compare-head .date-input {
+    font-weight: 600;
+    font-size: 8.8px;
+    color: var(--muted);
+    min-width: 60px;
+    text-align: right;
+  }
+  .photo-slot {
+    height: 70mm;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #8a97a4;
+    font-size: 9.5px;
+    cursor: pointer;
+    overflow: hidden;
+    background: #ffffff;
+    border-bottom: 1px dashed #d5dde5;
+  }
+  .photo-slot:hover { background: #f4f8fc; }
+  .photo-slot img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .badge-upload {
+    display: inline-block;
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 12px;
+    background: #eef2f6;
+    color: #5c6875;
+    font-size: 8.5px;
+    font-weight: 700;
+  }
+  .compare-caption {
+    padding: 4.5px 8px;
+    font-size: 9.8px;
+    min-height: 28px;
+    background: #fff;
+  }
+  .compare-caption b { color: var(--blue); font-size: 9px; }
+  .compare-card.after .compare-caption b { color: var(--pink); }
+  .arrow-col {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--pink);
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  /* 02. 현재 작업 관찰 및 지도 방향 */
+  .obs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9.8px;
+  }
+  .obs-table th, .obs-table td {
+    border: 1px solid #d9e1e8;
+    padding: 4px 7px;
+    vertical-align: middle;
+  }
+  .obs-table th {
+    background: var(--blue-light);
+    color: var(--blue);
+    font-weight: 700;
+    text-align: left;
+  }
+  .obs-table th.col-cat { width: 23%; }
+  .obs-table th.col-obs { width: 41%; }
+  .obs-table th.col-dir { width: 36%; }
+  .obs-table td.cat {
+    font-weight: 700;
+    background: #f8fafc;
+    color: var(--ink);
+  }
+  .obs-table td.editable {
+    min-height: 21px;
+    color: #2f3842;
+  }
+
+  /* 03 & 04 */
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .box-soft {
+    background: #f8fbfe;
+    border: 1px solid #dbe7f3;
+    border-radius: 5px;
+    padding: 5.5px 8px;
+  }
+  .box-soft.pink {
+    background: #fff9fc;
+    border-color: #f3d2e4;
+  }
+  .q {
+    font-size: 9.8px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 2px;
+  }
+  .q.pink { color: var(--pink); }
+  .write {
+    min-height: 34px;
+    border-bottom: 1px solid #cfd8e1;
+    padding: 2px 3px;
+    font-size: 10.2px;
+  }
+  .write.deep { min-height: 44px; }
+
+  /* 하단 안내 및 푸터 */
+  .note {
+    margin-top: auto;
+    padding: 6px 10px;
+    background: #f4f6f9;
+    border-left: 3px solid var(--orange);
+    color: #4f5b67;
+    font-size: 9px;
+    line-height: 1.45;
+    border-radius: 0 4px 4px 0;
+  }
+  footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 6px;
+    padding-top: 5px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 9.3px;
+  }
+  footer b { color: var(--blue); }
+
+  input[type="file"] { display: none; }
+  [contenteditable="true"]:focus {
+    outline: 1.5px dashed var(--pink);
+    outline-offset: 1px;
+    background: #fffdfd;
+  }
+
+  @page { size: A4; margin: 0; }
+  @media print {
+    body {
+      background: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .toolbar { display: none; }
+    .page {
+      margin: 0;
+      width: 210mm;
+      height: 297mm;
+      box-shadow: none;
+    }
+    .badge-upload { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="group">
+    <select id="studentSelect" onchange="switchStudent(this.value)" aria-label="학생 선택"></select>
+    <button type="button" class="tool-btn" onclick="addStudent()">+ 학생</button>
+    <button type="button" class="tool-btn danger" onclick="deleteCurrentStudent()">삭제</button>
+  </div>
+
+  <div class="group">
+    <select id="roundSelect" onchange="switchRound(this.value)" aria-label="회차 선택"></select>
+    <button type="button" class="tool-btn" onclick="addRound()">+ 회차 추가</button>
+    <button type="button" class="tool-btn" onclick="saveCurrent()">저장</button>
+  </div>
+
+  <div class="group" role="group" aria-label="전공 프리셋">
+    <button type="button" class="preset-btn active" data-track="animation" onclick="applyTrack('animation', this, true)">애니메이션전공</button>
+    <button type="button" class="preset-btn" data-track="game" onclick="applyTrack('game', this, true)">게임전공</button>
+    <button type="button" class="preset-btn" data-track="webtoon" onclick="applyTrack('webtoon', this, true)">만화·웹툰전공</button>
+  </div>
+
+  <div class="group">
+    <button type="button" class="tool-btn" onclick="exportBackup()">백업(JSON)</button>
+    <button type="button" class="tool-btn" onclick="document.getElementById('backupInput').click()">복원</button>
+    <input type="file" id="backupInput" accept=".json,application/json" onchange="importBackup(this)">
+  </div>
+
+  <button type="button" class="print-btn" onclick="window.print()">인쇄 / PDF</button>
+  <span id="saveStatus" class="save-status"></span>
+</div>
+
+<main class="page">
+  <div class="top-stripe"></div>
+
+  <header>
+    <div class="brand-area">
+      <div class="logo-box" title="클릭하여 학원 로고 변경" onclick="document.getElementById('logoInput').click()">
+        <img id="logoImg" src="image_f9c1eb.png" alt="상인 인트로 만화학원 로고" onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='flex';">
+        <div id="logoFallback" class="logo-placeholder" style="display:none;">클릭하여<br>상인 인트로 로고 첨부</div>
+        <input type="file" id="logoInput" accept="image/*" onchange="handleImageUpload(this, 'logoImg', 'logoFallback', 'logoData', true)">
+      </div>
+      <div class="title-block">
+        <span class="eyebrow">SANGIN INTRO · PORTFOLIO CARE REPORT</span>
+        <h1>포트폴리오 학생 정기 보고서</h1>
+        <div class="sub">상인 인트로 만화학원 · 정기 작품 비교, 작업 관찰 및 맞춤형 지도 방향</div>
+      </div>
+    </div>
+    <div class="period">
+      보고 회차 <span id="roundLabelField" class="round-badge" contenteditable="true">1차</span><br>
+      진행 기간 <span id="periodField" contenteditable="true">2026.12.01 ~ 2027.02.28</span><br>
+      작 성 일 <span id="dateField" contenteditable="true">2027.02. </span>
+    </div>
+  </header>
+
+  <div class="meta">
+    <div class="linefield"><b>학생명</b><div id="studentNameField" class="val" contenteditable="true"></div></div>
+    <div class="linefield"><b>학년</b><div id="gradeField" class="val" contenteditable="true"></div></div>
+    <div class="linefield"><b>전공</b><div id="trackLabel" class="val" contenteditable="true">애니메이션전공</div></div>
+  </div>
+
+  <!-- 01. 작품 비교 -->
+  <section class="section highlight">
+    <div class="head">
+      <i class="num pink">01</i>
+      <h2>작품 성장 비교 (이전 작업물 vs 최근 작업물)</h2>
+      <span class="hint">이전 회차 대비 변화 확인</span>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card">
+        <div class="compare-head">
+          <span>이전 작업물 (BEFORE)</span>
+          <span id="beforeDate" class="date-input" contenteditable="true">작업일:  월  일</span>
+        </div>
+        <div class="photo-slot" onclick="document.getElementById('beforeInput').click()">
+          <img id="beforeImg" style="display:none;" alt="이전 작업물">
+          <div id="beforePlaceholder">
+            이전 작업물 이미지<br>
+            <span class="badge-upload">클릭하여 파일 첨부</span>
+          </div>
+          <input type="file" id="beforeInput" accept="image/*" onchange="handleImageUpload(this, 'beforeImg', 'beforePlaceholder', 'beforeData', false)">
+        </div>
+        <div id="beforeCaption" class="compare-caption" contenteditable="true"><b>작품명 / 작업 내용:</b> </div>
+      </div>
+
+      <div class="arrow-col">▶</div>
+
+      <div class="compare-card after">
+        <div class="compare-head">
+          <span>최근 작업물 (AFTER)</span>
+          <span id="afterDate" class="date-input" contenteditable="true">작업일:  월  일</span>
+        </div>
+        <div class="photo-slot" onclick="document.getElementById('afterInput').click()">
+          <img id="afterImg" style="display:none;" alt="최근 작업물">
+          <div id="afterPlaceholder">
+            최근 작업물 이미지<br>
+            <span class="badge-upload">클릭하여 파일 첨부</span>
+          </div>
+          <input type="file" id="afterInput" accept="image/*" onchange="handleImageUpload(this, 'afterImg', 'afterPlaceholder', 'afterData', false)">
+        </div>
+        <div id="afterCaption" class="compare-caption" contenteditable="true"><b>작품명 / 작업 내용:</b> </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02. 현재 작업 관찰 및 지도 방향 -->
+  <section class="section">
+    <div class="head">
+      <i class="num">02</i>
+      <h2>현재 작업 관찰 및 지도 방향</h2>
+    </div>
+    <table class="obs-table">
+      <thead>
+        <tr>
+          <th class="col-cat">관찰 분야</th>
+          <th class="col-obs">이번 기간 작업에서 확인된 내용</th>
+          <th class="col-dir">다음 지도 방향</th>
+        </tr>
+      </thead>
+      <tbody id="obsBody"></tbody>
+    </table>
+  </section>
+
+  <!-- 03. 다음 목표 및 지도 계획 -->
+  <section class="section">
+    <div class="head">
+      <i class="num pink">03</i>
+      <h2>앞으로 더 연습할 점 및 지도 계획</h2>
+    </div>
+    <div class="grid2">
+      <div class="box-soft">
+        <div class="q">학생이 다음 기간에 도전할 작업 목표</div>
+        <div id="goalStudent" class="write" contenteditable="true"></div>
+      </div>
+      <div class="box-soft pink">
+        <div class="q pink">상인 인트로 만화학원의 지도 계획 및 지원 방향</div>
+        <div id="goalAcademy" class="write" contenteditable="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. 담당 강사 종합 의견 -->
+  <section class="section">
+    <div class="head">
+      <i class="num">04</i>
+      <h2>담당 강사 종합 의견</h2>
+      <span class="hint">이번 기간 작업 요약 및 학부모님 공유 사항</span>
+    </div>
+    <div id="overallComment" class="write deep" contenteditable="true"></div>
+  </section>
+
+  <div class="note">
+    본 보고서는 해당 기간의 수업 및 작업 과정을 바탕으로 작성한 성장 기록입니다. 학생의 현재 단계를 공유하고 앞으로의 지도 방향을 함께 살펴보기 위한 자료로 활용해 주세요.
+  </div>
+
+  <footer>
+    <span><b>상인 인트로 만화학원</b> · SANGIN INTRO ANIMATION ACADEMY</span>
+    <span>담당 강사 <span id="teacherField" contenteditable="true">____________________</span></span>
+  </footer>
+</main>
+
+<script>
+  const STORAGE_KEY = 'sangin_intro_reports_v3';
+
+  const TRACK_DATA = {
+    animation: {
+      label: '애니메이션전공',
+      rows: [
+        ['드로잉 · 캐릭터 연기', '기본 형태와 포즈 연습을 진행 중', '인체 구조와 감정 전달 포즈 보완'],
+        ['동작 · 타이밍', '움직임 간격과 리듬을 시도 중', '자연스러운 가속·감속 및 타이밍 조절'],
+        ['연출 · 화면 구성', '장면 연결과 구도 배치를 점검 중', '시선 흐름과 샷 전환 명료화'],
+        ['영상 완성도 · 마감', '클린업·최종 출력 과정을 경험 중', '프레임 일관성 및 마무리 점검 습관화']
+      ]
+    },
+    game: {
+      label: '게임전공',
+      rows: [
+        ['캐릭터 디자인 · 원화', '콘셉트 스케치와 실루엣을 구성 중', '비율·장비 구조의 설득력 강화'],
+        ['배경 · 리소스 구성', '공간 요소와 소품 배치를 연습 중', '원근감 및 게임 환경 활용도 보완'],
+        ['3D 모델링 · 텍스처', '기본 메시 형태와 맵핑을 적용 중', '토폴로지 정리 및 재질 표현 심화'],
+        ['작업 완성도 · 마감', '제작 파이프라인 단계를 수행 중', '사양 기준 확인 및 파일 정리 습관화']
+      ]
+    },
+    webtoon: {
+      label: '만화·웹툰전공',
+      rows: [
+        ['인체 · 캐릭터 표현', '표정·자세 묘사를 반복 연습 중', '동세 안정감 및 캐릭터 일관성 보완'],
+        ['콘티 · 컷 연출', '스크롤 호흡과 컷 분할을 시도 중', '대사·시선 유도 및 장면 전환 강화'],
+        ['채색 · 배경', '톤 배분과 배경 소스를 활용 중', '분위기 일관성 및 명암 대비 조절'],
+        ['원고 완성도 · 마감', '회차 단위 제작·수정 과정을 경험 중', '선 정리 및 최종 검수 시간 확보']
+      ]
+    }
+  };
+
+  function makeRound(roundNum, trackKey = 'animation') {
+    const preset = TRACK_DATA[trackKey] || TRACK_DATA.animation;
+    return {
+      id: 'rnd_' + Date.now() + '_' + roundNum + '_' + Math.random().toString(36).slice(2, 5),
+      roundLabel: `${roundNum}차`,
+      period: '',
+      date: '',
+      beforeDate: '작업일:  월  일',
+      afterDate: '작업일:  월  일',
+      beforeCaption: '<b>작품명 / 작업 내용:</b> ',
+      afterCaption: '<b>작품명 / 작업 내용:</b> ',
+      beforeData: '',
+      afterData: '',
+      rows: preset.rows.map(r => [...r]),
+      goalStudent: '',
+      goalAcademy: '',
+      overallComment: '',
+      teacher: '____________________'
+    };
+  }
+
+  function makeDefaultStudent(index, name = '') {
+    const r1 = makeRound(1, 'animation');
+    const r2 = makeRound(2, 'animation');
+    const r3 = makeRound(3, 'animation');
+    return {
+      id: 'stu_' + Date.now() + '_' + index + '_' + Math.random().toString(36).slice(2, 6),
+      name: name || `학생 ${index}`,
+      grade: '',
+      track: 'animation',
+      trackLabel: TRACK_DATA.animation.label,
+      logoData: '',
+      currentRoundId: r1.id,
+      rounds: [r1, r2, r3]
+    };
+  }
+
+  let state = { currentStudentId: '', students: [] };
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.students) && parsed.students.length > 0) {
+          state = parsed;
+          if (!state.students.some(s => s.id === state.currentStudentId)) {
+            state.currentStudentId = state.students[0].id;
+          }
+          return;
+        }
+      }
+    } catch (e) {}
+
+    const initialStudents = Array.from({ length: 11 }, (_, i) => makeDefaultStudent(i + 1));
+    state = { currentStudentId: initialStudents[0].id, students: initialStudents };
+    persistState();
+  }
+
+  function persistState(msg = '') {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (msg) showStatus(msg);
+    } catch (e) {
+      showStatus('용량 초과 (이미지 크기 줄여주세요)');
+    }
+  }
+
+  function showStatus(msg) {
+    const el = document.getElementById('saveStatus');
+    el.textContent = msg;
+    clearTimeout(showStatus._t);
+    showStatus._t = setTimeout(() => { el.textContent = ''; }, 2400);
+  }
+
+  function getCurrentStudent() {
+    return state.students.find(s => s.id === state.currentStudentId) || state.students[0];
+  }
+
+  function getCurrentRound(stu = getCurrentStudent()) {
+    if (!stu.rounds || stu.rounds.length === 0) {
+      stu.rounds = [makeRound(1, stu.track)];
+    }
+    return stu.rounds.find(r => r.id === stu.currentRoundId) || stu.rounds[0];
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  function renderSelectors() {
+    const sSel = document.getElementById('studentSelect');
+    sSel.innerHTML = state.students.map((s, idx) => {
+      const labelName = (s.name || '').trim() || `학생 ${idx + 1}`;
+      return `<option value="${s.id}" ${s.id === state.currentStudentId ? 'selected' : ''}>${idx + 1}. ${escapeHtml(labelName)}</option>`;
+    }).join('');
+
+    const stu = getCurrentStudent();
+    const curRound = getCurrentRound(stu);
+    const rSel = document.getElementById('roundSelect');
+    rSel.innerHTML = stu.rounds.map((r, idx) => {
+      const label = (r.roundLabel || '').trim() || `${idx + 1}차`;
+      return `<option value="${r.id}" ${r.id === curRound.id ? 'selected' : ''}>${escapeHtml(label)}</option>`;
+    }).join('');
+  }
+
+  function readRowsFromDom() {
+    return Array.from(document.querySelectorAll('#obsBody tr')).map(tr => {
+      const tds = tr.querySelectorAll('td');
+      return [
+        tds[0] ? tds[0].innerText.trim() : '',
+        tds[1] ? tds[1].innerText.trim() : '',
+        tds[2] ? tds[2].innerText.trim() : ''
+      ];
+    });
+  }
+
+  function collectFormToCurrent() {
+    const stu = getCurrentStudent();
+    const rnd = getCurrentRound(stu);
+    if (!stu || !rnd) return;
+
+    stu.name = document.getElementById('studentNameField').innerText.trim();
+    stu.grade = document.getElementById('gradeField').innerText.trim();
+    stu.trackLabel = document.getElementById('trackLabel').innerText.trim();
+
+    rnd.roundLabel = document.getElementById('roundLabelField').innerText.trim();
+    rnd.period = document.getElementById('periodField').innerText.trim();
+    rnd.date = document.getElementById('dateField').innerText.trim();
+    rnd.beforeDate = document.getElementById('beforeDate').innerText.trim();
+    rnd.afterDate = document.getElementById('afterDate').innerText.trim();
+    rnd.beforeCaption = document.getElementById('beforeCaption').innerHTML;
+    rnd.afterCaption = document.getElementById('afterCaption').innerHTML;
+    rnd.rows = readRowsFromDom();
+    rnd.goalStudent = document.getElementById('goalStudent').innerText.trim();
+    rnd.goalAcademy = document.getElementById('goalAcademy').innerText.trim();
+    rnd.overallComment = document.getElementById('overallComment').innerText.trim();
+    rnd.teacher = document.getElementById('teacherField').innerText.trim();
+  }
+
+  function setImageSlot(imgId, placeholderId, dataUrl, fallbackSrc = '') {
+    const img = document.getElementById(imgId);
+    const ph = document.getElementById(placeholderId);
+    if (dataUrl) {
+      img.src = dataUrl;
+      img.style.display = 'block';
+      if (ph) ph.style.display = 'none';
+    } else if (fallbackSrc) {
+      img.src = fallbackSrc;
+      img.style.display = 'block';
+      if (ph) ph.style.display = 'none';
+    } else {
+      img.removeAttribute('src');
+      img.style.display = 'none';
+      if (ph) ph.style.display = 'block';
+    }
+  }
+
+  function renderCurrentToForm() {
+    const stu = getCurrentStudent();
+    const rnd = getCurrentRound(stu);
+
+    document.getElementById('studentNameField').innerText = stu.name || '';
+    document.getElementById('gradeField').innerText = stu.grade || '';
+    document.getElementById('trackLabel').innerText = stu.trackLabel || TRACK_DATA.animation.label;
+
+    document.getElementById('roundLabelField').innerText = rnd.roundLabel || '';
+    document.getElementById('periodField').innerText = rnd.period || '';
+    document.getElementById('dateField').innerText = rnd.date || '';
+    document.getElementById('beforeDate').innerText = rnd.beforeDate || '';
+    document.getElementById('afterDate').innerText = rnd.afterDate || '';
+    document.getElementById('beforeCaption').innerHTML = rnd.beforeCaption || '<b>작품명 / 작업 내용:</b> ';
+    document.getElementById('afterCaption').innerHTML = rnd.afterCaption || '<b>작품명 / 작업 내용:</b> ';
+    document.getElementById('goalStudent').innerText = rnd.goalStudent || '';
+    document.getElementById('goalAcademy').innerText = rnd.goalAcademy || '';
+    document.getElementById('overallComment').innerText = rnd.overallComment || '';
+    document.getElementById('teacherField').innerText = rnd.teacher || '____________________';
+
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.track === stu.track);
+    });
+
+    const tbody = document.getElementById('obsBody');
+    const rows = (rnd.rows && rnd.rows.length) ? rnd.rows : TRACK_DATA.animation.rows;
+    tbody.innerHTML = rows.map(([cat, obs, dir]) => `
+      <tr>
+        <td class="cat" contenteditable="true">${escapeHtml(cat)}</td>
+        <td class="editable" contenteditable="true">${escapeHtml(obs)}</td>
+        <td class="editable" contenteditable="true">${escapeHtml(dir)}</td>
+      </tr>
+    `).join('');
+
+    setImageSlot('beforeImg', 'beforePlaceholder', rnd.beforeData, '');
+    setImageSlot('afterImg', 'afterPlaceholder', rnd.afterData, '');
+    setImageSlot('logoImg', 'logoFallback', stu.logoData, 'image_f9c1eb.png');
+  }
+
+  function saveCurrent(silent = false) {
+    collectFormToCurrent();
+    renderSelectors();
+    persistState(silent ? '자동 저장됨' : '저장 완료');
+  }
+
+  function switchStudent(nextId) {
+    collectFormToCurrent();
+    state.currentStudentId = nextId;
+    const stu = getCurrentStudent();
+    if (!stu.currentRoundId && stu.rounds.length) stu.currentRoundId = stu.rounds[0].id;
+    renderSelectors();
+    renderCurrentToForm();
+    persistState();
+  }
+
+  function switchRound(nextRoundId) {
+    collectFormToCurrent();
+    const stu = getCurrentStudent();
+    stu.currentRoundId = nextRoundId;
+    renderSelectors();
+    renderCurrentToForm();
+    persistState();
+  }
+
+  function addStudent() {
+    collectFormToCurrent();
+    const newStu = makeDefaultStudent(state.students.length + 1);
+    state.students.push(newStu);
+    state.currentStudentId = newStu.id;
+    renderSelectors();
+    renderCurrentToForm();
+    persistState('학생 추가됨');
+  }
+
+  function addRound() {
+    collectFormToCurrent();
+    const stu = getCurrentStudent();
+    const nextNum = stu.rounds.length + 1;
+    const newRound = makeRound(nextNum, stu.track);
+    stu.rounds.push(newRound);
+    stu.currentRoundId = newRound.id;
+    renderSelectors();
+    renderCurrentToForm();
+    persistState(`${newRound.roundLabel} 추가됨`);
+  }
+
+  function deleteCurrentStudent() {
+    if (state.students.length <= 1) {
+      alert('최소 1명의 학생 기록은 남겨두어야 합니다.');
+      return;
+    }
+    const stu = getCurrentStudent();
+    if (!confirm(`${stu.name || '선택한 학생'}의 모든 회차 기록을 삭제할까요?`)) return;
+    state.students = state.students.filter(s => s.id !== stu.id);
+    state.currentStudentId = state.students[0].id;
+    renderSelectors();
+    renderCurrentToForm();
+    persistState('삭제됨');
+  }
+
+  function applyTrack(trackKey, btnEl, overwriteRows = true) {
+    const data = TRACK_DATA[trackKey];
+    if (!data) return;
+    const stu = getCurrentStudent();
+    const rnd = getCurrentRound(stu);
+    stu.track = trackKey;
+    stu.trackLabel = data.label;
+
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+    if (btnEl) btnEl.classList.add('active');
+    document.getElementById('trackLabel').innerText = data.label;
+
+    if (overwriteRows) {
+      rnd.rows = data.rows.map(r => [...r]);
+      renderCurrentToForm();
+    }
+    persistState('전공 반영됨');
+  }
+
+  function handleImageUpload(input, imgId, placeholderId, fieldKey, isStudentLevel) {
+    if (input.files && input.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const stu = getCurrentStudent();
+        const target = isStudentLevel ? stu : getCurrentRound(stu);
+        target[fieldKey] = dataUrl;
+        setImageSlot(imgId, placeholderId, dataUrl);
+        persistState('이미지 저장됨');
+      };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
+
+  function exportBackup() {
+    saveCurrent(true);
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `상인인트로_정기보고서_백업_${stamp}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showStatus('백업 파일 다운로드됨');
+  }
+
+  function importBackup(input) {
+    if (!input.files || !input.files[0]) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!parsed || !Array.isArray(parsed.students) || parsed.students.length === 0) {
+          alert('올바른 백업 파일이 아닙니다.');
+          return;
+        }
+        state = parsed;
+        if (!state.students.some(s => s.id === state.currentStudentId)) {
+          state.currentStudentId = state.students[0].id;
+        }
+        renderSelectors();
+        renderCurrentToForm();
+        persistState('백업 복원 완료');
+      } catch (err) {
+        alert('백업 파일을 읽는 중 오류가 발생했습니다.');
+      }
+    };
+    reader.readAsText(input.files[0]);
+    input.value = '';
+  }
+
+  document.addEventListener('focusout', function(e) {
+    if (e.target && e.target.closest('.page')) {
+      saveCurrent(true);
+    }
+  });
+
+  loadState();
+  renderSelectors();
+  renderCurrentToForm();
+</script>
+</body>
+</html>
