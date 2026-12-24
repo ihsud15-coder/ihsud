@@ -71,9 +71,15 @@
   <!-- ==================== 상단 네비게이션 ==================== -->
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-espresso-100">
     <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
-      <!-- 로고 -->
-      <button onclick="switchTab('about')" class="flex items-center gap-2.5 group focus:outline-none">
-        <span class="w-8 h-8 rounded-full bg-espresso-950 text-white flex items-center justify-center text-xs font-extrabold tracking-tighter group-hover:bg-espresso-700 transition">NH</span>
+      <!-- 로고 (프로필 이미지 적용) -->
+      <button type="button" onclick="switchTab('about')" class="flex items-center gap-2.5 group focus:outline-none">
+        <img
+          src="https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg"
+          alt="Nyeha 녕해 로고"
+          referrerpolicy="no-referrer"
+          onerror="this.onerror=null; this.src='https://placehold.co/64x64/1b1512/ffffff?text=NH';"
+          class="w-8 h-8 rounded-full object-cover border border-espresso-100 group-hover:scale-105 transition flex-shrink-0"
+        />
         <span class="font-extrabold text-lg tracking-tight text-espresso-950">Nyeha <span class="font-semibold text-espresso-500 text-sm">녕해</span></span>
       </button>
 
@@ -87,7 +93,7 @@
       </nav>
 
       <!-- 모바일 햄버거 버튼 -->
-      <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl border border-espresso-100 text-espresso-950 hover:bg-espresso-50" aria-label="메뉴 열기">
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl border border-espresso-100 text-espresso-950 hover:bg-espresso-50" aria-label="메뉴 열기">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
@@ -124,7 +130,7 @@
               2D Animation · Compositing · Illustration
             </p>
             <div class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2">
-              <button onclick="copyEmail()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-espresso-50 hover:bg-espresso-100 border border-espresso-100 text-xs sm:text-sm font-semibold text-espresso-800 transition">
+              <button type="button" onclick="copyEmail()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-espresso-50 hover:bg-espresso-100 border border-espresso-100 text-xs sm:text-sm font-semibold text-espresso-800 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                 ihsud15@gmail.com
               </button>
@@ -132,7 +138,7 @@
           </div>
         </div>
 
-        <!-- 중간 브라운 그라데이션: Tool & Class 2단 병렬 배치 (세로 길이 축소) -->
+        <!-- 중간 브라운 그라데이션: Tool & Class 2단 병렬 배치 -->
         <div class="bg-tool-grad px-7 py-7 sm:px-12 sm:py-9 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 text-espresso-100 border-t border-white/10">
           <!-- Tool -->
           <div>
@@ -149,49 +155,54 @@
             </div>
           </div>
 
-          <!-- Class -->
+          <!-- Career & Edu -->
           <div class="md:border-l md:border-white/15 md:pl-10">
-            <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-3">Class &amp; Career</div>
+            <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-3">Career &amp; Edu</div>
             <ul class="space-y-1.5 text-sm leading-relaxed text-espresso-100/90">
-              <li><span class="text-white font-semibold">2026 — University</span> · Lecturer (Comics &amp; Animation)</li>
-              <li><span class="text-white font-semibold">M.A. Candidate</span> · 석사 과정 재학 중</li>
-              <li class="text-espresso-300 text-xs">한국애니메이션학회 정회원</li>
-              <li><span class="text-white font-semibold">2020 — Present</span> · Animation &amp; Webtoon Instructor</li>
+              <li><span class="text-white font-semibold">2026 — 현재</span> · 대학 출강 (만화·애니메이션)</li>
+              <li><span class="text-white font-semibold">2022 — 2024</span> · (주)엔젤게임즈 아트팀</li>
+              <li><span class="text-white font-semibold">2020 — 현재</span> · 애니메이션·웹툰 강사</li>
+              <li><span class="text-white font-semibold">석사 과정</span> · 재학 중</li>
+              <li><span class="text-white font-semibold">한국애니메이션학회</span> · 정회원</li>
             </ul>
           </div>
         </div>
 
-        <!-- 하단 브라운 그라데이션: Work (16:9 통일 썸네일 카드 그리드) -->
+        <!-- 하단 브라운 그라데이션: Work (16:9 통일 썸네일 세로 카드 그리드) -->
         <div class="bg-work-grad px-7 py-9 sm:px-12 sm:py-11 text-espresso-100 border-t border-white/10">
           <div class="flex items-end justify-between gap-4 mb-6">
             <div>
               <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-1">Work Archive</div>
               <h2 class="text-lg sm:text-xl font-bold text-white">주요 참여작</h2>
             </div>
-            <span class="text-xs text-espresso-300/80 tracking-wide">※ Video Works Only</span>
+            <span class="text-xs text-espresso-300/80 tracking-wide">※ 영상 참여작 기준</span>
           </div>
 
           <div id="work-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             <!-- JS(PORTFOLIO_CONFIG.works)에서 렌더링 -->
+          </div>
+          <!-- 개별 카드 여백 통일을 위한 하단 저작권 통합 표기 -->
+          <div id="work-copyright-note" class="mt-5 pt-3 border-t border-white/10 hidden flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-4 gap-y-1 text-[10px] text-espresso-300/75 tracking-wide">
+            <!-- JS(renderWorks)에서 렌더링 -->
           </div>
         </div>
       </div>
 
       <!-- 하단 퀵 메뉴 안내 -->
       <div class="max-w-4xl mx-auto mt-8 grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <button onclick="switchTab('video')" class="p-4 rounded-2xl bg-white border border-espresso-100 hover:border-espresso-700/40 hover:shadow-md transition text-left group">
+        <button type="button" onclick="switchTab('video')" class="p-4 rounded-2xl bg-white border border-espresso-100 hover:border-espresso-700/40 hover:shadow-md transition text-left group">
           <div class="text-xs font-semibold text-espresso-500 mb-1">VIDEO</div>
           <div class="text-sm font-bold text-espresso-950 group-hover:text-espresso-700">영상 포트폴리오 →</div>
         </button>
-        <button onclick="switchTab('illustration')" class="p-4 rounded-2xl bg-white border border-espresso-100 hover:border-espresso-700/40 hover:shadow-md transition text-left group">
+        <button type="button" onclick="switchTab('illustration')" class="p-4 rounded-2xl bg-white border border-espresso-100 hover:border-espresso-700/40 hover:shadow-md transition text-left group">
           <div class="text-xs font-semibold text-espresso-500 mb-1">ILLUSTRATION</div>
           <div class="text-sm font-bold text-espresso-950 group-hover:text-espresso-700">일러스트 갤러리 →</div>
         </button>
-        <button onclick="switchTab('webtoon')" class="p-4 rounded-2xl bg-white border border-espresso-100 hover:border-espresso-700/40 hover:shadow-md transition text-left group">
+        <button type="button" onclick="switchTab('webtoon')" class="p-4 rounded-2xl bg-white border border-espresso-100 hover:border-espresso-700/40 hover:shadow-md transition text-left group">
           <div class="text-xs font-semibold text-espresso-500 mb-1">WEBTOON</div>
           <div class="text-sm font-bold text-espresso-950 group-hover:text-espresso-700">웹툰 참여작 →</div>
         </button>
-        <button onclick="switchTab('contact')" class="p-4 rounded-2xl bg-espresso-950 text-white hover:bg-espresso-800 transition text-left shadow-sm">
+        <button type="button" onclick="switchTab('contact')" class="p-4 rounded-2xl bg-espresso-950 text-white hover:bg-espresso-800 transition text-left shadow-sm">
           <div class="text-xs font-medium text-espresso-300 mb-1">CONTACT</div>
           <div class="text-sm font-bold">수강 / 작업 문의 →</div>
         </button>
@@ -274,7 +285,7 @@
               <div class="text-xs font-bold text-espresso-500 uppercase">Direct Email</div>
               <div class="text-lg font-extrabold text-espresso-950 mt-0.5">ihsud15@gmail.com</div>
             </div>
-            <button onclick="copyEmail()" class="px-4 py-2 rounded-xl bg-espresso-50 hover:bg-espresso-100 border border-espresso-100 text-sm font-bold text-espresso-900 transition w-fit">
+            <button type="button" onclick="copyEmail()" class="px-4 py-2 rounded-xl bg-espresso-50 hover:bg-espresso-100 border border-espresso-100 text-sm font-bold text-espresso-900 transition w-fit">
               이메일 복사하기
             </button>
           </div>
@@ -325,14 +336,21 @@
     <p>&copy; 2026 Nyeha 녕해. All rights reserved.</p>
   </footer>
 
-  <!-- 일러스트 / 웹툰 라이트박스 모달 -->
+  <!-- 일러스트 라이트박스 모달 -->
   <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
-    <button onclick="closeLightbox(null, true)" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition z-10" aria-label="닫기">
+    <button type="button" onclick="closeLightbox(null, true)" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition z-10" aria-label="닫기">
       &times;
     </button>
     <div id="lightbox-content" class="max-w-4xl w-full max-h-[88vh] flex flex-col items-center gap-3 overflow-y-auto" onclick="event.stopPropagation()">
-      <img id="lightbox-img" src="" alt="확대 이미지" class="max-h-[80vh] w-auto rounded-lg shadow-2xl object-contain" />
-      <p id="lightbox-caption" class="text-white/90 text-sm font-medium sticky bottom-0 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-sm"></p>
+      <img
+        id="lightbox-img"
+        src=""
+        alt="확대 이미지"
+        referrerpolicy="no-referrer"
+        onerror="handleDriveImgFallback(this, this.dataset.origUrl || '')"
+        class="max-h-[80vh] w-auto rounded-lg shadow-2xl object-contain"
+      />
+      <p id="lightbox-caption" class="text-white/90 text-sm font-medium sticky bottom-0 bg-black/50 px-4 py-1.5 rounded-full backdrop-blur-sm text-center"></p>
     </div>
   </div>
 
@@ -348,199 +366,172 @@
     const PORTFOLIO_CONFIG = {
       email: 'ihsud15@gmail.com',
 
-      // ★ 모든 작업물 하단에 아주 작고 연하게 표시될 공통 저작권 문구
-      copyrightText: '© 2026 Nyeha 녕해. 무단 전재 및 재배포 금지.',
-
       // 1. 프로필 이미지 주소 (비워두면 기본 SVG 아바타가 표시됩니다)
-      profileImageUrl: 'https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg', // ← 이곳에 프로필 이미지 링크를 넣으세요!
+      profileImageUrl: 'https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg',
 
-      // 2. Work 경력 리스트 (Carrd 디자인과 동일한 2단 텍스트 + 썸네일)
+      // 2. Work 경력 리스트 (순서: 신의 탑M → 양의 유언 → Dawn Of Light → BOO → OverCloud → 비공개 프로젝트)
       works: [
         {
           company: '엔젤게임즈',
           title: '신의 탑M : 위대한 여정',
-          role: 'Storyboard · Animation · Cutscene',
+          role: '스토리보드 · 애니메이션 · 컷씬',
           link: 'https://www.youtube.com/playlist?list=PL4Pu4C02rg3kj9t--83qGEUKs7xTgLyFM',
-          thumb: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMDEKum1s7S9FrK7gyBg1OgxQQGTA8ka54yGTNDrXJSSlhwVTVZBULH1M&s=10' // ← 이곳에 썸네일 이미지 링크를 넣으세요!
+          thumb: 'https://news.nateimg.co.kr/orgImg/sw/2021/10/14/20211013513700.jpg',
+          copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         {
-          company: "애니메이션 '왕의 유언'",
+          company: "애니메이션 '양의 유언'",
           title: 'SBS 애니갤러리 방영',
-          role: 'Composite Director',
-          thumb: 'https://i.ytimg.com/vi/qc_tAP8IrQo/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAFrIj6p2YKs7XUuULVhIwWJPGN9w' // ← 이곳에 썸네일 이미지 링크를 넣으세요!
-        },
-        {
-          company: "애니메이션 'BOO'",
-          title: 'SBS 애니갤러리 방영',
-          role: 'Composite · Award',
-          thumb: 'https://i.ytimg.com/vi/cjJBQfCSv-c/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAnzIkmfEFfB1VO0hsjSt6xl4Tigw' // ← 이곳에 썸네일 이미지 링크를 넣으세요!
-        },
-        {
-          company: '미스트소프트',
-          title: 'OverCloud',
-          role: 'Co-Founder · Animator · PV',
-          thumb: 'https://pbs.twimg.com/media/GZbx3yQaYAA23tM?format=jpg&name=large' // ← 이곳에 썸네일 이미지 링크를 넣으세요!
+          role: '촬영·기술감독',
+          thumb: 'https://i.ytimg.com/vi/qc_tAP8IrQo/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAFrIj6p2YKs7XUuULVhIwWJPGN9w'
         },
         {
           company: "애니메이션 'Dawn Of Light'",
           title: 'SBS 애니갤러리 방영',
-          role: 'Composite Director · Award',
-          thumb: 'https://pbs.twimg.com/media/G8xTzkLbAAA8OjL?format=jpg&name=4096x4096', // ← 이곳에 썸네일 이미지 링크를 넣으세요!
+          role: '촬영·기술감독 · 수상',
+          thumb: 'https://pbs.twimg.com/media/G8xTzkLbAAA8OjL?format=jpg&name=4096x4096',
           thumbPos: 'object-[50%_25%]'
         },
         {
+          company: "애니메이션 'BOO'",
+          title: 'SBS 애니갤러리 방영',
+          role: '촬영 · 수상',
+          thumb: 'https://i.ytimg.com/vi/cjJBQfCSv-c/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAnzIkmfEFfB1VO0hsjSt6xl4Tigw'
+        },
+        {
+          company: '미스트소프트',
+          title: 'OverCloud',
+          role: '공동창업 · 영상 총괄 (연출·Live2D·PV)',
+          thumb: 'https://pbs.twimg.com/media/GZbx3yQaYAA23tM?format=jpg&name=large',
+          copyright: 'Copyright © Mistsoft. All rights reserved.'
+        },
+        {
           company: '비공개 프로젝트',
-          title: '[Webtoon IP Game Cutscene]',
-          role: 'Animation · In Progress',
-          thumb: 'https://ssl.pstatic.net/static/comic/images/og_tag_v3.png' // ← 이곳에 썸네일 이미지 링크를 넣으세요!
+          title: '[웹툰 IP 게임 컷씬]',
+          role: '애니메이션 · 진행 중',
+          thumb: 'https://ssl.pstatic.net/static/comic/images/og_tag_v3.png'
         }
       ],
 
-      // 3. 영상 목록 (category: 'live2d' | 'compositing', group: All 탭에서 나뉘어 보일 그룹명)
-      // 유튜브 일반 링크, youtu.be 링크, shorts, 재생목록(playlist), 구글 드라이브 공유 링크 모두 자동 변환!
+      // 3. 영상 목록 (엔젤게임즈·미스트소프트 외에는 저작권 표기 없음)
       videos: [
+        // --- 신의 탑M · 파츠 애니메이션 ---
         {
           title: '신의 탑M : 위대한 여정 (영상 모음)',
           category: 'live2d',
           group: '신의 탑M · 파츠 애니메이션',
           url: 'https://www.youtube.com/playlist?list=PL4Pu4C02rg3kj9t--83qGEUKs7xTgLyFM',
-          desc: '엔젤게임즈 · Storyboard · Animation · Cutscene (재생목록)'
+          thumb: 'https://news.nateimg.co.kr/orgImg/sw/2021/10/14/20211013513700.jpg',
+          desc: '엔젤게임즈 · 스토리보드 · 애니메이션 · 컷씬 (재생목록)',
+          copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         {
-          title: '신의 탑M 파츠 애니메이션', // ← 원하시는 제목으로 수정하세요!
+          title: '신의 탑M : 위대한 여정 캐릭터 등장 컷씬 (파츠애니메이션 + 리소스 작업)',
           category: 'live2d',
           group: '신의 탑M · 파츠 애니메이션',
           url: 'https://drive.google.com/file/d/1TvzSDruBZ6PcujJeGEUWv4tfjalrHdPw/view?usp=drive_link',
-          desc: '엔젤게임즈 · 신의 탑M : 위대한 여정'
+          desc: '엔젤게임즈 · 신의 탑M : 위대한 여정',
+          copyright: 'Copyright © NGELGAMES. All rights reserved.'
+        },
+        // --- 애니메이션 촬영·보정 (Dawn Of Light → 양의 유언 → BOO 순서) ---
+        {
+          title: "애니메이션 'Dawn Of Light'",
+          category: 'compositing',
+          group: '애니메이션 촬영·보정',
+          url: 'https://x.com/_NAKGAE/status/2004889702751764618/photo/1',
+          thumb: 'https://pbs.twimg.com/media/G8xTzkLbAAA8OjL?format=jpg&name=4096x4096',
+          thumbPos: 'object-[50%_25%]',
+          desc: 'SBS 애니갤러리 방영 · 촬영·기술감독 · 수상 (아직 풀영상 공개 전)'
         },
         {
           title: '양의 유언 | N.E.X.T. 지원사업',
           category: 'compositing',
           group: '애니메이션 촬영·보정',
           url: 'https://youtu.be/cGFNuULjYgs?si=-4vURLspQIB0q09B',
-          desc: '애니메이션 촬영·보정 (Composite Director)'
+          thumb: 'https://i.ytimg.com/vi/qc_tAP8IrQo/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAFrIj6p2YKs7XUuULVhIwWJPGN9w',
+          desc: 'SBS 애니갤러리 방영 · 촬영·기술감독'
         },
         {
-          title: "애니메이션 'BOO'",
+          title: 'BOO | N.E.X.T. 지원사업',
           category: 'compositing',
           group: '애니메이션 촬영·보정',
           url: 'https://youtu.be/MpE995SHvsk?si=u72SjBpUeaWzbFJV',
-          desc: 'SBS 애니갤러리 방영 · Composite · Award'
+          thumb: 'https://i.ytimg.com/vi/cjJBQfCSv-c/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAnzIkmfEFfB1VO0hsjSt6xl4Tigw',
+          desc: 'SBS 애니갤러리 방영 · 촬영 · 수상'
         },
+        // --- OverCloud · 파츠 애니메이션 ---
         {
           title: 'OverCloud (미스트소프트)',
           category: 'live2d',
           group: 'OverCloud · 파츠 애니메이션',
           url: 'https://youtu.be/u3apFFeeLRM?si=p_FoSC4uu3H55Cxc',
-          desc: 'Co-Founder · Animator · PV'
+          desc: '공동창업 · 영상 총괄 (연출·Live2D·PV)',
+          copyright: 'Copyright © Mistsoft. All rights reserved.'
         },
         {
-          title: "애니메이션 'Dawn Of Light'",
-          category: 'compositing',
-          group: '애니메이션 촬영·보정',
-          url: 'https://x.com/_NAKGAE/status/2004889702751764618/photo/1',
-          desc: 'SBS 애니갤러리 방영 · Composite Director · Award'
+          title: '캐릭터 스페셜스킬 모음',
+          category: 'live2d',
+          group: 'OverCloud · 파츠 애니메이션',
+          url: 'https://drive.google.com/file/d/1pqNOu1lrWyxgz4tC6tyeQX_6qrr0vm24/view?usp=sharing',
+          thumb: 'https://img.tumblbug.com/eyJidWNrZXQiOiJ0dW1ibGJ1Zy1pbWctcHJvZCIsImtleSI6ImNvdmVyLzExMWEyOTNmLTY4NzMtNDY4OS04Y2MzLWFlZjM1MmRkYmRkYi8xNWNhOTBlNS1mNDNkLTQzYzgtOWU3NS02ODJlYzQyYmUzNjEuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsImZpdCI6bnVsbH0sInJvdW5kQ3JvcCI6ZmFsc2UsInJvdGF0ZSI6bnVsbH19',
+          thumbPos: 'object-center',
+          desc: '미스트소프트 · OverCloud 파츠 애니메이션 통합본',
+          copyright: 'Copyright © Mistsoft. All rights reserved.'
         },
+        {
+          title: '인게임 플레이 트레일러ㅣ캐릭터 & 인게임 Teaser',
+          category: 'live2d',
+          group: 'OverCloud · 파츠 애니메이션',
+          url: 'https://youtu.be/1_70uITqZiI?si=hpfPbj6ekCF7MINl',
+          desc: '미스트소프트 · 마케팅 영상 작업',
+          copyright: 'Copyright © Mistsoft. All rights reserved.'
+        },
+        // --- 기타 Live2D · 파츠 애니메이션 ---
         {
           title: '2026 계명대학교 영상애니메이션과 졸업작품',
           category: 'live2d',
           group: '기타 Live2D · 파츠 애니메이션',
           url: 'https://youtu.be/MERRu9_IGvo?si=UlzTib_754dEaMlQ',
           desc: '파츠 애니메이션 외주 참여'
-        },
-        // --- 추가된 YouTube 영상 (모두 Live2D · 파츠 애니메이션) ---
-        {
-          title: 'OverCloud 파츠 애니메이션 02',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/1sIYbZfJvpxf6PCTIsbp-UtMmEMc1ql8Q/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
-        },
-        {
-          title: 'OverCloud 파츠 애니메이션 03',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/1L5UPjWAK8_AVhkCt8ijZhomUr1tsjMGl/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
-        },
-        {
-          title: 'OverCloud 파츠 애니메이션 04',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/1CIRi_jvq0xzwZzRaFbsn_o-RJMMUI-zv/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
-        },
-        {
-          title: 'OverCloud 파츠 애니메이션 05',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/1UPkSR_157_16yJEzg0L9Gc3N-q_lsL2n/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
-        },
-        {
-          title: 'OverCloud 파츠 애니메이션 06',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/1LJEFA2z3L7bz9eoTupoas6YIwkXp9JlW/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
-        },
-        {
-          title: 'OverCloud 파츠 애니메이션 07',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/1KFw13rn4wF4o7ynTS82MIsaQPk-pa8cs/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
-        },
-        {
-          title: 'OverCloud 파츠 애니메이션 08',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/1dIrTN1W5G_46mLmzodO_KlNucskbPZeP/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
-        },
-        {
-          title: 'OverCloud 파츠 애니메이션 09',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/13j_ObFxUcsqJd0GnqSWLgiNJzOEifD_A/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
-        },
-        {
-          title: 'OverCloud 파츠 애니메이션 10',
-          category: 'live2d',
-          group: 'OverCloud · 파츠 애니메이션',
-          url: 'https://drive.google.com/file/d/19Rt5eGJDg9jPByhhw9wqaZSGHwnyV2qf/view?usp=drive_link',
-          desc: '미스트소프트 · OverCloud 파츠 애니메이션'
         }
       ],
 
-      // 4. 일러스트 / 웹소설 표지 목록 (category: 'illustration' | 'cover')
-      // 구글 드라이브 공유 링크(/file/d/.../view)를 그대로 넣으면 자동으로 이미지로 변환됩니다!
+      // 4. 일러스트 / 웹소설 표지 목록 (컷씬 작업 01~04만 엔젤게임즈 저작권 표기)
       illustrations: [
         // --- 컷씬 작업 (4장) ---
         {
           title: '컷씬 작업 01',
           category: 'illustration',
           desc: 'Cutscene Art · CLIP STUDIO EX',
-          img: 'https://drive.google.com/file/d/1WLoG44yhvh3dJBFpp378-Ak1p2XIVWFc/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/1WLoG44yhvh3dJBFpp378-Ak1p2XIVWFc/view?usp=drive_link',
+          imgPos: 'object-top',
+          copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         {
           title: '컷씬 작업 02',
           category: 'illustration',
           desc: 'Cutscene Art · CLIP STUDIO EX',
-          img: 'https://drive.google.com/file/d/176gDT_smESDPu2sCtg-L4VByCmIsa540/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/176gDT_smESDPu2sCtg-L4VByCmIsa540/view?usp=drive_link',
+          imgPos: 'object-right-top',
+          copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         {
           title: '컷씬 작업 03',
           category: 'illustration',
           desc: 'Cutscene Art · CLIP STUDIO EX',
-          img: 'https://drive.google.com/file/d/1fn8QM0IX0YELUghP_GzQTSebMbCziW6Z/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/1fn8QM0IX0YELUghP_GzQTSebMbCziW6Z/view?usp=drive_link',
+          imgPos: 'object-[35%_20%]',
+          copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         {
           title: '컷씬 작업 04',
           category: 'illustration',
           desc: 'Cutscene Art · CLIP STUDIO EX',
-          img: 'https://drive.google.com/file/d/1F-es1Z1ydeFfmJtb4i9jFfheZotkcwfx/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/1F-es1Z1ydeFfmJtb4i9jFfheZotkcwfx/view?usp=drive_link',
+          imgPos: 'object-[58%_18%]',
+          imgScale: 'scale-[1.45] origin-top',
+          hoverScale: 'group-hover:scale-[1.52]',
+          copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         // --- 전신 작업 (7장) ---
         {
@@ -583,44 +574,47 @@
           title: '캐릭터 전신 07',
           category: 'illustration',
           desc: 'Character Standing · 전신 일러스트',
-          img: 'https://drive.google.com/file/d/1X20hMhO_c6krToN72RCYO91azuevxFcC/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/1X20hMhO_c6krToN72RCYO91azuevxFcC/view?usp=drive_link',
+          imgPos: 'object-[25%_0%]'
         },
         // --- 웹소설 표지 ---
         {
           title: '웹소설 표지 작업 01',
           category: 'cover',
           desc: '웹소설 표지 · CLIP STUDIO EX',
-          img: 'https://img.ridicdn.net/cover/5749000080/xxlarge?dpi=xxhdpi#1' // ← 이곳에 웹소설 표지 이미지 링크를 넣으세요!
+          img: 'https://img.ridicdn.net/cover/5749000080/xxlarge?dpi=xxhdpi#1',
+          imgPos: 'object-center'
         },
         {
           title: '웹소설 표지 작업 02',
           category: 'cover',
           desc: '로판/판타지 표지 · Photoshop',
-          img: 'https://img.ridicdn.net/cover/5749000095/xxlarge?dpi=xxhdpi#1' // ← 이곳에 웹소설 표지 이미지 링크를 넣으세요!
+          img: 'https://img.ridicdn.net/cover/5749000095/xxlarge?dpi=xxhdpi#1',
+          imgPos: 'object-center'
         }
       ],
 
-      // 5. 웹툰 참여작 목록 (표지, 제목, 담당 파트, 작품 링크)
+      // 5. 웹툰 참여작 목록 (원본 복구 + '너의 궤적' 3사 동시 연재 반영)
       webtoons: [
         {
           title: '나는 이 빙의를 끝내려 한다',
           platform: '카카오페이지',
-          role: '선화어시 (시즌1)',
-          link: '', // ← 이곳에 웹툰 작품 링크를 넣으세요!
+          role: '선화어시 (시즌1) · 메인표지 / 이벤트 표지 채색보정',
+          link: '',
           cover: 'https://pbs.twimg.com/media/HWhjelMawAArh-q?format=jpg&name=large'
         },
         {
           title: '그렇게, 그 괴물과 두 번 결혼했다',
           platform: '네이버 웹툰',
           role: '선화어시 (시즌1~시즌2)',
-          link: '', // ← 이곳에 웹툰 작품 링크를 넣으세요!
+          link: '',
           cover: 'https://pbs.twimg.com/media/HChzo-DawAIVW9q?format=jpg&name=medium'
         },
         {
-          title: '리디북스 참여작', // ← 이곳에 실제 작품 제목을 넣으세요!
-          platform: '리디북스',
+          title: '너의 궤적',
+          platform: '리디북스 · 알라딘 · 포스타입',
           role: '외전 프롤로그 작화 전공정',
-          link: '', // ← 이곳에 웹툰 작품 링크를 넣으세요!
+          link: '',
           cover: 'https://img.ridicdn.net/cover/5749000006/xxlarge'
         }
       ]
@@ -661,6 +655,30 @@
       document.body.removeChild(temp);
     }
 
+    // 구글 드라이브 공유 링크(/file/d/ID/view)를 직접 표시 가능한 고화질 이미지 URL로 변환
+    function toDriveImageUrl(url) {
+      if (!url) return '';
+      const gdMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
+      if (gdMatch) {
+        return `https://drive.google.com/thumbnail?id=${gdMatch[1]}&sz=w1600`;
+      }
+      return url;
+    }
+
+    // 구글 드라이브 이미지 로딩 실패 시 lh3 직링크로 1회 자동 재시도 (무한 루프 방지 포함)
+    function handleDriveImgFallback(img, originalUrl) {
+      if (!img.dataset.fallbackTried) {
+        img.dataset.fallbackTried = '1';
+        const match = (originalUrl || '').match(/(?:\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+        if (match && (originalUrl || '').includes('drive.google.com')) {
+          img.src = `https://lh3.googleusercontent.com/d/${match[1]}`;
+          return;
+        }
+      }
+      img.onerror = null;
+      img.src = 'https://placehold.co/600x750/e8e2dd/1b1512?text=No+Preview';
+    }
+
     function toEmbedUrl(url) {
       if (!url) return null;
       // YouTube 재생목록 (playlist?list=ID)
@@ -699,10 +717,24 @@
       return null;
     }
 
-    function playInlineVideo(btn, embedSrc, title) {
+    // 인덱스 기반 안전한 유튜브 인라인 재생
+    function playVideoByIndex(btn, idx) {
+      const v = PORTFOLIO_CONFIG.videos[idx];
+      if (!v) return;
+      const embed = toEmbedUrl(v.url);
+      if (!embed) return;
       const wrap = btn.closest('.video-player-wrap');
       if (!wrap) return;
-      wrap.innerHTML = `<iframe src="${embedSrc}" title="${title}" class="w-full h-full" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      const iframe = document.createElement('iframe');
+      iframe.src = embed.src;
+      iframe.title = v.title;
+      iframe.className = 'absolute inset-0 w-full h-full';
+      iframe.setAttribute('frameborder', '0');
+      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', '');
+      wrap.innerHTML = '';
+      wrap.appendChild(iframe);
     }
 
     /* ==================== 탭 전환 ==================== */
@@ -737,29 +769,52 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* ==================== Work 경력 렌더링 (16:9 통일 카드 그리드) ==================== */
+    /* ==================== Work 경력 렌더링 (16:9 통일 세로 카드 그리드) ==================== */
     function renderWorks() {
       const container = document.getElementById('work-list');
       if (!container) return;
       container.innerHTML = PORTFOLIO_CONFIG.works.map(w => `
-        <div class="flex items-center justify-between gap-4 py-2 border-b border-white/10 last:border-b-0">
-          <div class="flex items-start gap-2.5 min-w-0">
-            <span class="mt-0.5 w-4 h-4 rounded-full border border-espresso-300/60 text-espresso-100 flex items-center justify-center text-[10px] flex-shrink-0">&rsaquo;</span>
-            <div class="leading-snug">
-              <div class="text-sm sm:text-[15px] font-semibold text-white">${w.company}</div>
-              <div class="text-xs sm:text-sm text-espresso-100/90 mt-0.5 underline underline-offset-4 decoration-white/25">${w.title}</div>
-              <div class="text-xs text-[#d69f6b] mt-1 font-medium">${w.role}</div>
-              ${w.link ? `<a href="${w.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 mt-1.5 text-[11px] font-semibold text-white/80 hover:text-white underline underline-offset-2">영상 목록 보기 ↗</a>` : ''}
-            </div>
-          </div>
+        <article class="flex flex-col rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:bg-white/10 transition">
           ${w.thumb
-            ? `<div class="w-28 sm:w-40 aspect-video flex-shrink-0 rounded-lg overflow-hidden border border-white/15 shadow-sm bg-black/30">
-                 <img src="${w.thumb}" alt="${w.title}" class="w-full h-full block object-cover ${w.thumbPos || 'object-top'}" loading="lazy" />
+            ? `<div class="w-full aspect-video shrink-0 overflow-hidden bg-black/30">
+                 <img
+                   src="${w.thumb}"
+                   alt="${w.title}"
+                   referrerpolicy="no-referrer"
+                   onerror="this.onerror=null; this.src='https://placehold.co/640x360/2a1d17/e8e2dd?text=No+Preview';"
+                   class="w-full h-full block object-cover ${w.thumbPos || 'object-top'}"
+                   loading="lazy"
+                 />
                </div>`
-            : `<div class="w-28 sm:w-40 aspect-video flex-shrink-0 rounded-lg border border-dashed border-white/15 bg-white/5 flex items-center justify-center text-[10px] text-espresso-300/60">No Preview</div>`
+            : `<div class="w-full aspect-video shrink-0 bg-white/5 flex items-center justify-center text-xs text-espresso-300/60">No Preview</div>`
           }
-        </div>
+          <div class="p-4 flex-1 flex flex-col justify-start">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-sm font-bold text-white leading-snug min-w-0">${w.company}</div>
+              ${w.link ? `<a href="${w.link}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-white/85 hover:text-white underline underline-offset-4 whitespace-nowrap flex-shrink-0">영상 목록 ↗</a>` : ''}
+            </div>
+            <div class="text-xs text-espresso-100/85 mt-0.5 leading-snug">${w.title}</div>
+            <div class="text-[11px] text-[#d69f6b] mt-1.5 font-medium leading-snug tracking-tight">${w.role}</div>
+          </div>
+        </article>
       `).join('');
+
+      // 저작권 문구는 개별 카드 대신 그리드 하단에 통합 표기해 모든 카드 높이·여백을 통일
+      const noteEl = document.getElementById('work-copyright-note');
+      if (noteEl) {
+        const copyrightItems = PORTFOLIO_CONFIG.works.filter(w => w.copyright);
+        if (copyrightItems.length > 0) {
+          noteEl.classList.remove('hidden');
+          noteEl.classList.add('flex');
+          noteEl.innerHTML = copyrightItems
+            .map(w => `<span>${w.title} · ${w.copyright}</span>`)
+            .join('<span class="hidden sm:inline text-white/25" aria-hidden="true">|</span>');
+        } else {
+          noteEl.classList.add('hidden');
+          noteEl.classList.remove('flex');
+          noteEl.innerHTML = '';
+        }
+      }
     }
 
     /* ==================== 비디오 렌더링 ==================== */
@@ -787,57 +842,87 @@
 
       // 카드 1개 HTML 생성 함수
       const buildVideoCard = (v) => {
+        const originalIdx = PORTFOLIO_CONFIG.videos.indexOf(v);
         const embed = toEmbedUrl(v.url);
         const badgeText = v.category === 'live2d' ? 'Live2D · 파츠 애니메이션' : '애니메이션 촬영·보정';
+        const thumbSrc = v.thumb || (embed && embed.thumb) || '';
+        const thumbPos = v.thumbPos || 'object-center';
         let playerHtml = '';
+
         if (embed && embed.type === 'YouTube') {
           playerHtml = `
-            <button type="button" onclick="playInlineVideo(this, '${embed.src}', '${v.title.replace(/'/g, "\\'")}')" class="relative w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none">
-              <img src="${embed.thumb}" alt="${v.title}" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
+            <button type="button" onclick="playVideoByIndex(this, ${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none">
+              <img src="${thumbSrc}" alt="${v.title}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://placehold.co/640x360/1b1512/e8e2dd?text=No+Preview';" class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
               <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
                 <div class="w-14 h-10 rounded-xl bg-red-600/95 group-hover:bg-red-600 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
                   <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </div>
               </div>
-              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-medium">클릭하여 재생</span>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-medium">클릭하여 재생 (음소거)</span>
             </button>
           `;
         } else if (embed && embed.type === 'YouTube Playlist') {
           playerHtml = `
-            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-espresso-950 to-espresso-800 text-white p-6 text-center group">
-              <div class="w-14 h-10 rounded-xl bg-red-600/95 group-hover:bg-red-600 flex items-center justify-center shadow-lg mb-3 transition transform group-hover:scale-110">
-                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M4 6h12v2H4V6zm0 4h12v2H4v-2zm0 4h8v2H4v-2zm10 0v6l5-3-5-3z"/></svg>
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-espresso-950 to-espresso-800 text-white p-6 text-center group overflow-hidden">
+              ${v.thumb ? `<img src="${v.thumb}" alt="${v.title}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://placehold.co/640x360/1b1512/e8e2dd?text=Playlist';" class="absolute inset-0 w-full h-full object-cover opacity-55 group-hover:scale-105 transition duration-300" loading="lazy" />` : ''}
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/40 to-black/35"></div>
+              <div class="relative z-10 flex flex-col items-center">
+                <div class="w-14 h-10 rounded-xl bg-red-600/95 group-hover:bg-red-600 flex items-center justify-center shadow-lg mb-3 transition transform group-hover:scale-110">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M4 6h12v2H4V6zm0 4h12v2H4v-2zm0 4h8v2H4v-2zm10 0v6l5-3-5-3z"/></svg>
+                </div>
+                <div class="text-sm font-bold drop-shadow">YouTube 재생목록 전체 보기 ↗</div>
+                <div class="text-[11px] text-espresso-100/90 mt-1 drop-shadow">클릭하면 새 탭에서 전체 목록이 열립니다</div>
               </div>
-              <div class="text-sm font-bold">YouTube 재생목록 전체 보기 ↗</div>
-              <div class="text-[11px] text-espresso-300 mt-1">클릭하면 새 탭에서 전체 목록이 열립니다</div>
             </a>
           `;
         } else if (embed && embed.type === 'Google Drive') {
-          playerHtml = `<iframe src="${embed.src}" title="${v.title}" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+          playerHtml = v.thumb
+            ? `
+              <button type="button" onclick="playVideoByIndex(this, ${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none">
+                <img src="${v.thumb}" alt="${v.title}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://placehold.co/640x360/1b1512/e8e2dd?text=No+Preview';" class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
+                <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                  <div class="w-14 h-10 rounded-xl bg-espresso-950/90 group-hover:bg-espresso-900 border border-white/20 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
+                    <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-medium">클릭하여 영상 열기</span>
+              </button>
+            `
+            : `<iframe src="${embed.src}" title="${v.title}" class="absolute inset-0 w-full h-full" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
         } else {
-          playerHtml = `<div class="w-full h-full flex items-center justify-center bg-espresso-950 text-espresso-300 text-xs p-4 text-center">미리보기를 지원하지 않는 링크입니다.<br><a href="${v.url}" target="_blank" rel="noopener noreferrer" class="underline mt-2 inline-block text-white">링크 열기</a></div>`;
+          // Dawn Of Light 등 외부 링크 카드 (v.thumb가 있으면 배경 대표 이미지 표시)
+          playerHtml = `
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-espresso-950 text-white p-5 text-center group overflow-hidden">
+              ${v.thumb ? `<img src="${v.thumb}" alt="${v.title}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://placehold.co/640x360/1b1512/e8e2dd?text=No+Preview';" class="absolute inset-0 w-full h-full object-cover ${thumbPos} opacity-75 group-hover:scale-105 transition duration-300" loading="lazy" />` : ''}
+              <div class="absolute inset-0 bg-black/35 group-hover:bg-black/25 transition"></div>
+              <div class="relative z-10 space-y-2">
+                <div class="text-sm font-extrabold drop-shadow">${v.title}</div>
+                <span class="inline-block px-4 py-1.5 rounded-full bg-white text-espresso-950 text-xs font-bold shadow group-hover:bg-espresso-100 transition">외부 링크에서 보기 ↗</span>
+              </div>
+            </a>
+          `;
         }
 
         return `
           <div class="bg-white rounded-2xl overflow-hidden border border-espresso-100 shadow-sm hover:shadow-md transition flex flex-col">
-            <div class="video-player-wrap aspect-video bg-espresso-950 w-full relative">
+            <div class="video-player-wrap aspect-video shrink-0 overflow-hidden bg-espresso-950 w-full relative">
               ${playerHtml}
             </div>
-            <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between">
-              <div class="flex items-start justify-between gap-3">
-                <div class="min-w-0">
-                  <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                    <span class="px-2.5 py-0.5 rounded-md bg-espresso-50 text-espresso-800 border border-espresso-100 text-[11px] font-bold">${badgeText}</span>
-                    ${embed ? `<span class="text-[11px] text-espresso-500">${embed.type}</span>` : ''}
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-2.5">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="px-2 py-0.5 rounded-md bg-espresso-50 text-espresso-800 border border-espresso-100 text-[11px] font-bold whitespace-nowrap flex-shrink-0">${badgeText}</span>
+                    ${embed ? `<span class="text-[11px] text-espresso-500 whitespace-nowrap truncate">${embed.type}</span>` : ''}
                   </div>
-                  <h3 class="font-bold text-espresso-950 text-base leading-snug">${v.title}</h3>
-                  ${v.desc ? `<p class="text-xs text-espresso-500 mt-1">${v.desc}</p>` : ''}
+                  <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-espresso-700 hover:text-espresso-950 bg-espresso-50 hover:bg-espresso-100 px-2.5 py-1 rounded-full border border-espresso-100 transition flex-shrink-0 whitespace-nowrap">
+                    링크 ↗
+                  </a>
                 </div>
-                <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-espresso-700 hover:text-espresso-950 bg-espresso-50 hover:bg-espresso-100 px-3 py-1.5 rounded-full border border-espresso-100 transition flex-shrink-0">
-                  링크 ↗
-                </a>
+                <h3 class="font-bold text-espresso-950 text-base leading-snug break-keep">${v.title}</h3>
+                ${v.desc ? `<p class="text-xs text-espresso-500 mt-1 leading-relaxed break-keep">${v.desc}</p>` : ''}
               </div>
-              <p class="mt-3 pt-2.5 border-t border-espresso-50 text-[10px] text-espresso-300 tracking-wide">${PORTFOLIO_CONFIG.copyrightText}</p>
+              ${v.copyright ? `<p class="pt-2.5 border-t border-espresso-50 text-[10px] text-espresso-300 tracking-wide">${v.copyright}</p>` : ''}
             </div>
           </div>
         `;
@@ -885,16 +970,6 @@
       cover: '웹소설 표지'
     };
 
-    // 구글 드라이브 공유 링크(/file/d/ID/view)를 직접 표시 가능한 고화질 이미지 URL로 변환
-    function toDriveImageUrl(url) {
-      if (!url) return '';
-      const gdMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
-      if (gdMatch) {
-        return `https://drive.google.com/thumbnail?id=${gdMatch[1]}&sz=w1600`;
-      }
-      return url;
-    }
-
     function renderIlluFilters() {
       document.querySelectorAll('.illu-filter-btn').forEach(btn => {
         const active = btn.dataset.filter === currentIlluFilter;
@@ -916,10 +991,23 @@
         const originalIdx = PORTFOLIO_CONFIG.illustrations.indexOf(item);
         const catLabel = ILLU_LABELS[item.category] || item.category;
         const imgSrc = toDriveImageUrl(item.img);
+        const isCover = item.category === 'cover';
+        const fitClass = item.imgFit || (isCover ? 'object-contain' : 'object-cover');
+        const posClass = item.imgPos || (isCover ? 'object-center' : 'object-top');
+        const padClass = isCover ? 'p-2' : '';
+        const scaleClass = item.imgScale || '';
+        const hoverClass = item.hoverScale || (isCover ? 'group-hover:scale-[1.03]' : 'group-hover:scale-105');
         return `
           <div class="flex flex-col gap-1.5">
-            <button onclick="openLightbox(${originalIdx})" class="group relative overflow-hidden rounded-2xl bg-espresso-100 aspect-[4/5] border border-espresso-100 shadow-sm focus:outline-none w-full">
-              <img src="${imgSrc}" alt="${item.title}" class="w-full h-full object-cover object-top transition duration-500 group-hover:scale-105" loading="lazy" />
+            <button type="button" onclick="openLightbox(${originalIdx})" class="group relative overflow-hidden rounded-2xl bg-espresso-100 aspect-[4/5] border border-espresso-100 shadow-sm focus:outline-none w-full ${padClass}">
+              <img
+                src="${imgSrc}"
+                alt="${item.title}"
+                referrerpolicy="no-referrer"
+                onerror="handleDriveImgFallback(this, '${item.img}')"
+                class="w-full h-full ${fitClass} ${posClass} ${scaleClass} ${hoverClass} transition duration-500"
+                loading="lazy"
+              />
               <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/75 text-white text-[11px] font-semibold backdrop-blur-sm">
                 ${catLabel}
               </div>
@@ -928,7 +1016,7 @@
                 <div class="text-espresso-100/80 text-xs">${item.desc}</div>
               </div>
             </button>
-            <p class="text-[10px] text-espresso-300 px-1 text-right tracking-wide">${PORTFOLIO_CONFIG.copyrightText}</p>
+            ${item.copyright ? `<p class="text-[10px] text-espresso-500/70 px-1 text-right tracking-wide">${item.copyright}</p>` : ''}
           </div>
         `;
       }).join('');
@@ -938,9 +1026,15 @@
       const item = PORTFOLIO_CONFIG.illustrations[idx];
       if (!item) return;
       const img = document.getElementById('lightbox-img');
+      img.dataset.fallbackTried = '';
+      img.dataset.origUrl = item.img;
+      img.onerror = function () { handleDriveImgFallback(this, this.dataset.origUrl || ''); };
       img.src = toDriveImageUrl(item.img);
       img.className = 'max-h-[80vh] w-auto rounded-lg shadow-2xl object-contain';
-      document.getElementById('lightbox-caption').textContent = `${item.title} · ${item.desc}  |  ${PORTFOLIO_CONFIG.copyrightText}`;
+      const caption = item.copyright
+        ? `${item.title} · ${item.desc}  |  ${item.copyright}`
+        : `${item.title} · ${item.desc}`;
+      document.getElementById('lightbox-caption').textContent = caption;
       document.getElementById('lightbox-modal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
     }
@@ -960,7 +1054,14 @@
       grid.innerHTML = PORTFOLIO_CONFIG.webtoons.map(w => `
         <article class="bg-white rounded-2xl border border-espresso-100 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
           <div class="aspect-[3/4] w-full overflow-hidden bg-espresso-100 relative">
-            <img src="${w.cover}" alt="${w.title}" class="w-full h-full object-cover" loading="lazy" />
+            <img
+              src="${w.cover}"
+              alt="${w.title}"
+              referrerpolicy="no-referrer"
+              onerror="this.onerror=null; this.src='https://placehold.co/600x800/e8e2dd/1b1512?text=No+Preview';"
+              class="w-full h-full object-cover"
+              loading="lazy"
+            />
             ${w.platform ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/80 text-white text-[11px] font-semibold backdrop-blur-sm">${w.platform}</span>` : ''}
           </div>
           <div class="p-5 flex-1 flex flex-col justify-between gap-4">
@@ -975,7 +1076,6 @@
                 작품 보러가기 ↗
               </a>
             ` : ''}
-            <p class="text-[10px] text-espresso-300 text-center tracking-wide">${PORTFOLIO_CONFIG.copyrightText}</p>
           </div>
         </article>
       `).join('');
@@ -986,7 +1086,7 @@
       const profileAvatarWrap = document.getElementById('profile-avatar-wrap');
       if (PORTFOLIO_CONFIG.profileImageUrl && profileAvatarWrap) {
         profileAvatarWrap.innerHTML =
-          `<img src="${PORTFOLIO_CONFIG.profileImageUrl}" alt="Nyeha 녕해 프로필" class="w-full h-full object-cover" />`;
+          `<img src="${PORTFOLIO_CONFIG.profileImageUrl}" alt="Nyeha 녕해 프로필" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://placehold.co/160x160/1b1512/ffffff?text=NH';" class="w-full h-full object-cover" />`;
       }
 
       document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
