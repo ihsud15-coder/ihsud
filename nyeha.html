@@ -400,7 +400,8 @@
           role: '스토리보드 · 애니메이션 · 컷씬',
           link: 'https://www.youtube.com/playlist?list=PL4Pu4C02rg3kj9t--83qGEUKs7xTgLyFM',
           thumb: 'https://news.nateimg.co.kr/orgImg/sw/2021/10/14/20211013513700.jpg',
-          copyright: 'Copyright © NGELGAMES. All rights reserved.'
+          copyright: 'Copyright © NGELGAMES. All rights reserved.',
+          showTitleFirst: true
         },
         {
           company: "애니메이션 '양의 유언'",
@@ -877,11 +878,11 @@
             : `<div class="w-full aspect-video shrink-0 bg-white/5 flex items-center justify-center text-xs text-espresso-300/60">No Preview</div>`
           }
           <div class="p-4 flex-1 flex flex-col justify-start">
-            <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-bold text-white leading-snug min-w-0">${primaryText}</div>
+            <div class="text-sm font-bold text-white leading-snug break-keep">${primaryText}</div>
+            <div class="flex items-center justify-between gap-2 mt-0.5">
+              <div class="text-xs text-espresso-100/85 leading-snug min-w-0">${secondaryText}</div>
               ${w.link ? `<a href="${w.link}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-white/85 hover:text-white underline underline-offset-4 whitespace-nowrap flex-shrink-0">영상 목록 ↗</a>` : ''}
             </div>
-            <div class="text-xs text-espresso-100/85 mt-0.5 leading-snug">${secondaryText}</div>
             <div class="text-[11px] text-[#d69f6b] mt-1.5 font-medium leading-snug tracking-tight">${w.role}</div>
           </div>
         </article>
