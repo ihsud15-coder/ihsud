@@ -426,7 +426,8 @@
           title: 'OverCloud',
           role: '공동창업 · 영상 총괄 (연출·Live2D·PV)',
           thumb: 'https://pbs.twimg.com/media/GZbx3yQaYAA23tM?format=jpg&name=large',
-          copyright: 'Copyright © Mistsoft. All rights reserved.'
+          copyright: 'Copyright © Mistsoft. All rights reserved.',
+          showTitleFirst: true
         },
         {
           company: '비공개 프로젝트',
@@ -856,7 +857,11 @@
     function renderWorks() {
       const container = document.getElementById('work-list');
       if (!container) return;
-      container.innerHTML = PORTFOLIO_CONFIG.works.map(w => `
+      container.innerHTML = PORTFOLIO_CONFIG.works.map(w => {
+        // showTitleFirst가 true인 항목은 게임/프로젝트명(title)을 윗줄 굵은 제목으로, 회사명(company)을 아랫줄로 표시
+        const primaryText = w.showTitleFirst ? w.title : w.company;
+        const secondaryText = w.showTitleFirst ? w.company : w.title;
+        return `
         <article class="flex flex-col rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:bg-white/10 transition">
           ${w.thumb
             ? `<div class="w-full aspect-video shrink-0 overflow-hidden bg-black/30">
@@ -873,14 +878,15 @@
           }
           <div class="p-4 flex-1 flex flex-col justify-start">
             <div class="flex items-center justify-between gap-2">
-              <div class="text-sm font-bold text-white leading-snug min-w-0">${w.company}</div>
+              <div class="text-sm font-bold text-white leading-snug min-w-0">${primaryText}</div>
               ${w.link ? `<a href="${w.link}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-white/85 hover:text-white underline underline-offset-4 whitespace-nowrap flex-shrink-0">영상 목록 ↗</a>` : ''}
             </div>
-            <div class="text-xs text-espresso-100/85 mt-0.5 leading-snug">${w.title}</div>
+            <div class="text-xs text-espresso-100/85 mt-0.5 leading-snug">${secondaryText}</div>
             <div class="text-[11px] text-[#d69f6b] mt-1.5 font-medium leading-snug tracking-tight">${w.role}</div>
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
 
       // 저작권 문구는 개별 카드 대신 그리드 하단에 통합 표기해 모든 카드 높이·여백을 통일
       const noteEl = document.getElementById('work-copyright-note');
