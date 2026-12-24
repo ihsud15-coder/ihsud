@@ -354,6 +354,29 @@
     </div>
   </div>
 
+  <!-- Google Drive 영상 중앙 재생 모달 -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeVideoModal(event)">
+    <button type="button" onclick="closeVideoModal(null, true)" class="fixed top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition z-10" aria-label="영상 닫기">
+      &times;
+    </button>
+    <div class="w-full max-w-4xl flex flex-col items-center gap-3 my-auto" onclick="event.stopPropagation()">
+      <!-- 작은 3열 카드 대신 충분한 크기를 확보해 Drive 플레이어 밀림·하단 잘림 방지 -->
+      <div class="relative w-full aspect-video min-h-[280px] sm:min-h-[380px] max-h-[72vh] rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/10">
+        <iframe id="video-modal-iframe" src="" title="영상 플레이어" class="w-full h-full border-0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+      </div>
+      <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 bg-espresso-950/85 border border-white/10 px-4 py-3 rounded-xl backdrop-blur-sm">
+        <div class="min-w-0">
+          <p id="video-modal-title" class="text-white text-sm font-bold leading-snug break-keep"></p>
+          <p id="video-modal-desc" class="text-espresso-300 text-xs mt-0.5 break-keep"></p>
+          <p id="video-modal-copyright" class="text-[10px] text-espresso-300/70 mt-1 hidden"></p>
+        </div>
+        <a id="video-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-full bg-white text-espresso-950 hover:bg-espresso-100 text-xs font-bold whitespace-nowrap flex-shrink-0 transition">
+          Google Drive에서 열기 ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 알림 메시지 -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-espresso-950 text-white text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
     알림 메시지
@@ -426,11 +449,11 @@
           copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         {
-          title: '신의 탑M : 위대한 여정 캐릭터 등장 컷씬 (파츠애니메이션 + 리소스 작업)',
+          title: '신의 탑M : 위대한 여정 | 캐릭터 등장 컷씬',
           category: 'live2d',
           group: '신의 탑M · 파츠 애니메이션',
           url: 'https://drive.google.com/file/d/1TvzSDruBZ6PcujJeGEUWv4tfjalrHdPw/view?usp=drive_link',
-          desc: '엔젤게임즈 · 신의 탑M : 위대한 여정',
+          desc: '파츠애니메이션 · 리소스 작업',
           copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         // --- 애니메이션 촬영·보정 (Dawn Of Light → 양의 유언 → BOO 순서) ---
@@ -441,13 +464,13 @@
           url: 'https://x.com/_NAKGAE/status/2004889702751764618/photo/1',
           thumb: 'https://pbs.twimg.com/media/G8xTzkLbAAA8OjL?format=jpg&name=4096x4096',
           thumbPos: 'object-[50%_25%]',
-          desc: 'SBS 애니갤러리 방영 · 촬영·기술감독 · 수상 (아직 풀영상 공개 전)'
+          desc: 'SBS 애니갤러리 방영 · 촬영·기술감독 · 수상 (공개 전)'
         },
         {
           title: '양의 유언 | N.E.X.T. 지원사업',
           category: 'compositing',
           group: '애니메이션 촬영·보정',
-          url: 'https://youtu.be/cGFNuULjYgs?si=-4vURLspQIB0q09B',
+          url: 'https://youtu.be/qc_tAP8IrQo?si=WpJknyqpbFUJX2kx',
           thumb: 'https://i.ytimg.com/vi/qc_tAP8IrQo/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAFrIj6p2YKs7XUuULVhIwWJPGN9w',
           desc: 'SBS 애니갤러리 방영 · 촬영·기술감독'
         },
@@ -455,7 +478,7 @@
           title: 'BOO | N.E.X.T. 지원사업',
           category: 'compositing',
           group: '애니메이션 촬영·보정',
-          url: 'https://youtu.be/MpE995SHvsk?si=u72SjBpUeaWzbFJV',
+          url: 'https://youtu.be/cjJBQfCSv-c?si=NfRl3RS6gBApsrY0',
           thumb: 'https://i.ytimg.com/vi/cjJBQfCSv-c/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAnzIkmfEFfB1VO0hsjSt6xl4Tigw',
           desc: 'SBS 애니갤러리 방영 · 촬영 · 수상'
         },
@@ -479,7 +502,7 @@
           copyright: 'Copyright © Mistsoft. All rights reserved.'
         },
         {
-          title: '인게임 플레이 트레일러ㅣ캐릭터 & 인게임 Teaser',
+          title: '캐릭터 & 인게임 Teaser',
           category: 'live2d',
           group: 'OverCloud · 파츠 애니메이션',
           url: 'https://youtu.be/1_70uITqZiI?si=hpfPbj6ekCF7MINl',
@@ -737,6 +760,66 @@
       wrap.appendChild(iframe);
     }
 
+    // 비디오 썸네일 로딩 실패 시 lh3 직링크로 1회 재시도 후, 최종 실패 시 이미지 숨김(배경 그라데이션+재생버튼 유지)
+    function handleVideoThumbFallback(img, originalUrl) {
+      if (!img.dataset.fallbackTried) {
+        img.dataset.fallbackTried = '1';
+        const match = (originalUrl || '').match(/(?:\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+        if (match && (originalUrl || '').includes('drive.google.com')) {
+          img.src = `https://lh3.googleusercontent.com/d/${match[1]}`;
+          return;
+        }
+      }
+      img.onerror = null;
+      img.style.display = 'none';
+    }
+
+    // Google Drive 등 작은 카드에서 상단 바·밀림 현상이 생기는 영상을 큰 중앙 모달로 재생
+    function openVideoModal(idx) {
+      const v = PORTFOLIO_CONFIG.videos[idx];
+      if (!v) return;
+      const embed = toEmbedUrl(v.url);
+      if (!embed) return;
+
+      const modal = document.getElementById('video-modal');
+      const iframe = document.getElementById('video-modal-iframe');
+      const titleEl = document.getElementById('video-modal-title');
+      const descEl = document.getElementById('video-modal-desc');
+      const copyEl = document.getElementById('video-modal-copyright');
+      const linkEl = document.getElementById('video-modal-link');
+      if (!modal || !iframe) return;
+
+      iframe.title = v.title;
+      iframe.src = embed.src;
+      if (titleEl) titleEl.textContent = v.title;
+      if (descEl) {
+        descEl.textContent = v.desc || '';
+        descEl.classList.toggle('hidden', !v.desc);
+      }
+      if (copyEl) {
+        copyEl.textContent = v.copyright || '';
+        copyEl.classList.toggle('hidden', !v.copyright);
+      }
+      if (linkEl) {
+        linkEl.href = v.url;
+        linkEl.textContent = `${embed.type}에서 열기 ↗`;
+      }
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeVideoModal(event, force = false) {
+      if (force || (event && event.target.id === 'video-modal')) {
+        const modal = document.getElementById('video-modal');
+        const iframe = document.getElementById('video-modal-iframe');
+        // 닫을 때 src를 비워 백그라운드 음성 재생 중지
+        if (iframe) iframe.src = '';
+        if (modal) modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
     /* ==================== 탭 전환 ==================== */
     function switchTab(tab) {
       currentTab = tab;
@@ -876,19 +959,21 @@
             </a>
           `;
         } else if (embed && embed.type === 'Google Drive') {
-          playerHtml = v.thumb
-            ? `
-              <button type="button" onclick="playVideoByIndex(this, ${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none">
-                <img src="${v.thumb}" alt="${v.title}" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://placehold.co/640x360/1b1512/e8e2dd?text=No+Preview';" class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
-                <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
-                  <div class="w-14 h-10 rounded-xl bg-espresso-950/90 group-hover:bg-espresso-900 border border-white/20 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
-                    <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-                  </div>
+          // 작은 카드 안에 Drive iframe을 직접 넣으면 상단 바 때문에 영상·재생 버튼이 아래로 밀리므로,
+          // 썸네일 카드 표시 후 클릭 시 큰 중앙 모달(openVideoModal)에서 재생
+          const driveThumbSrc = v.thumb || toDriveImageUrl(v.url);
+          const driveThumbOrigin = v.thumb ? '' : v.url;
+          playerHtml = `
+            <button type="button" onclick="openVideoModal(${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-gradient-to-br from-espresso-950 to-espresso-800 focus:outline-none">
+              <img src="${driveThumbSrc}" data-orig-url="${driveThumbOrigin}" alt="${v.title}" referrerpolicy="no-referrer" onerror="handleVideoThumbFallback(this, this.dataset.origUrl || '')" class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
+              <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                <div class="w-14 h-10 rounded-xl bg-espresso-950/90 group-hover:bg-espresso-900 border border-white/25 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
+                  <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </div>
-                <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-medium">클릭하여 영상 열기</span>
-              </button>
-            `
-            : `<iframe src="${embed.src}" title="${v.title}" class="absolute inset-0 w-full h-full" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>`;
+              </div>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-medium">클릭하여 크게 재생</span>
+            </button>
+          `;
         } else {
           // Dawn Of Light 등 외부 링크 카드 (v.thumb가 있으면 배경 대표 이미지 표시)
           playerHtml = `
@@ -1132,7 +1217,10 @@
       }
 
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') closeLightbox(null, true);
+        if (e.key === 'Escape') {
+          closeLightbox(null, true);
+          closeVideoModal(null, true);
+        }
       });
 
       switchTab('about');
