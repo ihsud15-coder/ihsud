@@ -284,7 +284,7 @@
       <div class="mb-8">
         <p class="text-xs font-bold tracking-widest text-espresso-500 uppercase mb-1">Webtoon Works</p>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso-950">웹툰 참여작</h2>
-        <p class="text-sm text-espresso-500 mt-1">참여한 작품의 표지와 담당 파트를 모아두었습니다.</p>
+        <p class="text-sm text-espresso-500 mt-1">참여한 작품의 표지, 담당 파트, 플랫폼 링크를 모아두었습니다.</p>
       </div>
 
       <!-- 웹툰 표지 + 정보 카드 그리드 -->
@@ -419,6 +419,38 @@
         <a id="video-modal-link" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-full bg-white text-espresso-950 hover:bg-espresso-100 text-xs font-bold whitespace-nowrap flex-shrink-0 transition">
           영상 페이지에서 열기 ↗
         </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 웹툰 원고 페이지 갤러리 모달 (너의 궤적 등 외부 링크 대체) -->
+  <div id="webtoon-viewer-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="closeWebtoonViewer(event)">
+    <div class="relative w-full max-w-6xl max-h-[90vh] bg-espresso-950 rounded-2xl border border-white/10 shadow-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
+      <!-- 모달 헤더 -->
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-espresso-950/95 sticky top-0 z-10 shrink-0">
+        <div class="min-w-0">
+          <h3 id="webtoon-viewer-title" class="text-white font-bold text-sm sm:text-base truncate"></h3>
+          <p id="webtoon-viewer-subtitle" class="text-espresso-300 text-xs mt-0.5 truncate"></p>
+        </div>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <div class="flex items-center gap-1 bg-white/10 p-1 rounded-full">
+            <button type="button" id="wv-mode-grid" onclick="setWebtoonViewerMode('grid')" class="px-3 py-1 rounded-full text-[11px] font-bold bg-white text-espresso-950 transition">
+              전체 보기
+            </button>
+            <button type="button" id="wv-mode-scroll" onclick="setWebtoonViewerMode('scroll')" class="px-3 py-1 rounded-full text-[11px] font-semibold text-espresso-100/80 hover:text-white transition">
+              스크롤 보기
+            </button>
+          </div>
+          <button type="button" onclick="closeWebtoonViewer(null, true)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center text-2xl transition flex-shrink-0" aria-label="원고 뷰어 닫기">
+            &times;
+          </button>
+        </div>
+      </div>
+      <!-- 원고 이미지 뷰어 영역 (기본: 2줄 전체 보기 10/11열 · 전환: 세로 연속 스크롤) -->
+      <div id="webtoon-viewer-body" class="flex-1 overflow-y-auto p-4 sm:p-6">
+        <div id="webtoon-viewer-grid" class="w-full space-y-3">
+          <!-- JS(openWebtoonViewer)에서 렌더링 -->
+        </div>
       </div>
     </div>
   </div>
@@ -708,28 +740,53 @@
         }
       ],
 
-      // 5. 웹툰 참여작 목록 (띄어쓰기 통일 반영)
+      // 5. 웹툰 참여작 목록 (띄어쓰기 통일 · 링크 연결 반영)
       webtoons: [
         {
           title: '나는 이 빙의를 끝내려 한다',
           platform: '카카오페이지',
           role: '선화 어시 (시즌 1) · 메인 표지 · 이벤트 표지 채색 보정',
-          link: '',
+          link: 'https://page.kakao.com/content/71166123/',
           cover: 'https://pbs.twimg.com/media/HWhjelMawAArh-q?format=jpg&name=large'
         },
         {
           title: '그렇게, 그 괴물과 두 번 결혼했다',
           platform: '네이버웹툰',
+          tag: '성인물',
           role: '선화 어시 (시즌 1~2)',
-          link: '',
+          link: 'https://comic.naver.com/webtoon/list?titleId=841816&tab=dailyPlus',
           cover: 'https://pbs.twimg.com/media/HChzo-DawAIVW9q?format=jpg&name=medium'
         },
         {
           title: '너의 궤적',
           platform: '리디북스 · 알라딘 · 포스타입',
+          tag: 'GL · 성인물',
           role: '외전 프롤로그 작화 전 공정',
           link: '',
-          cover: 'https://img.ridicdn.net/cover/5749000006/xxlarge'
+          cover: 'https://img.ridicdn.net/cover/5749000006/xxlarge',
+          pages: [
+            'https://drive.google.com/file/d/1wuVsqIhzewJ4EWJs0uN45tyr3Pxr0jzL/view?usp=drive_link',
+            'https://drive.google.com/file/d/1s_FCFKK6GrmHbRNReHSS0HtAjb0p6w7g/view?usp=drive_link',
+            'https://drive.google.com/file/d/14QyDYKYITucbp4Xx5dTJzu0ZHmZYw2SQ/view?usp=sharing',
+            'https://drive.google.com/file/d/1ssi2-DrGIe9KEppbpPW-yxNbQUJSwBN_/view?usp=sharing',
+            'https://drive.google.com/file/d/1PP7oi1sSG86Ssw8nyON1N4_-i-SO7Nci/view?usp=sharing',
+            'https://drive.google.com/file/d/1-Jprzh8yvo0NNV1lva73o2g1C5PsY3Ul/view?usp=sharing',
+            'https://drive.google.com/file/d/1-l25kNcT2DvN0XiENZayIjqY9_M64-SA/view?usp=sharing',
+            'https://drive.google.com/file/d/1vUVzntguTodx7t7I3WBVGGsQPFNuwVg1/view?usp=sharing',
+            'https://drive.google.com/file/d/1Vz_FxG4kQWojSr3rztHsmtz-V5qTx_uu/view?usp=sharing',
+            'https://drive.google.com/file/d/1r2NWukkq1eYu9n5a6XYeUN7VO-NSuZb8/view?usp=sharing',
+            'https://drive.google.com/file/d/14zRtAVk58BMtKJbxbNlpiXOQEMLs6fDI/view?usp=sharing',
+            'https://drive.google.com/file/d/1m_1IiiccBVDWjbY2uCgSS73wnZawQ9fL/view?usp=sharing',
+            'https://drive.google.com/file/d/12c6omKlLkT5vrlR4-GQVwZUNjFCxiqGg/view?usp=sharing',
+            'https://drive.google.com/file/d/1K_vfF_MwQNcXe6AvxEDVjNIiq3E22xzS/view?usp=sharing',
+            'https://drive.google.com/file/d/1XjCuxCi7SwojjOZQK8otZeLrDURqdnAi/view?usp=sharing',
+            'https://drive.google.com/file/d/1c8Dqzc0T7MP6FzGQMuLQ-vLhCaheXbAl/view?usp=sharing',
+            'https://drive.google.com/file/d/19CJGgxtFqAfiXvsdxjI8iAaWXNWBqqBk/view?usp=sharing',
+            'https://drive.google.com/file/d/14EF_CA_Nyw5waqCMtZvnA2pXsHcUH56e/view?usp=sharing',
+            'https://drive.google.com/file/d/1ICPbA1Vq_4BqNugQ-dN_zqbmhGlgxtNY/view?usp=sharing',
+            'https://drive.google.com/file/d/16y6cPXO1d__Ws_LN7dM9o22qkcLc_tTV/view?usp=sharing',
+            'https://drive.google.com/file/d/13W9bDRgMUhbxgApiZDxvtW8c-8ThFrV9/view?usp=sharing'
+          ]
         }
       ]
     };
@@ -1541,35 +1598,168 @@
       const grid = document.getElementById('webtoon-grid');
       if (!grid) return;
 
-      grid.innerHTML = PORTFOLIO_CONFIG.webtoons.map(w => `
-        <article class="bg-white rounded-2xl border border-espresso-100 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
-          <div class="aspect-[3/4] w-full overflow-hidden bg-espresso-100 relative">
+      grid.innerHTML = PORTFOLIO_CONFIG.webtoons.map((w, idx) => {
+        const hasPages = Array.isArray(w.pages) && w.pages.length > 0;
+        const actionHtml = hasPages
+          ? `<button type="button" onclick="openWebtoonViewer(${idx})" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-espresso-50 hover:bg-espresso-950 text-espresso-900 hover:text-white border border-espresso-100 text-xs font-bold transition">
+              작품 보기 (${w.pages.length}p)
+            </button>`
+          : w.link
+            ? `<a href="${w.link}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-espresso-50 hover:bg-espresso-950 text-espresso-900 hover:text-white border border-espresso-100 text-xs font-bold transition">
+              작품 보러가기 ↗
+            </a>`
+            : '';
+
+        const tagHtml = w.tag
+          ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-espresso-950/80 text-white text-[11px] font-semibold backdrop-blur-sm">${w.tag}</span>`
+          : '';
+
+        return `
+          <article class="bg-white rounded-2xl overflow-hidden border border-espresso-100 shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="relative aspect-[3/4] bg-espresso-100 overflow-hidden">
+              <img
+                src="${w.cover}"
+                alt="${w.title}"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null; this.src='https://placehold.co/600x800/e8e2dd/1b1512?text=Webtoon';"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+              ${tagHtml}
+            </div>
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div>
+                <div class="text-[11px] font-bold text-espresso-500 uppercase tracking-wide">${w.platform}</div>
+                <h3 class="text-lg font-extrabold text-espresso-950 mt-0.5 leading-snug break-keep">${w.title}</h3>
+                <p class="text-xs text-espresso-500 mt-1.5 leading-relaxed break-keep">${w.role}</p>
+              </div>
+              ${actionHtml}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    let currentWebtoonViewerMode = 'grid';
+    let currentWebtoonViewerPages = [];
+
+    function setWebtoonViewerMode(mode) {
+      currentWebtoonViewerMode = mode === 'scroll' ? 'scroll' : 'grid';
+      const gridEl = document.getElementById('webtoon-viewer-grid');
+      const bodyEl = document.getElementById('webtoon-viewer-body');
+      const scrollBtn = document.getElementById('wv-mode-scroll');
+      const gridBtn = document.getElementById('wv-mode-grid');
+      if (!gridEl) return;
+
+      const isScroll = currentWebtoonViewerMode === 'scroll';
+      const items = Array.from(gridEl.querySelectorAll('.wv-item'));
+
+      if (isScroll) {
+        gridEl.className = 'max-w-2xl mx-auto flex flex-col gap-0 rounded-xl overflow-hidden shadow-2xl border border-white/10';
+        gridEl.innerHTML = '';
+        items.forEach(el => {
+          el.className = 'wv-item w-full bg-black';
+          const hdr = el.querySelector('.wv-item-header');
+          if (hdr) hdr.classList.add('hidden');
+          gridEl.appendChild(el);
+        });
+      } else {
+        // 21페이지 기준 1줄 10장 / 2줄 11장 가로 배치
+        const total = items.length;
+        const firstRowCount = total === 21 ? 10 : Math.ceil(total / 2);
+        const row1 = items.slice(0, firstRowCount);
+        const row2 = items.slice(firstRowCount);
+
+        gridEl.className = 'w-full space-y-3';
+        gridEl.innerHTML = '';
+
+        const buildRow = (rowItems, colsCount) => {
+          if (rowItems.length === 0) return null;
+          const row = document.createElement('div');
+          row.className = 'grid grid-cols-5 lg:grid-cols-none gap-2 items-start';
+          row.style.gridTemplateColumns = `repeat(${colsCount}, minmax(0, 1fr))`;
+          rowItems.forEach(el => {
+            el.className = 'wv-item bg-black/40 rounded-lg overflow-hidden border border-white/10';
+            const hdr = el.querySelector('.wv-item-header');
+            if (hdr) hdr.classList.remove('hidden');
+            row.appendChild(el);
+          });
+          return row;
+        };
+
+        const r1 = buildRow(row1, row1.length);
+        const r2 = buildRow(row2, row2.length);
+        if (r1) gridEl.appendChild(r1);
+        if (r2) gridEl.appendChild(r2);
+      }
+
+      if (scrollBtn) {
+        scrollBtn.className = isScroll
+          ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-white text-espresso-950 transition'
+          : 'px-3 py-1 rounded-full text-[11px] font-semibold text-espresso-100/80 hover:text-white transition';
+      }
+      if (gridBtn) {
+        gridBtn.className = !isScroll
+          ? 'px-3 py-1 rounded-full text-[11px] font-bold bg-white text-espresso-950 transition'
+          : 'px-3 py-1 rounded-full text-[11px] font-semibold text-espresso-100/80 hover:text-white transition';
+      }
+      if (bodyEl) bodyEl.scrollTop = 0;
+    }
+    window.setWebtoonViewerMode = setWebtoonViewerMode;
+
+    function openWebtoonViewer(idx) {
+      const w = PORTFOLIO_CONFIG.webtoons[idx];
+      if (!w || !Array.isArray(w.pages) || w.pages.length === 0) return;
+
+      const modal = document.getElementById('webtoon-viewer-modal');
+      const titleEl = document.getElementById('webtoon-viewer-title');
+      const subEl = document.getElementById('webtoon-viewer-subtitle');
+      const gridEl = document.getElementById('webtoon-viewer-grid');
+      if (!modal || !gridEl) return;
+
+      currentWebtoonViewerPages = w.pages;
+      if (titleEl) titleEl.textContent = w.title;
+      if (subEl) subEl.textContent = `${w.tag ? w.tag + ' · ' : ''}${w.role} · 총 ${w.pages.length}페이지`;
+
+      gridEl.innerHTML = w.pages.map((url, pIdx) => {
+        const imgSrc = toDriveImageUrl(url);
+        return `
+          <figure class="wv-item w-full bg-black">
+            <div class="wv-item-header px-1.5 py-1 text-[10px] font-semibold text-espresso-300 border-b border-white/10 text-center">
+              ${String(pIdx + 1).padStart(2, '0')}
+            </div>
             <img
-              src="${w.cover}"
-              alt="${w.title}"
+              src="${imgSrc}"
+              data-orig-url="${url}"
+              alt="${w.title} ${pIdx + 1}페이지"
               referrerpolicy="no-referrer"
-              onerror="this.onerror=null; this.src='https://placehold.co/600x800/e8e2dd/1b1512?text=No+Preview';"
-              class="w-full h-full object-cover"
+              class="w-full h-auto block"
               loading="lazy"
             />
-            ${w.platform ? `<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/80 text-white text-[11px] font-semibold backdrop-blur-sm">${w.platform}</span>` : ''}
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between gap-4">
-            <div>
-              <h3 class="font-bold text-espresso-950 text-base leading-snug">${w.title}</h3>
-              <p class="text-xs text-espresso-500 mt-1.5">
-                <span class="font-semibold text-espresso-800">담당 파트</span> · ${w.role}
-              </p>
-            </div>
-            ${w.link ? `
-              <a href="${w.link}" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-espresso-50 hover:bg-espresso-950 text-espresso-900 hover:text-white border border-espresso-100 text-xs font-bold transition">
-                작품 보러가기 ↗
-              </a>
-            ` : ''}
-          </div>
-        </article>
-      `).join('');
+          </figure>
+        `;
+      }).join('');
+
+      gridEl.querySelectorAll('img[data-orig-url]').forEach(img => {
+        img.onerror = function () {
+          handleDriveImgFallback(this, this.dataset.origUrl || '');
+        };
+      });
+
+      setWebtoonViewerMode('grid');
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
+    window.openWebtoonViewer = openWebtoonViewer;
+
+    function closeWebtoonViewer(event, force = false) {
+      if (force || (event && event.target.id === 'webtoon-viewer-modal')) {
+        const modal = document.getElementById('webtoon-viewer-modal');
+        if (modal) modal.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+    window.closeWebtoonViewer = closeWebtoonViewer;
 
     /* ==================== 초기화 & 이벤트 바인딩 ==================== */
     window.addEventListener('DOMContentLoaded', () => {
@@ -1640,6 +1830,7 @@
         if (e.key === 'Escape') {
           closeLightbox(null, true);
           closeVideoModal(null, true);
+          closeWebtoonViewer(null, true);
         }
       });
 
