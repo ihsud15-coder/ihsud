@@ -64,6 +64,14 @@
     ::-webkit-scrollbar-thumb:hover {
       background: #7a685b;
     }
+    /* 일러스트 카드 얼굴 정밀 크롭 및 호버 확대 (CSS 변수 기반 · 여백 노출 방지) */
+    .illu-crop-img {
+      transform-origin: 0 0;
+      transform: translate(var(--tx, 0%), var(--ty, 0%)) scale(var(--s, 1));
+    }
+    .group:hover .illu-crop-img {
+      transform: translate(var(--tx-hover, var(--tx, 0%)), var(--ty-hover, var(--ty, 0%))) scale(var(--s-hover, 1.05));
+    }
   </style>
 </head>
 <body class="bg-espresso-50 text-espresso-950 font-sans antialiased min-h-screen flex flex-col">
@@ -597,53 +605,65 @@
           hoverScale: 'group-hover:scale-[1.52]',
           copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
-        // --- 전신 작업 (7장) ---
+        // --- 전신 작업 (6장) --- (캡처 기준 얼굴 중앙 정렬 · 눈높이 ~31% · 얼굴 크기 통일)
         {
           title: '캐릭터 전신 01',
           category: 'illustration',
           desc: 'Character Standing · 전신 일러스트',
-          img: 'https://drive.google.com/file/d/1J9v_h73icF0BRgpsT-nDw84waP6phL4y/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/1J9v_h73icF0BRgpsT-nDw84waP6phL4y/view?usp=drive_link',
+          imgPos: 'object-top',
+          crop: { scale: 1.58, tx: -32.0, ty: 6.5, allowTopGap: true, bg: '#eae8e4' }
         },
         {
           title: '캐릭터 전신 02',
           category: 'illustration',
           desc: 'Character Standing · 전신 일러스트',
-          img: 'https://drive.google.com/file/d/1oFmvAC9Hg7JDJPdKbYyBZq1VDtk-C-3i/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/1oFmvAC9Hg7JDJPdKbYyBZq1VDtk-C-3i/view?usp=drive_link',
+          imgPos: 'object-top',
+          crop: { scale: 2.35, tx: -58.2, ty: -33.6 }
         },
         {
           title: '캐릭터 전신 03',
           category: 'illustration',
           desc: 'Character Standing · 전신 일러스트',
-          img: 'https://drive.google.com/file/d/1qQF2d-VfMyX56iq3OkgFJ4b28mlWumwj/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/1qQF2d-VfMyX56iq3OkgFJ4b28mlWumwj/view?usp=drive_link',
+          imgPos: 'object-[50%_10%]',
+          crop: { scale: 2.80, tx: -92.0, ty: -85.5 }
         },
         {
           title: '캐릭터 전신 04',
           category: 'illustration',
           desc: 'Character Standing · 전신 일러스트',
-          img: 'https://drive.google.com/file/d/10pHjd1NOyrw9AbXEMY2wsFZZjgfkx4EM/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/10pHjd1NOyrw9AbXEMY2wsFZZjgfkx4EM/view?usp=drive_link',
+          imgPos: 'object-top',
+          crop: { scale: 1.68, tx: -35.2, ty: -6.6 }
         },
         {
           title: '캐릭터 전신 05',
           category: 'illustration',
           desc: 'Character Standing · 전신 일러스트',
-          img: 'https://drive.google.com/file/d/1HgFWgPG6I5sh94E6H5vDMdgytvCVMxis/view?usp=drive_link'
+          img: 'https://drive.google.com/file/d/1HgFWgPG6I5sh94E6H5vDMdgytvCVMxis/view?usp=drive_link',
+          imgPos: 'object-top',
+          crop: { scale: 1.36, tx: -10.2, ty: 0 }
         },
         {
           title: '캐릭터 전신 06',
           category: 'illustration',
           desc: 'Character Standing · 전신 일러스트',
-          img: 'https://drive.google.com/file/d/1hM9kcpfqs2LIb_00bd-MM34OyHc0afQS/view?usp=drive_link'
-        },
-        {
-          title: '캐릭터 전신 07',
-          category: 'illustration',
-          desc: 'Character Standing · 전신 일러스트',
-          img: 'https://drive.google.com/file/d/1X20hMhO_c6krToN72RCYO91azuevxFcC/view?usp=drive_link',
-          imgPos: 'object-[25%_0%]'
+          img: 'https://drive.google.com/file/d/1hM9kcpfqs2LIb_00bd-MM34OyHc0afQS/view?usp=drive_link',
+          imgPos: 'object-top',
+          crop: { scale: 1.50, tx: -21.9, ty: -5.0 }
         },
         // --- 추가 일러스트 ---
         {
           title: '일러스트 작업 01',
+          category: 'illustration',
+          desc: 'Illustration · 일러스트',
+          img: 'https://drive.google.com/file/d/1X20hMhO_c6krToN72RCYO91azuevxFcC/view?usp=drive_link',
+          imgPos: 'object-[25%_0%]'
+        },
+        {
+          title: '일러스트 작업 02',
           category: 'illustration',
           desc: 'Illustration · 일러스트',
           img: 'https://drive.google.com/file/d/15WmkyHQWnS21pj3qbiKkevAqU7cwPqjM/view?usp=drive_link'
@@ -1372,18 +1392,41 @@
         const padClass = isCover ? 'p-2' : '';
         const scaleClass = item.imgScale || '';
         const hoverClass = item.hoverScale || (isCover ? 'group-hover:scale-[1.03]' : 'group-hover:scale-105');
+        const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
+        let transformClass = `${scaleClass} ${hoverClass}`;
+        let transformStyle = '';
+        let btnStyle = '';
+        if (item.crop && typeof item.crop.scale === 'number') {
+          const s = Math.max(item.crop.scale, 1);
+          const minT = -(s - 1) * 100;
+          const allowTopGap = !!item.crop.allowTopGap;
+          const maxTy = allowTopGap ? 20 : 0;
+          const tx = clamp(item.crop.tx || 0, minT, 0);
+          const ty = clamp(item.crop.ty || 0, minT, maxTy);
+          // 호버 시에도 얼굴 중심(50%, 31%) 기준으로 자연스럽게 확대하며 빈 여백 노출 방지
+          const sHover = +(s * 1.05).toFixed(3);
+          const minTHover = -(sHover - 1) * 100;
+          const txHover = clamp(1.05 * tx - 0.05 * 50, minTHover, 0);
+          const tyHover = clamp(1.05 * ty - 0.05 * 31, minTHover, maxTy);
+          transformClass = 'illu-crop-img';
+          transformStyle = `style="--s:${s}; --tx:${tx.toFixed(1)}%; --ty:${ty.toFixed(1)}%; --s-hover:${sHover}; --tx-hover:${txHover.toFixed(1)}%; --ty-hover:${tyHover.toFixed(1)}%;"`;
+          if (item.crop.bg) {
+            btnStyle = `style="background-color:${item.crop.bg};"`;
+          }
+        }
         return `
           <div class="flex flex-col gap-1.5">
-            <button type="button" onclick="openLightbox(${originalIdx})" class="group relative overflow-hidden rounded-2xl bg-espresso-100 aspect-[4/5] border border-espresso-100 shadow-sm focus:outline-none w-full ${padClass}">
+            <button type="button" onclick="openLightbox(${originalIdx})" ${btnStyle} class="group relative overflow-hidden rounded-2xl bg-espresso-100 aspect-[4/5] border border-espresso-100 shadow-sm focus:outline-none w-full ${padClass}">
               <img
                 src="${imgSrc}"
                 data-orig-url="${item.img}"
                 alt="${item.title}"
                 referrerpolicy="no-referrer"
-                class="w-full h-full ${fitClass} ${posClass} ${scaleClass} ${hoverClass} transition duration-500"
+                ${transformStyle}
+                class="block w-full h-full ${fitClass} ${posClass} ${transformClass} transition duration-500"
                 loading="lazy"
               />
-              <div class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-espresso-950/75 text-white text-[11px] font-semibold backdrop-blur-sm">
+              <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-espresso-950/75 text-white text-[11px] font-semibold backdrop-blur-sm">
                 ${catLabel}
               </div>
               <div class="absolute inset-0 bg-gradient-to-t from-espresso-950/85 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-4 text-left">
