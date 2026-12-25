@@ -464,7 +464,7 @@
           group: '신의 탑M · 파츠 애니메이션',
           url: 'https://www.youtube.com/playlist?list=PL4Pu4C02rg3kj9t--83qGEUKs7xTgLyFM',
           thumb: 'https://news.nateimg.co.kr/orgImg/sw/2021/10/14/20211013513700.jpg',
-          desc: '엔젤게임즈 · 스토리보드 · 애니메이션 · 컷신 (재생목록)',
+          desc: '스토리보드 · 애니메이션 · 컷신 (재생목록)',
           copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         {
@@ -476,12 +476,12 @@
           copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         {
-          title: '신의 탑M : 위대한 여정 | 인게임 컷신',
+          title: '신의 탑M : 위대한 여정 | 시나리오 컷신',
           category: 'live2d',
           group: '신의 탑M · 파츠 애니메이션',
           url: 'https://www.youtube.com/playlist?list=PLNSi5mUN2r4E',
           thumb: 'https://i.ytimg.com/vi/bB27xXXQgUw/maxresdefault.jpg',
-          desc: '엔젤게임즈 · 신의 탑M : 위대한 여정',
+          desc: '파츠애니메이션',
           copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
         // --- 애니메이션 촬영·보정 (Dawn Of Light → 양의 유언 → BOO 순서) ---
@@ -508,7 +508,20 @@
           group: '애니메이션 촬영·보정',
           url: 'https://youtu.be/cjJBQfCSv-c?si=NfRl3RS6gBApsrY0',
           thumb: 'https://i.ytimg.com/vi/cjJBQfCSv-c/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAnzIkmfEFfB1VO0hsjSt6xl4Tigw',
-          desc: 'SBS 애니갤러리 방영 · 촬영 · 수상'
+          desc: 'SBS 애니갤러리 방영 · 촬영 · 수상',
+          // 카드 내부 전환 버튼용 영상 목록 (FULL 영상 / 담당 파트)
+          variants: [
+            {
+              label: 'FULL 영상',
+              url: 'https://youtu.be/cjJBQfCSv-c?si=NfRl3RS6gBApsrY0',
+              title: 'BOO | N.E.X.T. 지원사업 (FULL 영상)'
+            },
+            {
+              label: '담당 파트',
+              url: 'https://youtu.be/D4Hk9ZrLWXM',
+              title: 'BOO | N.E.X.T. 지원사업 (담당 파트)'
+            }
+          ]
         },
         // --- OverCloud · 파츠 애니메이션 ---
         {
@@ -740,80 +753,136 @@
     }
     window.handleDriveImgFallback = handleDriveImgFallback;
 
+    // 영상 썸네일 로딩 실패 시 대체 이미지 처리 (maxresdefault -> hqdefault -> 플레이스홀더)
+    function handleVideoThumbFallback(img, originalUrl) {
+      if (!img.dataset.fallbackTried) {
+        img.dataset.fallbackTried = '1';
+        if ((originalUrl || '').includes('maxresdefault.jpg')) {
+          img.src = originalUrl.replace('maxresdefault.jpg', 'hqdefault.jpg');
+          return;
+        }
+      }
+      if (img.dataset.fallbackFailed) return;
+      img.dataset.fallbackFailed = '1';
+      img.onerror = null;
+      img.src = 'https://placehold.co/640x360/1b1512/c7b8ad?text=No+Preview';
+    }
+    window.handleVideoThumbFallback = handleVideoThumbFallback;
+
+    function closeVideoModal(event, force = false) {
+      if (force || (event && event.target.id === 'video-modal')) {
+        const modal = document.getElementById('video-modal');
+        const iframe = document.getElementById('video-modal-iframe');
+        if (modal) modal.classList.add('hidden');
+        if (iframe) iframe.src = 'about:blank';
+        document.body.style.overflow = '';
+      }
+    }
+    window.closeVideoModal = closeVideoModal;
+
+    // Google Drive 영상을 중앙 모달로 여는 헬퍼 (#video-modal 요소와 연동)
+    function openVideoModal(idx) {
+      const v = PORTFOLIO_CONFIG.videos[idx];
+      if (!v) return;
+      const embed = toEmbedUrl(v.url);
+      if (!embed) return;
+
+      const modal = document.getElementById('video-modal');
+      const iframe = document.getElementById('video-modal-iframe');
+      const shield = document.getElementById('video-modal-popout-shield');
+      const titleEl = document.getElementById('video-modal-title');
+      const descEl = document.getElementById('video-modal-desc');
+      const volNoteEl = document.getElementById('video-modal-volume-note');
+      const copyEl = document.getElementById('video-modal-copyright');
+      const linkEl = document.getElementById('video-modal-link');
+      const isDrive = embed.type === 'Google Drive';
+
+      if (iframe) iframe.src = embed.src;
+      if (shield) shield.classList.toggle('hidden', !isDrive);
+      if (titleEl) titleEl.textContent = v.title || '';
+      if (descEl) descEl.textContent = v.desc || '';
+      if (volNoteEl) volNoteEl.classList.toggle('hidden', !isDrive);
+      if (copyEl) {
+        copyEl.textContent = v.copyright || '';
+        copyEl.classList.toggle('hidden', !v.copyright);
+      }
+      if (linkEl) {
+        linkEl.href = v.url || '#';
+        linkEl.classList.toggle('hidden', isDrive || !v.url);
+      }
+      if (modal) modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    window.openVideoModal = openVideoModal;
+
     function toEmbedUrl(url) {
-      if (!url) return null;
-      // YouTube 재생목록 (playlist?list=ID)
-      const ytListMatch = url.match(/youtube\.com\/playlist\?list=([a-zA-Z0-9_-]+)/);
-      if (ytListMatch) {
-        const listId = ytListMatch[1];
+      if (!url || typeof url !== 'string') return null;
+
+      // YouTube 재생목록 URL 우선 판별
+      const plMatch = url.match(/[?&]list=([a-zA-Z0-9_-]+)/);
+      if (url.includes('youtube.com/playlist') && plMatch) {
         return {
           type: 'YouTube Playlist',
-          id: listId,
-          src: `https://www.youtube.com/embed/videoseries?list=${listId}&autoplay=1&mute=1`,
-          thumb: ''
+          id: plMatch[1],
+          src: `https://www.youtube.com/embed/videoseries?list=${plMatch[1]}`
         };
       }
-      // YouTube (일반, 단축 youtu.be, shorts, embed)
-      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+
+      // YouTube 단일 영상 URL (youtu.be, watch, embed, shorts, live)
+      const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/);
       if (ytMatch) {
-        const videoId = ytMatch[1];
-        const safeOrigin = (typeof window !== 'undefined' && /^https?:\/\//.test(window.location.origin))
-          ? window.location.origin
-          : '';
-        const originParam = safeOrigin ? `&origin=${encodeURIComponent(safeOrigin)}` : '';
         return {
           type: 'YouTube',
-          id: videoId,
-          // API 연결 전 100% 소리 출력 방지를 위해 mute=1로 시작한 뒤 onReady에서 볼륨 10%·음소거 해제
-          src: `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&playsinline=1&enablejsapi=1${originParam}`,
-          thumb: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+          id: ytMatch[1],
+          src: `https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0`
         };
       }
-      // Google Drive (/file/d/ID/... 또는 id=ID)
+
+      // Google Drive 파일 공유 URL
       const gdMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
       if (gdMatch) {
         return {
           type: 'Google Drive',
           id: gdMatch[1],
-          src: `https://drive.google.com/file/d/${gdMatch[1]}/preview`,
-          thumb: ''
+          src: `https://drive.google.com/file/d/${gdMatch[1]}/preview`
         };
       }
+
       return null;
     }
 
-    // YouTube IFrame API 로더 (초기 볼륨 10% 제어용)
-    const DEFAULT_YT_VOLUME = 10;
+    /* ==================== YouTube IFrame API (초기 볼륨 10% 재생) ==================== */
     let ytApiPromise = null;
+    const activeYtPlayers = new WeakMap();
 
     function loadYouTubeAPI() {
-      if (window.YT && typeof window.YT.Player === 'function') {
+      if (window.YT && window.YT.Player) {
         return Promise.resolve(window.YT);
       }
       if (ytApiPromise) return ytApiPromise;
 
       ytApiPromise = new Promise((resolve, reject) => {
-        const timeoutId = setTimeout(() => {
-          reject(new Error('YouTube IFrame API load timeout'));
+        const timer = setTimeout(() => {
+          reject(new Error('YouTube API load timeout'));
         }, 5000);
 
         const prevReady = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = function () {
-          clearTimeout(timeoutId);
+          clearTimeout(timer);
           if (typeof prevReady === 'function') {
-            try { prevReady(); } catch (e) { /* 이전 콜백 오류 무시 */ }
+            try { prevReady(); } catch (_) {}
           }
           resolve(window.YT);
         };
 
-        if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+        if (!document.querySelector('script[data-yt-iframe-api="1"]')) {
           const tag = document.createElement('script');
           tag.src = 'https://www.youtube.com/iframe_api';
           tag.async = true;
+          tag.dataset.ytIframeApi = '1';
           tag.onerror = () => {
-            clearTimeout(timeoutId);
-            ytApiPromise = null;
-            reject(new Error('YouTube IFrame API script error'));
+            clearTimeout(timer);
+            reject(new Error('YouTube API script blocked'));
           };
           document.head.appendChild(tag);
         }
@@ -822,170 +891,222 @@
       return ytApiPromise;
     }
 
-    // 인덱스 기반 안전한 유튜브 인라인 재생 (IFrame API로 초기 볼륨 10% 적용)
-    function playVideoByIndex(btn, idx) {
-      const v = PORTFOLIO_CONFIG.videos[idx];
-      if (!v) return;
-      const embed = toEmbedUrl(v.url);
-      if (!embed) return;
-      const wrap = btn.closest('.video-player-wrap');
+    function destroyYtPlayer(wrap) {
       if (!wrap) return;
+      const existing = activeYtPlayers.get(wrap);
+      if (existing && typeof existing.destroy === 'function') {
+        try { existing.destroy(); } catch (_) {}
+      }
+      activeYtPlayers.delete(wrap);
+    }
 
-      const iframeId = `yt-player-${idx}-${Date.now()}`;
-      const iframe = document.createElement('iframe');
-      iframe.id = iframeId;
-      iframe.src = embed.src;
-      iframe.title = v.title;
-      iframe.className = 'absolute inset-0 w-full h-full';
-      iframe.setAttribute('frameborder', '0');
-      iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
-      iframe.setAttribute('allowfullscreen', '');
-      wrap.innerHTML = '';
-      wrap.appendChild(iframe);
+    function playYouTubeInWrap(wrap, videoId, targetVolume = 10) {
+      if (!wrap || !videoId) return;
+      destroyYtPlayer(wrap);
 
-      let initialVolumeApplied = false;
-      let playVolumeSynced = false;
-
-      const applyInitialVolume = (player) => {
-        if (!player || initialVolumeApplied) return;
-        try {
-          if (typeof player.setVolume === 'function') player.setVolume(DEFAULT_YT_VOLUME);
-          if (typeof player.unMute === 'function') player.unMute();
-          if (typeof player.setVolume === 'function') player.setVolume(DEFAULT_YT_VOLUME);
-          initialVolumeApplied = true;
-        } catch (e) {
-          // 임베드 정책으로 제어 불가 시 기본 플레이어 조작 유지
-        }
+      const fallbackIframe = () => {
+        wrap.innerHTML = `
+          <iframe
+            src="https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&rel=0&playsinline=1"
+            title="YouTube 영상 플레이어"
+            class="absolute inset-0 w-full h-full border-0"
+            allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
       };
 
-      const attachPlayer = (YT) => {
-        if (!YT || typeof YT.Player !== 'function' || !document.getElementById(iframeId)) return;
-        try {
-          new YT.Player(iframeId, {
+      wrap.innerHTML = '<div class="absolute inset-0 w-full h-full bg-black"><div data-yt-mount="1" class="w-full h-full"></div></div>';
+      const mountEl = wrap.querySelector('[data-yt-mount="1"]');
+
+      loadYouTubeAPI()
+        .then((YT) => {
+          if (!mountEl || !mountEl.isConnected) return;
+          const playerVars = {
+            autoplay: 1,
+            mute: 1,
+            rel: 0,
+            playsinline: 1,
+            modestbranding: 1
+          };
+          if (window.location && /^https?:/.test(window.location.origin || '')) {
+            playerVars.origin = window.location.origin;
+          }
+          const player = new YT.Player(mountEl, {
+            width: '100%',
+            height: '100%',
+            videoId,
+            playerVars,
             events: {
-              onReady: (event) => {
-                applyInitialVolume(event.target);
+              onReady: (e) => {
                 try {
-                  if (typeof event.target.playVideo === 'function') event.target.playVideo();
-                } catch (e) { /* 재생 호출 예외 무시 */ }
+                  const iframeEl = e.target.getIframe();
+                  if (iframeEl) iframeEl.className = 'w-full h-full border-0 block';
+                  // 짧은 100% 소리 출력 방지를 위해 음소거 상태에서 볼륨 설정 후 해제
+                  e.target.setVolume(targetVolume);
+                  e.target.unMute();
+                  e.target.setVolume(targetVolume);
+                  e.target.playVideo();
+                } catch (_) {}
               },
-              onStateChange: (event) => {
-                // 일부 브라우저에서 재생 시작 시 볼륨이 초기화되는 현상 방지 (최초 1회만 적용)
-                if (YT.PlayerState && event.data === YT.PlayerState.PLAYING && !playVolumeSynced) {
-                  playVolumeSynced = true;
-                  try {
-                    if (typeof event.target.setVolume === 'function') event.target.setVolume(DEFAULT_YT_VOLUME);
-                  } catch (e) { /* 볼륨 제어 예외 무시 */ }
-                }
+              onError: () => {
+                destroyYtPlayer(wrap);
+                fallbackIframe();
               }
             }
           });
-        } catch (e) {
-          // IFrame API 연결 실패 시 기본 YouTube 플레이어 그대로 유지
-        }
-      };
-
-      if (window.YT && typeof window.YT.Player === 'function') {
-        attachPlayer(window.YT);
-      } else {
-        loadYouTubeAPI().then(attachPlayer).catch(() => {});
-      }
+          activeYtPlayers.set(wrap, player);
+        })
+        .catch(() => {
+          fallbackIframe();
+        });
     }
 
-    /* ==================== 탭 전환 ==================== */
-    function switchTab(tab) {
-      currentTab = tab;
-      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-      const target = document.getElementById(`section-${tab}`);
-      if (target) {
-        target.classList.remove('hidden');
-        target.classList.remove('fade-in');
-        void target.offsetWidth;
-        target.classList.add('fade-in');
+    function playVideoByIndex(triggerEl, idx, urlOverride) {
+      const v = PORTFOLIO_CONFIG.videos[idx];
+      if (!v) return;
+      const targetUrl = urlOverride || v.url;
+      const embed = toEmbedUrl(targetUrl);
+      const wrap = triggerEl && triggerEl.closest ? triggerEl.closest('.video-player-wrap') : null;
+      if (!embed) {
+        if (targetUrl) window.open(targetUrl, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      if (embed.type === 'YouTube' && wrap) {
+        playYouTubeInWrap(wrap, embed.id, 10);
+      } else if (embed.type === 'Google Drive') {
+        openVideoModal(idx);
+      } else if (targetUrl) {
+        window.open(targetUrl, '_blank', 'noopener,noreferrer');
+      }
+    }
+    window.playVideoByIndex = playVideoByIndex;
+
+    const VARIANT_BTN_ACTIVE_CLASS = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-bold bg-espresso-950 text-white border border-espresso-950 shadow-sm transition cursor-pointer';
+    const VARIANT_BTN_IDLE_CLASS = 'inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[11px] font-semibold bg-espresso-50 text-espresso-700 hover:bg-espresso-100 hover:text-espresso-950 border border-espresso-100 transition cursor-pointer';
+
+    function switchVideoVariant(btn, videoIdx, variantIdx) {
+      const v = PORTFOLIO_CONFIG.videos[videoIdx];
+      if (!v || !Array.isArray(v.variants)) return;
+      const opt = v.variants[variantIdx];
+      if (!opt) return;
+
+      const card = btn && btn.closest ? btn.closest('.video-card') : null;
+      if (!card) return;
+
+      card.querySelectorAll('[data-variant-idx]').forEach((el) => {
+        const isSelected = Number(el.dataset.variantIdx) === variantIdx;
+        el.className = isSelected ? VARIANT_BTN_ACTIVE_CLASS : VARIANT_BTN_IDLE_CLASS;
+        el.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      });
+
+      const linkEl = card.querySelector('.video-card-link');
+      if (linkEl && opt.url) {
+        linkEl.href = opt.url;
       }
 
+      const wrap = card.querySelector('.video-player-wrap');
+      if (wrap) {
+        wrap.dataset.activeVariant = String(variantIdx);
+        playVideoByIndex(wrap, videoIdx, opt.url);
+      }
+    }
+    window.switchVideoVariant = switchVideoVariant;
+
+    /* ==================== 탭 전환 ==================== */
+    function switchTab(tabName) {
+      currentTab = tabName;
+
+      document.querySelectorAll('.tab-section').forEach(sec => {
+        const isTarget = sec.id === `section-${tabName}`;
+        sec.classList.toggle('hidden', !isTarget);
+        if (isTarget) {
+          sec.classList.remove('fade-in');
+          void sec.offsetWidth;
+          sec.classList.add('fade-in');
+        }
+      });
+
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        const active = btn.dataset.tab === tab;
+        const active = btn.dataset.tab === tabName;
         btn.className = active
           ? 'nav-btn px-4 py-2 rounded-full text-sm font-bold bg-espresso-950 text-white transition'
           : 'nav-btn px-4 py-2 rounded-full text-sm font-semibold text-espresso-500 hover:text-espresso-950 hover:bg-espresso-50 transition';
       });
 
       document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
-        const active = btn.dataset.tab === tab;
+        const active = btn.dataset.tab === tabName;
         btn.className = active
           ? 'nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-bold bg-espresso-950 text-white transition'
-          : 'nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso-500 hover:bg-espresso-50 transition';
+          : 'nav-btn-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold text-espresso-500 hover:text-espresso-950 hover:bg-espresso-50 transition';
       });
 
       const mobileNav = document.getElementById('mobile-nav');
       if (mobileNav) mobileNav.classList.add('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
+    window.switchTab = switchTab;
 
-    /* ==================== Work 경력 렌더링 (16:9 통일 세로 카드 그리드) ==================== */
+    /* ==================== Work (주요 참여작) 렌더링 ==================== */
     function renderWorks() {
-      const container = document.getElementById('work-list');
-      const noteEl = document.getElementById('work-copyright-note');
-      if (!container) return;
+      const list = document.getElementById('work-list');
+      const copyNote = document.getElementById('work-copyright-note');
+      if (!list) return;
 
-      container.innerHTML = PORTFOLIO_CONFIG.works.map(w => {
-        const topText = w.showTitleFirst ? w.title : w.company;
-        const subText = w.showTitleFirst ? w.company : w.title;
+      list.innerHTML = PORTFOLIO_CONFIG.works.map(w => {
+        const thumbPos = w.thumbPos || 'object-center';
+        const firstLine = w.showTitleFirst ? w.title : w.company;
+        const secondLine = w.showTitleFirst ? w.company : w.title;
         return `
-          <div class="flex flex-col rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-white/25 transition">
-            ${w.thumb
-              ? `<div class="w-full aspect-video overflow-hidden bg-black/30 flex-shrink-0">
-                   <img
-                     src="${w.thumb}"
-                     data-work-thumb="1"
-                     alt="${topText}"
-                     referrerpolicy="no-referrer"
-                     class="w-full h-full block object-cover ${w.thumbPos || 'object-top'}"
-                     loading="lazy"
-                   />
-                 </div>`
-              : `<div class="w-full aspect-video bg-white/5 flex items-center justify-center text-[11px] text-espresso-300/60 flex-shrink-0">No Preview</div>`
-            }
-            <div class="p-4 flex-1 flex flex-col justify-start gap-1">
-              <div class="text-sm sm:text-[15px] font-bold text-white leading-snug break-keep">${topText}</div>
-              <div class="flex items-center justify-between gap-2 text-xs text-espresso-100/85">
-                <span class="underline underline-offset-4 decoration-white/20 truncate">${subText}</span>
-                ${w.link ? `<a href="${w.link}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-white/85 hover:text-white underline underline-offset-2 whitespace-nowrap flex-shrink-0">영상 목록 ↗</a>` : ''}
-              </div>
-              <div class="text-[11px] text-[#d69f6b] mt-1 font-medium tracking-tight leading-snug break-keep">${w.role}</div>
+          <article class="rounded-2xl overflow-hidden bg-white/[0.06] border border-white/10 hover:border-white/25 transition flex flex-col">
+            <div class="aspect-video w-full overflow-hidden bg-black/30 relative shrink-0">
+              <img
+                src="${w.thumb}"
+                alt="${firstLine}"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null; this.src='https://placehold.co/640x360/2a1d17/c7b8ad?text=Work';"
+                class="w-full h-full object-cover ${thumbPos}"
+                loading="lazy"
+              />
             </div>
-          </div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-1.5">
+              <div>
+                <h3 class="font-bold text-white text-sm leading-snug break-keep">${firstLine}</h3>
+                <div class="flex items-center justify-between gap-2 mt-0.5">
+                  <p class="text-xs text-espresso-300 truncate">${secondLine}</p>
+                  ${w.link ? `
+                    <a href="${w.link}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-[#d69f6b] hover:text-white transition whitespace-nowrap flex-shrink-0">
+                      영상 목록 ↗
+                    </a>
+                  ` : ''}
+                </div>
+              </div>
+              <p class="text-[11px] text-espresso-100/80 tracking-tight leading-snug break-keep mt-1">${w.role}</p>
+            </div>
+          </article>
         `;
       }).join('');
 
-      // 썸네일 로딩 실패 시 대체 이미지 처리
-      container.querySelectorAll('img[data-work-thumb]').forEach(img => {
-        img.onerror = function () {
-          this.onerror = null;
-          this.src = 'https://placehold.co/640x360/2d1e16/c7b8ad?text=No+Preview';
-        };
-      });
-
-      // 카드 간 여백 통일을 위해 저작권 문구는 그리드 하단에 모아서 출력
-      if (noteEl) {
-        const copyrightItems = PORTFOLIO_CONFIG.works.filter(w => w.copyright);
-        if (copyrightItems.length > 0) {
-          noteEl.innerHTML = copyrightItems
-            .map(w => `<span>${w.title} · ${w.copyright}</span>`)
-            .join('');
-          noteEl.classList.remove('hidden');
-          noteEl.classList.add('flex');
+      if (copyNote) {
+        const copyrights = PORTFOLIO_CONFIG.works
+          .filter(w => w.copyright)
+          .map(w => `<span><strong class="text-espresso-100/85 font-semibold">${w.title || w.company}</strong> · ${w.copyright}</span>`);
+        if (copyrights.length > 0) {
+          copyNote.innerHTML = copyrights.join('');
+          copyNote.classList.remove('hidden');
+          copyNote.classList.add('flex');
         } else {
-          noteEl.innerHTML = '';
-          noteEl.classList.add('hidden');
-          noteEl.classList.remove('flex');
+          copyNote.classList.add('hidden');
+          copyNote.classList.remove('flex');
         }
       }
     }
 
-    /* ==================== 비디오 렌더링 ==================== */
+    /* ==================== 동영상 포트폴리오 렌더링 ==================== */
+    const VIDEO_LABELS = {
+      live2d: 'Live2D · 파츠 애니메이션',
+      compositing: '애니메이션 촬영·보정'
+    };
+
     function renderVideoFilters() {
       document.querySelectorAll('.video-filter-btn').forEach(btn => {
         const active = btn.dataset.filter === currentVideoFilter;
@@ -999,39 +1120,36 @@
       renderVideoFilters();
       const grid = document.getElementById('video-grid');
       if (!grid) return;
+
       const filtered = currentVideoFilter === 'all'
         ? PORTFOLIO_CONFIG.videos
         : PORTFOLIO_CONFIG.videos.filter(v => v.category === currentVideoFilter);
 
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div class="text-center py-16 bg-white rounded-2xl border border-espresso-100 text-espresso-500 text-sm">등록된 영상이 없습니다.</div>`;
-        return;
-      }
-
-      // 카드 1개 HTML 생성 함수
       const buildVideoCard = (v) => {
         const originalIdx = PORTFOLIO_CONFIG.videos.indexOf(v);
+        const badgeText = VIDEO_LABELS[v.category] || v.category;
         const embed = toEmbedUrl(v.url);
+        const isYouTube = embed && embed.type === 'YouTube';
+        const isPlaylist = embed && embed.type === 'YouTube Playlist';
         const isDrive = embed && embed.type === 'Google Drive';
-        const isXVideo = /^https?:\/\/(?:www\.)?(?:x|twitter)\.com\/.+\/status\/\d+\/video\//.test(v.url || '');
-        const badgeText = v.category === 'live2d' ? 'Live2D · 파츠 애니메이션' : '애니메이션 촬영·보정';
-        const thumbSrc = v.thumb || (embed && embed.thumb) || '';
+        const isXVideo = !embed && /(?:x\.com|twitter\.com)\/\w+\/status\/\d+/i.test(v.url || '');
+        const thumbSrc = v.thumb || (isYouTube ? `https://i.ytimg.com/vi/${embed.id}/hqdefault.jpg` : '');
         const thumbPos = v.thumbPos || 'object-center';
-        let playerHtml = '';
 
-        if (embed && embed.type === 'YouTube') {
+        let playerHtml = '';
+        if (isYouTube) {
           playerHtml = `
-            <button type="button" onclick="playVideoByIndex(this, ${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none">
+            <button type="button" onclick="playVideoByIndex(this, ${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-black focus:outline-none">
               <img
                 src="${thumbSrc}"
                 data-video-thumb="1"
                 data-orig-url="${thumbSrc}"
                 alt="${v.title}"
                 referrerpolicy="no-referrer"
-                class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
+                class="w-full h-full object-cover ${thumbPos} opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
                 loading="lazy"
               />
-              <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+              <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition flex items-center justify-center">
                 <div class="w-14 h-10 rounded-xl bg-red-600/95 group-hover:bg-red-600 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
                   <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
                 </div>
@@ -1039,9 +1157,9 @@
               <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-medium">클릭하여 재생</span>
             </button>
           `;
-        } else if (embed && embed.type === 'YouTube Playlist') {
+        } else if (isPlaylist) {
           playerHtml = `
-            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-espresso-950 to-espresso-800 text-white p-4 text-center group overflow-hidden">
+            <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full group overflow-hidden bg-gradient-to-br from-espresso-950 to-espresso-800 block">
               ${thumbSrc ? `
                 <img
                   src="${thumbSrc}"
@@ -1049,20 +1167,40 @@
                   data-orig-url="${thumbSrc}"
                   alt="${v.title}"
                   referrerpolicy="no-referrer"
-                  class="absolute inset-0 w-full h-full object-cover ${thumbPos} opacity-45 group-hover:opacity-60 group-hover:scale-105 transition duration-300"
+                  class="w-full h-full object-cover ${thumbPos} opacity-85 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
                   loading="lazy"
                 />
-                <div class="absolute inset-0 bg-black/35 group-hover:bg-black/25 transition"></div>
               ` : ''}
-              <div class="relative z-10 flex flex-col items-center">
-                <div class="w-14 h-10 rounded-xl bg-red-600/95 group-hover:bg-red-600 flex items-center justify-center shadow-lg mb-2.5 transition transform group-hover:scale-110">
-                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M4 6h12v2H4V6zm0 4h12v2H4v-2zm0 4h8v2H4v-2zm10 0v6l5-3-5-3z"/></svg>
+              <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition flex flex-col items-center justify-center gap-2 text-white p-3">
+                <div class="w-14 h-10 rounded-xl bg-espresso-950/90 group-hover:bg-red-600 border border-white/25 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
+                  <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M4 6h12v2H4zm0 4h12v2H4zm0 4h8v2H4zm12-1v6l5-3z"/></svg>
                 </div>
-                <div class="text-xs sm:text-sm font-bold drop-shadow">YouTube 재생목록 전체 보기 ↗</div>
+                <span class="text-[11px] font-bold drop-shadow">YouTube 재생목록 전체 보기 ↗</span>
               </div>
             </a>
           `;
         } else if (isDrive) {
+          // Google Drive 영상: 썸네일 카드 표시 후 중앙 모달로 재생
+          const driveThumb = thumbSrc || `https://drive.google.com/thumbnail?id=${embed.id}&sz=w1280`;
+          playerHtml = `
+            <button type="button" onclick="openVideoModal(${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none">
+              <img
+                src="${driveThumb}"
+                data-video-thumb="1"
+                data-orig-url="${driveThumb}"
+                alt="${v.title}"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
+                <div class="w-14 h-10 rounded-xl bg-espresso-950/90 group-hover:bg-espresso-900 border border-white/20 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
+                  <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+              </div>
+              <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/75 text-white text-[10px] font-medium">클릭하여 재생</span>
+            </button>
+          `;
         } else if (isXVideo) {
           playerHtml = `
             <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 block">
@@ -1086,6 +1224,7 @@
             </a>
           `;
         } else {
+          // 기타 외부 링크 폴백 카드
           playerHtml = `
             <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-espresso-950 to-espresso-800 text-white p-4 text-center group overflow-hidden">
               ${thumbSrc ? `
@@ -1095,21 +1234,37 @@
                   data-orig-url="${thumbSrc}"
                   alt="${v.title}"
                   referrerpolicy="no-referrer"
-                  class="absolute inset-0 w-full h-full object-cover ${thumbPos} opacity-55 group-hover:opacity-75 group-hover:scale-105 transition duration-300"
+                  class="absolute inset-0 w-full h-full object-cover ${thumbPos} opacity-45 group-hover:opacity-60 group-hover:scale-105 transition duration-300"
                   loading="lazy"
                 />
-                <div class="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition"></div>
+                <div class="absolute inset-0 bg-black/35 group-hover:bg-black/25 transition"></div>
               ` : ''}
-              <span class="relative z-10 px-4 py-2 rounded-full bg-black/70 group-hover:bg-espresso-950 border border-white/25 text-xs font-bold shadow-lg transition">
-                외부 게시물 보기 ↗
-              </span>
+              <div class="relative z-10 text-xs sm:text-sm font-bold drop-shadow">외부 링크에서 영상 보기 ↗</div>
             </a>
           `;
         }
+        const hasVariants = Array.isArray(v.variants) && v.variants.length > 0;
+        const variantsHtml = hasVariants
+          ? `<div class="pt-2.5 border-t border-espresso-50 flex flex-wrap gap-1.5" role="group" aria-label="${v.title} 영상 버전 선택">
+              ${v.variants.map((opt, vIdx) => `
+                <button
+                  type="button"
+                  data-variant-idx="${vIdx}"
+                  aria-pressed="${vIdx === 0 ? 'true' : 'false'}"
+                  title="${opt.title || opt.label}"
+                  onclick="switchVideoVariant(this, ${originalIdx}, ${vIdx})"
+                  class="${vIdx === 0 ? VARIANT_BTN_ACTIVE_CLASS : VARIANT_BTN_IDLE_CLASS}"
+                >
+                  <svg class="w-3 h-3 fill-current flex-shrink-0" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  <span>${opt.label}</span>
+                </button>
+              `).join('')}
+            </div>`
+          : '';
 
         return `
-          <div class="bg-white rounded-2xl overflow-hidden border border-espresso-100 shadow-sm hover:shadow-md transition flex flex-col">
-            <div class="video-player-wrap aspect-video shrink-0 bg-espresso-950 w-full relative overflow-hidden">
+          <div class="video-card bg-white rounded-2xl overflow-hidden border border-espresso-100 shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="video-player-wrap aspect-video shrink-0 bg-espresso-950 w-full relative overflow-hidden" data-active-variant="0">
               ${playerHtml}
             </div>
             <div class="p-4 flex-1 flex flex-col justify-between gap-3">
@@ -1124,14 +1279,19 @@
                         : ''}
                   </div>
                   ${isDrive ? '' : `
-                  <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-semibold text-espresso-700 hover:text-espresso-950 bg-espresso-50 hover:bg-espresso-100 px-2.5 py-1 rounded-full border border-espresso-100 transition flex-shrink-0 whitespace-nowrap">
+                  <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="video-card-link text-[11px] font-semibold text-espresso-700 hover:text-espresso-950 bg-espresso-50 hover:bg-espresso-100 px-2.5 py-1 rounded-full border border-espresso-100 transition flex-shrink-0 whitespace-nowrap">
                     링크 ↗
                   </a>`}
                 </div>
                 <h3 class="font-bold text-espresso-950 text-base leading-snug break-keep">${v.title}</h3>
                 ${v.desc ? `<p class="text-xs text-espresso-500 mt-1 leading-relaxed break-keep">${v.desc}</p>` : ''}
               </div>
-              ${v.copyright ? `<p class="pt-2.5 border-t border-espresso-50 text-[10px] text-espresso-300 tracking-wide">${v.copyright}</p>` : ''}
+              ${(variantsHtml || v.copyright) ? `
+                <div class="space-y-2.5">
+                  ${variantsHtml}
+                  ${v.copyright ? `<p class="pt-2.5 border-t border-espresso-50 text-[10px] text-espresso-300 tracking-wide">${v.copyright}</p>` : ''}
+                </div>
+              ` : ''}
             </div>
           </div>
         `;
