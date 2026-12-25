@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nyeha 녕해 — Portfolio</title>
+  <!-- 브라우저 탭 아이콘(파비콘) · 모바일 홈 화면 아이콘 (프로필 사진 동일 적용) -->
+  <link id="site-favicon" rel="icon" type="image/jpeg" href="https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg" referrerpolicy="no-referrer" />
+  <link id="site-apple-icon" rel="apple-touch-icon" href="https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg" referrerpolicy="no-referrer" />
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Pretendard 웹폰트 -->
@@ -1517,6 +1520,21 @@
       if (PORTFOLIO_CONFIG.profileImageUrl && profileAvatarWrap) {
         profileAvatarWrap.innerHTML =
           `<img src="${PORTFOLIO_CONFIG.profileImageUrl}" alt="Nyeha 녕해 프로필" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://placehold.co/160x160/1b1512/ffffff?text=NH';" class="w-full h-full object-cover" />`;
+      }
+
+      // 파비콘 및 모바일 홈 화면 아이콘을 프로필 이미지 설정값과 자동 동기화
+      if (PORTFOLIO_CONFIG.profileImageUrl) {
+        const faviconEl = document.getElementById('site-favicon');
+        const appleIconEl = document.getElementById('site-apple-icon');
+        if (faviconEl) {
+          faviconEl.href = PORTFOLIO_CONFIG.profileImageUrl;
+          if (!/\.jpe?g(\?|$)/i.test(PORTFOLIO_CONFIG.profileImageUrl)) {
+            faviconEl.removeAttribute('type');
+          }
+        }
+        if (appleIconEl) {
+          appleIconEl.href = PORTFOLIO_CONFIG.profileImageUrl;
+        }
       }
 
       document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
