@@ -66,6 +66,7 @@
     /* 전체 스크롤바 커스텀 */
     ::-webkit-scrollbar {
       width: 8px;
+      height: 8px;
     }
     ::-webkit-scrollbar-track {
       background: #f7f4f1;
@@ -132,13 +133,12 @@
   <!-- ==================== 메인 콘텐츠 영역 ==================== -->
   <main class="flex-1 max-w-5xl w-full mx-auto px-5 py-10 sm:py-14">
 
-    <!-- ==================== 1. ABOUT (프로필 & Tools / Career & Edu / Work 카드) ==================== -->
+    <!-- ==================== 1. ABOUT ==================== -->
     <section id="section-about" class="tab-section fade-in">
       <div class="max-w-4xl mx-auto rounded-3xl overflow-hidden border border-espresso-100 shadow-lg bg-white">
         <!-- 상단 화이트 프로필 -->
         <div class="px-7 py-9 sm:px-12 sm:py-11 flex flex-col sm:flex-row items-center gap-6 sm:gap-9 bg-white">
           <div id="profile-avatar-wrap" class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border-4 border-espresso-900 bg-espresso-100 flex items-center justify-center overflow-hidden flex-shrink-0 shadow-inner">
-            <!-- 기본 SVG 아바타 (profileImageUrl 설정 시 이미지로 교체됨) -->
             <svg class="w-14 h-14 text-espresso-700" fill="currentColor" viewBox="0 0 24 24">
               <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
             </svg>
@@ -163,9 +163,8 @@
           </div>
         </div>
 
-        <!-- 중간 브라운 그라데이션: Tools & Career & Edu 2단 병렬 배치 -->
+        <!-- 중간 브라운 그라데이션: Tools & Career & Edu -->
         <div class="bg-tool-grad px-7 py-7 sm:px-12 sm:py-9 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 text-espresso-100 border-t border-white/10">
-          <!-- Tools -->
           <div>
             <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-3">Tools</div>
             <div class="space-y-2.5 text-sm leading-relaxed">
@@ -180,7 +179,6 @@
             </div>
           </div>
 
-          <!-- Career & Edu -->
           <div class="md:border-l md:border-white/15 md:pl-10">
             <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-3">Career &amp; Edu</div>
             <ul class="space-y-1.5 text-sm leading-relaxed text-espresso-100/90">
@@ -193,7 +191,7 @@
           </div>
         </div>
 
-        <!-- 하단 브라운 그라데이션: Work (16:9 통일 썸네일 세로 카드 그리드) -->
+        <!-- 하단 브라운 그라데이션: Work -->
         <div class="bg-work-grad px-7 py-9 sm:px-12 sm:py-11 text-espresso-100 border-t border-white/10">
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
@@ -203,13 +201,8 @@
             <span class="text-xs text-espresso-300/80 tracking-wide">※ 영상 참여작 기준 (웹툰은 WEBTOON 탭 참고)</span>
           </div>
 
-          <div id="work-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- JS(PORTFOLIO_CONFIG.works)에서 렌더링 -->
-          </div>
-          <!-- 개별 카드 여백 통일을 위한 하단 저작권 통합 표기 -->
-          <div id="work-copyright-note" class="mt-5 pt-3 border-t border-white/10 hidden flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-4 gap-y-1 text-[10px] text-espresso-300/75 tracking-wide">
-            <!-- JS(renderWorks)에서 렌더링 -->
-          </div>
+          <div id="work-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div id="work-copyright-note" class="mt-5 pt-3 border-t border-white/10 hidden flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-4 gap-y-1 text-[10px] text-espresso-300/75 tracking-wide"></div>
         </div>
       </div>
 
@@ -234,7 +227,7 @@
       </div>
     </section>
 
-    <!-- ==================== 2. VIDEO (동영상 포트폴리오) ==================== -->
+    <!-- ==================== 2. VIDEO ==================== -->
     <section id="section-video" class="tab-section hidden fade-in">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
@@ -242,7 +235,6 @@
           <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso-950">동영상 포트폴리오</h2>
         </div>
 
-        <!-- 서브 필터 -->
         <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl sm:rounded-full border border-espresso-100 w-fit" id="video-filters">
           <button data-filter="all" class="video-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">전체</button>
           <button data-filter="live2d" class="video-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">Live2D · 파츠 애니메이션</button>
@@ -250,13 +242,10 @@
         </div>
       </div>
 
-      <!-- 영상 카드 그리드 -->
-      <div id="video-grid" class="space-y-10">
-        <!-- JS(PORTFOLIO_CONFIG.videos)에서 그룹별 렌더링 -->
-      </div>
+      <div id="video-grid" class="space-y-10"></div>
     </section>
 
-    <!-- ==================== 3. ILLUSTRATION (일러스트 / 웹소설 표지) ==================== -->
+    <!-- ==================== 3. ILLUSTRATION ==================== -->
     <section id="section-illustration" class="tab-section hidden fade-in">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
@@ -265,7 +254,6 @@
           <p class="text-sm text-espresso-500 mt-1">이미지를 클릭하면 전체 구도로 크게 볼 수 있습니다.</p>
         </div>
 
-        <!-- 일러스트 / 웹소설 표지 분리 필터 -->
         <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl sm:rounded-full border border-espresso-100 w-fit" id="illu-filters">
           <button data-filter="all" class="illu-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">전체</button>
           <button data-filter="illustration" class="illu-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition">일러스트</button>
@@ -273,13 +261,10 @@
         </div>
       </div>
 
-      <!-- 3열 반응형 그리드 -->
-      <div id="illustration-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        <!-- JS에서 렌더링 -->
-      </div>
+      <div id="illustration-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
     </section>
 
-    <!-- ==================== 4. WEBTOON (웹툰 참여작 카드 리스트) ==================== -->
+    <!-- ==================== 4. WEBTOON ==================== -->
     <section id="section-webtoon" class="tab-section hidden fade-in">
       <div class="mb-8">
         <p class="text-xs font-bold tracking-widest text-espresso-500 uppercase mb-1">Webtoon Works</p>
@@ -287,13 +272,10 @@
         <p class="text-sm text-espresso-500 mt-1">참여한 작품의 표지, 담당 파트, 플랫폼 링크를 모아두었습니다.</p>
       </div>
 
-      <!-- 웹툰 표지 + 정보 카드 그리드 -->
-      <div id="webtoon-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <!-- JS(PORTFOLIO_CONFIG.webtoons)에서 렌더링 -->
-      </div>
+      <div id="webtoon-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
     </section>
 
-    <!-- ==================== 5. CONTACT (컨택 및 수강 · 작업 문의) ==================== -->
+    <!-- ==================== 5. CONTACT ==================== -->
     <section id="section-contact" class="tab-section hidden fade-in">
       <div class="max-w-2xl mx-auto">
         <div class="text-center mb-8">
@@ -387,8 +369,6 @@
       &times;
     </button>
     <div class="w-full max-w-4xl flex flex-col items-center gap-3 my-auto" onclick="event.stopPropagation()">
-      <!-- 작은 3열 카드 대신 충분한 크기를 확보해 Drive 플레이어 밀림·하단 잘림 방지 -->
-      <!-- sandbox(allow-popups·allow-downloads 제외) + 우측 상단 차단 레이어로 구글 드라이브 새 창 열기 방지 -->
       <div class="relative w-full aspect-video min-h-[280px] sm:min-h-[380px] max-h-[72vh] rounded-2xl overflow-hidden bg-black shadow-2xl border border-white/10">
         <iframe
           id="video-modal-iframe"
@@ -399,7 +379,6 @@
           allow="autoplay; encrypted-media; fullscreen"
           allowfullscreen
         ></iframe>
-        <!-- Drive /preview 우측 상단 팝아웃(↗) 버튼 클릭 차단 오버레이 -->
         <div
           id="video-modal-popout-shield"
           class="hidden absolute top-0 right-0 w-16 h-16 z-20 cursor-default select-none"
@@ -412,7 +391,6 @@
         <div class="min-w-0">
           <p id="video-modal-title" class="text-white text-sm font-bold leading-snug break-keep"></p>
           <p id="video-modal-desc" class="text-espresso-300 text-xs mt-0.5 break-keep"></p>
-          <!-- Google Drive 임베드 정책상 JS로 초기 볼륨 제어(20%)가 불가하므로 사전 조절 안내 표시 -->
           <p id="video-modal-volume-note" class="hidden text-[11px] text-[#d69f6b] mt-1">※ 사운드가 크게 재생될 수 있으니 플레이어 우측 하단 볼륨을 먼저 낮춰 주세요.</p>
           <p id="video-modal-copyright" class="text-[10px] text-espresso-300/70 mt-1 hidden"></p>
         </div>
@@ -423,10 +401,9 @@
     </div>
   </div>
 
-  <!-- 웹툰 원고 페이지 갤러리 모달 (너의 궤적 등 외부 링크 대체) -->
+  <!-- 웹툰 원고 페이지 갤러리 모달 -->
   <div id="webtoon-viewer-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="closeWebtoonViewer(event)">
     <div class="relative w-full max-w-6xl max-h-[90vh] bg-espresso-950 rounded-2xl border border-white/10 shadow-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
-      <!-- 모달 헤더 -->
       <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-espresso-950/95 sticky top-0 z-10 shrink-0">
         <div class="min-w-0">
           <h3 id="webtoon-viewer-title" class="text-white font-bold text-sm sm:text-base truncate"></h3>
@@ -446,11 +423,9 @@
           </button>
         </div>
       </div>
-      <!-- 원고 이미지 뷰어 영역 (기본: 2줄 전체 보기 10/11열 · 전환: 세로 연속 스크롤) -->
-      <div id="webtoon-viewer-body" class="flex-1 overflow-y-auto p-4 sm:p-6">
-        <div id="webtoon-viewer-grid" class="w-full space-y-3">
-          <!-- JS(openWebtoonViewer)에서 렌더링 -->
-        </div>
+      <!-- 원고 이미지 뷰어 영역 (기본: 가로 1줄 21열 전체 보기 · 전환: 세로 연속 스크롤) -->
+      <div id="webtoon-viewer-body" class="flex-1 overflow-auto p-4 sm:p-6">
+        <div id="webtoon-viewer-grid" class="w-full"></div>
       </div>
     </div>
   </div>
@@ -461,16 +436,10 @@
   </div>
 
   <script>
-    /* =====================================================================
-     * ★ 포트폴리오 데이터 설정 구역 (여기만 수정하시면 됩니다!) ★
-     * ===================================================================== */
     const PORTFOLIO_CONFIG = {
       email: 'ihsud15@gmail.com',
-
-      // 1. 프로필 이미지 주소 (비워두면 기본 SVG 아바타가 표시됩니다)
       profileImageUrl: 'https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg',
 
-      // 2. Work 경력 리스트 (모든 카드: 작품명 → 방영처/제작사 → 담당 역할 순서 통일)
       works: [
         {
           title: '신의 탑M : 위대한 여정',
@@ -514,13 +483,10 @@
           title: '웹툰 IP 게임 컷신',
           company: '비공개 프로젝트',
           role: '애니메이션 · 진행 중'
-          // NDA 보호를 위해 외부 플랫폼 로고(og_tag) 대신 중립 플레이스홀더 카드 표시
         }
       ],
 
-      // 3. 영상 목록 (엔젤게임즈·미스트소프트 외에는 저작권 표기 없음)
       videos: [
-        // --- 신의 탑M : 위대한 여정 ---
         {
           title: '신의 탑M : 위대한 여정 (영상 모음)',
           category: 'live2d',
@@ -547,7 +513,6 @@
           desc: '파츠 애니메이션',
           copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
-        // --- 애니메이션 촬영·보정 (Dawn of Light → 양의 유언 → BOO 순서) ---
         {
           title: "애니메이션 'Dawn of Light'",
           category: 'compositing',
@@ -572,7 +537,6 @@
           url: 'https://youtu.be/cjJBQfCSv-c?si=NfRl3RS6gBApsrY0',
           thumb: 'https://i.ytimg.com/vi/cjJBQfCSv-c/hq720.jpg?sqp=-oaymwEnCNAFEJQDSFryq4qpAxkIARUAAIhCGAHYAQHiAQoIGBACGAY4AUAB&rs=AOn4CLAnzIkmfEFfB1VO0hsjSt6xl4Tigw',
           desc: 'SBS 애니갤러리 방영 · 촬영 · 수상',
-          // 카드 내부 전환 버튼용 영상 목록 (FULL 영상 / 담당 파트)
           variants: [
             {
               label: 'FULL 영상',
@@ -586,7 +550,6 @@
             }
           ]
         },
-        // --- OverCloud ---
         {
           title: 'OverCloud (미스트소프트)',
           category: 'live2d',
@@ -613,7 +576,6 @@
           desc: '미스트소프트 · 마케팅 영상 작업',
           copyright: 'Copyright © Mistsoft. All rights reserved.'
         },
-        // --- 외주 · 기타 영상 작업 ---
         {
           title: '2026 계명대학교 영상애니메이션과 졸업작품',
           category: 'live2d',
@@ -623,9 +585,7 @@
         }
       ],
 
-      // 4. 일러스트 / 웹소설 표지 목록 (컷신 작업 01~04만 엔젤게임즈 저작권 표기)
       illustrations: [
-        // --- 컷신 작업 (4장) ---
         {
           title: '컷신 작업 01',
           category: 'illustration',
@@ -660,7 +620,6 @@
           hoverScale: 'group-hover:scale-[1.52]',
           copyright: 'Copyright © NGELGAMES. All rights reserved.'
         },
-        // --- 전신 작업 (6장) --- (캡처 기준 얼굴 중앙 정렬 · 눈높이 ~31% · 얼굴 크기 통일)
         {
           title: '캐릭터 전신 01',
           category: 'illustration',
@@ -709,7 +668,14 @@
           imgPos: 'object-top',
           crop: { scale: 1.50, tx: -21.9, ty: -5.0 }
         },
-        // --- 추가 일러스트 ---
+        {
+          title: '캐릭터 전신 07',
+          category: 'illustration',
+          desc: '전신 일러스트 (클릭 시 전체 구도)',
+          img: 'https://drive.google.com/file/d/1azB1pSx-qdwHbGzcBJihHKIsXr0jUj8b/view?usp=drive_link',
+          imgPos: 'object-top',
+          crop: { scale: 2.35, tx: -95.0, ty: 0 }
+        },
         {
           title: '일러스트 작업 01',
           category: 'illustration',
@@ -723,24 +689,22 @@
           desc: '일러스트',
           img: 'https://drive.google.com/file/d/15WmkyHQWnS21pj3qbiKkevAqU7cwPqjM/view?usp=drive_link'
         },
-        // --- 웹소설 표지 ---
         {
           title: '웹소설 표지 작업 01',
           category: 'cover',
-          desc: '웹소설 표지 · CLIP STUDIO PAINT EX',
+          desc: '웹소설 표지',
           img: 'https://img.ridicdn.net/cover/5749000080/xxlarge?dpi=xxhdpi#1',
           imgPos: 'object-center'
         },
         {
           title: '웹소설 표지 작업 02',
           category: 'cover',
-          desc: '로맨스 판타지 · 판타지 표지 · Adobe Photoshop',
+          desc: '웹소설 표지',
           img: 'https://img.ridicdn.net/cover/5749000095/xxlarge?dpi=xxhdpi#1',
           imgPos: 'object-center'
         }
       ],
 
-      // 5. 웹툰 참여작 목록 (띄어쓰기 통일 · 링크 연결 반영)
       webtoons: [
         {
           title: '나는 이 빙의를 끝내려 한다',
@@ -791,13 +755,11 @@
       ]
     };
 
-    /* ==================== 상태 관리 ==================== */
     let currentTab = 'about';
     let currentVideoFilter = 'all';
     let currentIlluFilter = 'all';
     let toastTimer = null;
 
-    /* ==================== 공통 유틸 함수 ==================== */
     function showToast(msg) {
       const el = document.getElementById('toast');
       if (!el) return;
@@ -826,7 +788,6 @@
       document.body.removeChild(temp);
     }
 
-    // 구글 드라이브 공유 링크(/file/d/ID/view)를 직접 표시 가능한 고화질 이미지 URL로 변환
     function toDriveImageUrl(url) {
       if (!url) return '';
       const gdMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
@@ -836,7 +797,6 @@
       return url;
     }
 
-    // 구글 드라이브 이미지 로딩 실패 시 lh3 직링크로 1회 자동 재시도 (무한 루프 방지 포함)
     function handleDriveImgFallback(img, originalUrl) {
       if (!img.dataset.fallbackTried) {
         img.dataset.fallbackTried = '1';
@@ -853,7 +813,6 @@
     }
     window.handleDriveImgFallback = handleDriveImgFallback;
 
-    // 영상 썸네일 로딩 실패 시 대체 이미지 처리 (maxresdefault -> hqdefault -> 플레이스홀더)
     function handleVideoThumbFallback(img, originalUrl) {
       if (!img.dataset.fallbackTried) {
         img.dataset.fallbackTried = '1';
@@ -880,7 +839,6 @@
     }
     window.closeVideoModal = closeVideoModal;
 
-    // Google Drive 영상을 중앙 모달로 여는 헬퍼 (#video-modal 요소와 연동)
     function openVideoModal(idx) {
       const v = PORTFOLIO_CONFIG.videos[idx];
       if (!v) return;
@@ -918,7 +876,6 @@
     function toEmbedUrl(url) {
       if (!url || typeof url !== 'string') return null;
 
-      // YouTube 재생목록 URL 우선 판별
       const plMatch = url.match(/[?&]list=([a-zA-Z0-9_-]+)/);
       if (url.includes('youtube.com/playlist') && plMatch) {
         return {
@@ -928,7 +885,6 @@
         };
       }
 
-      // YouTube 단일 영상 URL (youtu.be, watch, embed, shorts, live)
       const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([a-zA-Z0-9_-]{11})/);
       if (ytMatch) {
         return {
@@ -938,7 +894,6 @@
         };
       }
 
-      // Google Drive 파일 공유 URL
       const gdMatch = url.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/) || url.match(/drive\.google\.com\/open\?id=([a-zA-Z0-9_-]+)/);
       if (gdMatch) {
         return {
@@ -951,7 +906,6 @@
       return null;
     }
 
-    /* ==================== YouTube IFrame API (초기 볼륨 10% 재생) ==================== */
     let ytApiPromise = null;
     const activeYtPlayers = new WeakMap();
 
@@ -962,10 +916,7 @@
       if (ytApiPromise) return ytApiPromise;
 
       ytApiPromise = new Promise((resolve, reject) => {
-        const timer = setTimeout(() => {
-          reject(new Error('YouTube API load timeout'));
-        }, 5000);
-
+        const timer = setTimeout(() => reject(new Error('YouTube API load timeout')), 5000);
         const prevReady = window.onYouTubeIframeAPIReady;
         window.onYouTubeIframeAPIReady = function () {
           clearTimeout(timer);
@@ -1042,7 +993,6 @@
                 try {
                   const iframeEl = e.target.getIframe();
                   if (iframeEl) iframeEl.className = 'w-full h-full border-0 block';
-                  // 짧은 100% 소리 출력 방지를 위해 음소거 상태에서 볼륨 설정 후 해제
                   e.target.setVolume(targetVolume);
                   e.target.unMute();
                   e.target.setVolume(targetVolume);
@@ -1057,9 +1007,7 @@
           });
           activeYtPlayers.set(wrap, player);
         })
-        .catch(() => {
-          fallbackIframe();
-        });
+        .catch(() => fallbackIframe());
     }
 
     function playVideoByIndex(triggerEl, idx, urlOverride) {
@@ -1113,7 +1061,6 @@
     }
     window.switchVideoVariant = switchVideoVariant;
 
-    /* ==================== 탭 전환 & Work → VIDEO 연결 ==================== */
     function switchTab(tabName) {
       currentTab = tabName;
 
@@ -1165,7 +1112,6 @@
     }
     window.goToVideoGroup = goToVideoGroup;
 
-    /* ==================== Work (주요 참여작) 렌더링 ==================== */
     function renderWorks() {
       const list = document.getElementById('work-list');
       const copyNote = document.getElementById('work-copyright-note');
@@ -1237,7 +1183,6 @@
       }
     }
 
-    /* ==================== 동영상 포트폴리오 렌더링 ==================== */
     const VIDEO_LABELS = {
       live2d: 'Live2D · 파츠 애니메이션',
       compositing: '애니메이션 촬영·보정'
@@ -1276,15 +1221,7 @@
         if (isYouTube) {
           playerHtml = `
             <button type="button" onclick="playVideoByIndex(this, ${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-black focus:outline-none">
-              <img
-                src="${thumbSrc}"
-                data-video-thumb="1"
-                data-orig-url="${thumbSrc}"
-                alt="${v.title}"
-                referrerpolicy="no-referrer"
-                class="w-full h-full object-cover ${thumbPos} opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
-                loading="lazy"
-              />
+              <img src="${thumbSrc}" data-video-thumb="1" data-orig-url="${thumbSrc}" alt="${v.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover ${thumbPos} opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
               <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition flex items-center justify-center">
                 <div class="w-14 h-10 rounded-xl bg-red-600/95 group-hover:bg-red-600 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
                   <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -1296,17 +1233,7 @@
         } else if (isPlaylist) {
           playerHtml = `
             <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full group overflow-hidden bg-gradient-to-br from-espresso-950 to-espresso-800 block">
-              ${thumbSrc ? `
-                <img
-                  src="${thumbSrc}"
-                  data-video-thumb="1"
-                  data-orig-url="${thumbSrc}"
-                  alt="${v.title}"
-                  referrerpolicy="no-referrer"
-                  class="w-full h-full object-cover ${thumbPos} opacity-85 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
-                  loading="lazy"
-                />
-              ` : ''}
+              ${thumbSrc ? `<img src="${thumbSrc}" data-video-thumb="1" data-orig-url="${thumbSrc}" alt="${v.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover ${thumbPos} opacity-85 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />` : ''}
               <div class="absolute inset-0 bg-black/30 group-hover:bg-black/15 transition flex flex-col items-center justify-center gap-2 text-white p-3">
                 <div class="w-14 h-10 rounded-xl bg-espresso-950/90 group-hover:bg-red-600 border border-white/25 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
                   <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M4 6h12v2H4zm0 4h12v2H4zm0 4h8v2H4zm12-1v6l5-3z"/></svg>
@@ -1316,19 +1243,10 @@
             </a>
           `;
         } else if (isDrive) {
-          // Google Drive 영상: 썸네일 카드 표시 후 중앙 모달로 재생
           const driveThumb = thumbSrc || `https://drive.google.com/thumbnail?id=${embed.id}&sz=w1280`;
           playerHtml = `
             <button type="button" onclick="openVideoModal(${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none">
-              <img
-                src="${driveThumb}"
-                data-video-thumb="1"
-                data-orig-url="${driveThumb}"
-                alt="${v.title}"
-                referrerpolicy="no-referrer"
-                class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
-                loading="lazy"
-              />
+              <img src="${driveThumb}" data-video-thumb="1" data-orig-url="${driveThumb}" alt="${v.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
               <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
                 <div class="w-14 h-10 rounded-xl bg-espresso-950/90 group-hover:bg-espresso-900 border border-white/20 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
                   <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -1340,17 +1258,7 @@
         } else if (isXVideo) {
           playerHtml = `
             <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 block">
-              ${thumbSrc ? `
-                <img
-                  src="${thumbSrc}"
-                  data-video-thumb="1"
-                  data-orig-url="${thumbSrc}"
-                  alt="${v.title}"
-                  referrerpolicy="no-referrer"
-                  class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300"
-                  loading="lazy"
-                />
-              ` : ''}
+              ${thumbSrc ? `<img src="${thumbSrc}" data-video-thumb="1" data-orig-url="${thumbSrc}" alt="${v.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />` : ''}
               <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
                 <div class="w-14 h-10 rounded-xl bg-black/80 group-hover:bg-black border border-white/25 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
                   <svg class="w-6 h-6 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
@@ -1360,21 +1268,8 @@
             </a>
           `;
         } else {
-          // 기타 외부 링크 폴백 카드
           playerHtml = `
             <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="absolute inset-0 w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-espresso-950 to-espresso-800 text-white p-4 text-center group overflow-hidden">
-              ${thumbSrc ? `
-                <img
-                  src="${thumbSrc}"
-                  data-video-thumb="1"
-                  data-orig-url="${thumbSrc}"
-                  alt="${v.title}"
-                  referrerpolicy="no-referrer"
-                  class="absolute inset-0 w-full h-full object-cover ${thumbPos} opacity-45 group-hover:opacity-60 group-hover:scale-105 transition duration-300"
-                  loading="lazy"
-                />
-                <div class="absolute inset-0 bg-black/35 group-hover:bg-black/25 transition"></div>
-              ` : ''}
               <div class="relative z-10 text-xs sm:text-sm font-bold drop-shadow">외부 링크에서 영상 보기 ↗</div>
             </a>
           `;
@@ -1434,7 +1329,6 @@
         `;
       };
 
-      // group 기준으로 목록 묶기
       const groupOrder = [
         '신의 탑M : 위대한 여정',
         '애니메이션 촬영·보정',
@@ -1476,7 +1370,6 @@
       });
     }
 
-    /* ==================== 일러스트 / 웹소설 표지 & 라이트박스 ==================== */
     const ILLU_LABELS = {
       illustration: '일러스트',
       cover: '웹소설 표지'
@@ -1520,7 +1413,6 @@
           const maxTy = allowTopGap ? 20 : 0;
           const tx = clamp(item.crop.tx || 0, minT, 0);
           const ty = clamp(item.crop.ty || 0, minT, maxTy);
-          // 호버 시에도 얼굴 중심(50%, 31%) 기준으로 자연스럽게 확대하며 빈 여백 노출 방지
           const sHover = +(s * 1.05).toFixed(3);
           const minTHover = -(sHover - 1) * 100;
           const txHover = clamp(1.05 * tx - 0.05 * 50, minTHover, 0);
@@ -1593,7 +1485,6 @@
       }
     }
 
-    /* ==================== 웹툰 참여작 카드 렌더링 ==================== */
     function renderWebtoons() {
       const grid = document.getElementById('webtoon-grid');
       if (!grid) return;
@@ -1656,6 +1547,8 @@
 
       if (isScroll) {
         gridEl.className = 'max-w-2xl mx-auto flex flex-col gap-0 rounded-xl overflow-hidden shadow-2xl border border-white/10';
+        gridEl.style.display = '';
+        gridEl.style.gridTemplateColumns = '';
         gridEl.innerHTML = '';
         items.forEach(el => {
           el.className = 'wv-item w-full bg-black';
@@ -1664,33 +1557,16 @@
           gridEl.appendChild(el);
         });
       } else {
-        // 21페이지 기준 1줄 10장 / 2줄 11장 가로 배치
-        const total = items.length;
-        const firstRowCount = total === 21 ? 10 : Math.ceil(total / 2);
-        const row1 = items.slice(0, firstRowCount);
-        const row2 = items.slice(firstRowCount);
-
-        gridEl.className = 'w-full space-y-3';
+        gridEl.className = 'w-full gap-2 items-start';
+        gridEl.style.display = 'grid';
+        gridEl.style.gridTemplateColumns = `repeat(${Math.max(items.length, 1)}, minmax(110px, 1fr))`;
         gridEl.innerHTML = '';
-
-        const buildRow = (rowItems, colsCount) => {
-          if (rowItems.length === 0) return null;
-          const row = document.createElement('div');
-          row.className = 'grid grid-cols-5 lg:grid-cols-none gap-2 items-start';
-          row.style.gridTemplateColumns = `repeat(${colsCount}, minmax(0, 1fr))`;
-          rowItems.forEach(el => {
-            el.className = 'wv-item bg-black/40 rounded-lg overflow-hidden border border-white/10';
-            const hdr = el.querySelector('.wv-item-header');
-            if (hdr) hdr.classList.remove('hidden');
-            row.appendChild(el);
-          });
-          return row;
-        };
-
-        const r1 = buildRow(row1, row1.length);
-        const r2 = buildRow(row2, row2.length);
-        if (r1) gridEl.appendChild(r1);
-        if (r2) gridEl.appendChild(r2);
+        items.forEach(el => {
+          el.className = 'wv-item bg-black/40 rounded-lg overflow-hidden border border-white/10 min-w-0';
+          const hdr = el.querySelector('.wv-item-header');
+          if (hdr) hdr.classList.remove('hidden');
+          gridEl.appendChild(el);
+        });
       }
 
       if (scrollBtn) {
@@ -1734,7 +1610,8 @@
               alt="${w.title} ${pIdx + 1}페이지"
               referrerpolicy="no-referrer"
               class="w-full h-auto block"
-              loading="lazy"
+              loading="eager"
+              decoding="async"
             />
           </figure>
         `;
@@ -1753,7 +1630,13 @@
     window.openWebtoonViewer = openWebtoonViewer;
 
     function closeWebtoonViewer(event, force = false) {
-      if (force || (event && event.target.id === 'webtoon-viewer-modal')) {
+      if (force || (event && event.target && event.target.id === 'webtoon-viewer-modal')) {
+        const gridEl = document.getElementById('webtoon-viewer-grid');
+        if (gridEl) {
+          gridEl.innerHTML = '';
+          gridEl.style.display = '';
+          gridEl.style.gridTemplateColumns = '';
+        }
         const modal = document.getElementById('webtoon-viewer-modal');
         if (modal) modal.classList.add('hidden');
         document.body.style.overflow = '';
@@ -1761,7 +1644,6 @@
     }
     window.closeWebtoonViewer = closeWebtoonViewer;
 
-    /* ==================== 초기화 & 이벤트 바인딩 ==================== */
     window.addEventListener('DOMContentLoaded', () => {
       const profileAvatarWrap = document.getElementById('profile-avatar-wrap');
       if (PORTFOLIO_CONFIG.profileImageUrl && profileAvatarWrap) {
@@ -1769,7 +1651,6 @@
           `<img src="${PORTFOLIO_CONFIG.profileImageUrl}" alt="Nyeha 녕해 프로필" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='https://placehold.co/160x160/1b1512/ffffff?text=NH';" class="w-full h-full object-cover" />`;
       }
 
-      // 파비콘 및 모바일 홈 화면 아이콘을 프로필 이미지 설정값과 자동 동기화
       if (PORTFOLIO_CONFIG.profileImageUrl) {
         const faviconEl = document.getElementById('site-favicon');
         const appleIconEl = document.getElementById('site-apple-icon');
@@ -1814,10 +1695,14 @@
       if (contactForm) {
         contactForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const name = document.getElementById('cf-name').value.trim();
-          const email = document.getElementById('cf-email').value.trim();
-          const type = document.getElementById('cf-type').value;
-          const msg = document.getElementById('cf-msg').value.trim();
+          const nameEl = document.getElementById('cf-name');
+          const emailEl = document.getElementById('cf-email');
+          const typeEl = document.getElementById('cf-type');
+          const msgEl = document.getElementById('cf-msg');
+          const name = nameEl ? nameEl.value.trim() : '';
+          const email = emailEl ? emailEl.value.trim() : '';
+          const type = typeEl ? typeEl.value : '';
+          const msg = msgEl ? msgEl.value.trim() : '';
 
           const subject = encodeURIComponent(`[${type}] ${name} 문의드립니다`);
           const body = encodeURIComponent(`이름/업체명: ${name}\n회신 이메일: ${email}\n문의 유형: ${type}\n\n[문의 내용]\n${msg}`);
