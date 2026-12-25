@@ -709,7 +709,7 @@
         {
           title: '나는 이 빙의를 끝내려 한다',
           platform: '카카오페이지',
-          role: '선화 어시 (시즌 1) · 메인 표지 · 이벤트 표지 채색 · 후보정',
+          role: '선화 어시 (시즌 1) · 메인 표지 · 이벤트 표지 채색 보정',
           link: 'https://page.kakao.com/content/71166123/',
           cover: 'https://pbs.twimg.com/media/HWhjelMawAArh-q?format=jpg&name=large'
         },
@@ -1654,14 +1654,69 @@
       if (PORTFOLIO_CONFIG.profileImageUrl) {
         const faviconEl = document.getElementById('site-favicon');
         const appleIconEl = document.getElementById('site-apple-icon');
+        if (appleIconEl) {
+          appleIconEl.href = PORTFOLIO_CONFIG.profileImageUrl;
+        }
         if (faviconEl) {
+          // 기본값으로 원본 URL을 유지하되, Canvas로 원형 크롭한 파비콘 생성 시도
           faviconEl.href = PORTFOLIO_CONFIG.profileImageUrl;
           if (!/\.jpe?g(\?|$)/i.test(PORTFOLIO_CONFIG.profileImageUrl)) {
             faviconEl.removeAttribute('type');
           }
-        }
-        if (appleIconEl) {
-          appleIconEl.href = PORTFOLIO_CONFIG.profileImageUrl;
+
+          const iconImg = new Image();
+          iconImg.crossOrigin = 'anonymous';
+          iconImg.referrerPolicy = 'no-referrer';
+          iconImg.onload = function () {
+            try {
+              const size = 128;
+              const canvas = document.createElement('canvas');
+              canvas.width = size;
+              canvas.height = size;
+              const ctx = canvas.getContext('2d');
+              if (!ctx) return;
+
+              ctx.clearRect(0, 0, size, size);
+              ctx.save();
+              ctx.beginPath();
+              ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+              ctx.closePath();
+              ctx.clip();
+
+              // 정사각형 비율 유지하며 중앙 크롭
+              const aspect = iconImg.width / iconImg.height;
+              let drawW = size;
+              let drawH = size;
+              let dx = 0;
+              let dy = 0;
+              if (aspect > 1) {
+                drawW = size * aspect;
+                dx = -(drawW - size) / 2;
+              } else if (aspect < 1) {
+                drawH = size / aspect;
+                dy = -(drawH - size) / 2;
+              }
+              ctx.drawImage(iconImg, dx, dy, drawW, drawH);
+              ctx.restore();
+
+              const roundDataUrl = canvas.toDataURL('image/png');
+              faviconEl.type = 'image/png';
+              faviconEl.href = roundDataUrl;
+            } catch (_) {
+              // CORS 제한 시 SVG clipPath 폴백 적용
+              const safeUrl = PORTFOLIO_CONFIG.profileImageUrl.replace(/"/g, '&quot;');
+              const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><clipPath id="r"><circle cx="64" cy="64" r="64"/></clipPath></defs><image href="${safeUrl}" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/></svg>`;
+              faviconEl.type = 'image/svg+xml';
+              faviconEl.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+            }
+          };
+          iconImg.onerror = function () {
+            const safeUrl = PORTFOLIO_CONFIG.profileImageUrl.replace(/"/g, '&quot;');
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><clipPath id="r"><circle cx="64" cy="64" r="64"/></clipPath></defs><image href="${safeUrl}" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/></svg>`;
+            faviconEl.type = 'image/svg+xml';
+            faviconEl.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+          };
+          iconImg.src = PORTFOLIO_CONFIG.profileImageUrl;
         }
       }
 
