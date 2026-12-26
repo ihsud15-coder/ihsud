@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Nyeha 녕해 — Portfolio</title>
-  <meta name="description" content="게임 컷신·파츠 애니메이션과 2D 애니메이션 촬영·보정을 중심으로 작업하는 Nyeha 녕해의 포트폴리오입니다." />
+  <meta name="description" content="게임 컷신·파츠 애니메이션과 2D 애니메이션 작업을 중심으로 하는 Nyeha 녕해의 포트폴리오입니다." />
   <!-- 링크 공유용 Open Graph / Twitter 카드 메타 태그 -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Nyeha 녕해 — Portfolio" />
-  <meta property="og:description" content="게임 컷신·파츠 애니메이션과 2D 애니메이션 촬영·보정을 중심으로 작업합니다. 웹툰 어시스트 및 외주·강의 문의 가능." />
+  <meta property="og:description" content="게임 컷신·파츠 애니메이션과 2D 애니메이션 작업을 중심으로 합니다. 웹툰 어시스트 및 외주·강의 문의를 받고 있습니다." />
   <meta property="og:image" content="https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Nyeha 녕해 — Portfolio" />
-  <meta name="twitter:description" content="게임 컷신·파츠 애니메이션과 2D 애니메이션 촬영·보정을 중심으로 작업합니다." />
+  <meta name="twitter:description" content="게임 컷신·파츠 애니메이션과 2D 애니메이션 작업을 중심으로 합니다." />
   <meta name="twitter:image" content="https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg" />
   <!-- 브라우저 탭 아이콘(파비콘) · 모바일 홈 화면 아이콘 (프로필 사진 동일 적용) -->
   <link id="site-favicon" rel="icon" type="image/jpeg" href="https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg" referrerpolicy="no-referrer" />
@@ -86,6 +86,213 @@
     .group:hover .illu-crop-img {
       transform: translate(var(--tx-hover, var(--tx, 0%)), var(--ty-hover, var(--ty, 0%))) scale(var(--s-hover, 1.05));
     }
+
+    /* 키보드 포커스가 명확히 보이도록 공통 표시 */
+    :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+      outline: 3px solid #a87950;
+      outline-offset: 3px;
+    }
+    button:focus:not(:focus-visible) { outline: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    .video-card, #illustration-grid > div, #webtoon-grid > div {
+      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+    }
+    .video-card:hover, #illustration-grid > div:hover, #webtoon-grid > div:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(45, 30, 22, .10);
+      border-color: rgba(75, 49, 34, .28);
+    }
+
+    /* Warm editorial refinement: preserve the existing palette and layout. */
+    :root {
+      --paper: #f7f4f1;
+      --ink: #2d1e16;
+      --coffee: #4b3122;
+      --caramel: #a87950;
+      --line: rgba(75, 49, 34, .12);
+      --soft-shadow: 0 8px 24px rgba(45, 30, 22, .055);
+      --lift-shadow: 0 16px 34px rgba(45, 30, 22, .11);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.78), transparent 52%);
+      background-attachment: fixed;
+    }
+    header {
+      box-shadow: 0 3px 18px rgba(45, 30, 22, .035);
+      border-bottom-color: rgba(75,49,34,.10) !important;
+    }
+    main { scroll-margin-top: 5rem; }
+    .tab-section { scroll-margin-top: 6rem; }
+    .tab-section:not(#section-about) > .flex h2,
+    .tab-section:not(#section-about) > .mb-8 h2 {
+      letter-spacing: -.035em;
+      line-height: 1.18;
+    }
+    .tab-section:not(#section-about) > .flex h2::after,
+    #section-illustration > .flex h2::after,
+    #section-webtoon > .mb-8 h2::after,
+    #section-contact h2::after {
+      content: "";
+      display: block;
+      width: 34px;
+      height: 3px;
+      margin-top: 13px;
+      border-radius: 99px;
+      background: #a87950;
+      opacity: .8;
+    }
+    #section-contact h2::after { margin-left: auto; margin-right: auto; }
+    #video-filters, #illu-filters {
+      box-shadow: 0 3px 12px rgba(45,30,22,.035);
+      gap: .25rem;
+    }
+    .video-filter-btn, .illu-filter-btn {
+      min-height: 36px;
+      letter-spacing: -.015em;
+    }
+    .video-filter-btn[aria-pressed="true"],
+    .illu-filter-btn[aria-pressed="true"] {
+      box-shadow: 0 3px 9px rgba(45,30,22,.14);
+    }
+    .video-card, #illustration-grid > div, #webtoon-grid > div {
+      border-color: rgba(75,49,34,.13) !important;
+      box-shadow: var(--soft-shadow);
+      border-radius: 19px !important;
+      background: #fff;
+    }
+    .video-card:hover, #illustration-grid > div:hover, #webtoon-grid > div:hover {
+      box-shadow: var(--lift-shadow);
+      border-color: rgba(168,121,80,.42) !important;
+    }
+    .video-card h3, #webtoon-grid h3, #illustration-grid h3 {
+      letter-spacing: -.025em;
+      line-height: 1.42;
+    }
+    .video-card p, #webtoon-grid p, #illustration-grid p {
+      line-height: 1.7;
+    }
+    #illustration-grid img, #webtoon-grid img {
+      transition: transform .45s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+    }
+    #illustration-grid > div:hover img, #webtoon-grid > div:hover img {
+      filter: saturate(1.025);
+    }
+    #work-list > div {
+      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(255,255,255,.055);
+      border-radius: 14px;
+      padding: 15px 16px;
+      transition: background .2s ease, transform .2s ease, border-color .2s ease;
+    }
+    #work-list > div:hover {
+      background: rgba(255,255,255,.095);
+      border-color: rgba(255,255,255,.25);
+      transform: translateY(-2px);
+    }
+    .career-timeline {
+      position: relative;
+      display: grid;
+      gap: .7rem;
+      padding-left: 15px;
+      border-left: 1px solid rgba(214,159,107,.45);
+    }
+    .career-timeline li { position: relative; }
+    .career-timeline li::before {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      left: -19px;
+      top: .48rem;
+      border-radius: 50%;
+      background: #d69f6b;
+      box-shadow: 0 0 0 3px rgba(214,159,107,.13);
+    }
+    .credential-list li { padding: 8px 10px; border-radius: 9px; background: rgba(255,255,255,.055); }
+    #section-contact .bg-white {
+      box-shadow: 0 12px 34px rgba(45,30,22,.065);
+      border-color: rgba(75,49,34,.14);
+    }
+    #contact-form input, #contact-form select, #contact-form textarea {
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    #contact-form input:focus, #contact-form select:focus, #contact-form textarea:focus {
+      outline: none;
+      border-color: #a87950;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(168,121,80,.13);
+    }
+    #contact-form button[type="submit"] {
+      min-height: 48px;
+      letter-spacing: -.01em;
+      box-shadow: 0 6px 16px rgba(45,30,22,.14);
+    }
+    footer { border-top-color: rgba(75,49,34,.11) !important; }
+    :where(button, a, input, select, textarea, [tabindex]):focus-visible {
+      outline-color: #a87950;
+      outline-offset: 3px;
+    }
+    @media (max-width: 640px) {
+      main { padding-top: 2rem; padding-bottom: 3rem; }
+      #video-filters, #illu-filters {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        border-radius: 14px;
+        scrollbar-width: thin;
+      }
+      #video-filters button, #illu-filters button { flex: 0 0 auto; }
+      .video-card, #illustration-grid > div, #webtoon-grid > div { border-radius: 16px !important; }
+      #section-contact .bg-white { padding: 1.15rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      #illustration-grid img, #webtoon-grid img { transition: none; }
+    }
+    /* Final balance: tools become a compact full-width row above career details. */
+    .tools-strip { max-width: 100%; }
+    .career-timeline { gap: .85rem; }
+    .credential-list li { padding: 10px 12px; }
+    /* Illustration copyright belongs to the caption, not the white image stage. */
+    #illustration-grid > div {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      transform: none;
+    }
+    #illustration-grid > div:hover {
+      box-shadow: none !important;
+      border-color: transparent !important;
+      transform: none;
+    }
+    #illustration-grid > div > button {
+      display: block;
+      background: #fff !important;
+      border: 1px solid rgba(75,49,34,.12) !important;
+      box-shadow: 0 8px 24px rgba(45,30,22,.055);
+    }
+    #illustration-grid > div > p {
+      display: block;
+      background: transparent !important;
+      color: rgba(75,49,34,.48) !important;
+      padding: 2px 4px 0 !important;
+      margin: 0 !important;
+      font-size: 10px !important;
+      line-height: 1.45 !important;
+      letter-spacing: .015em;
+      text-align: right;
+    }
+
   </style>
 </head>
 <body class="bg-espresso-50 text-espresso-950 font-sans antialiased min-h-screen flex flex-col">
@@ -94,7 +301,7 @@
   <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-espresso-100">
     <div class="max-w-5xl mx-auto px-5 h-16 flex items-center justify-between">
       <!-- 로고 (프로필 이미지 적용) -->
-      <button type="button" onclick="switchTab('about')" class="flex items-center gap-2.5 group focus:outline-none">
+      <button type="button" onclick="switchTab('about')" class="flex items-center gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-espresso-500 focus-visible:ring-offset-4">
         <img
           src="https://pbs.twimg.com/profile_images/1814649075889025024/eSc7G8u7_400x400.jpg"
           alt="Nyeha 녕해 로고"
@@ -115,7 +322,7 @@
       </nav>
 
       <!-- 모바일 햄버거 버튼 -->
-      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl border border-espresso-100 text-espresso-950 hover:bg-espresso-50" aria-label="메뉴 열기">
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-xl border border-espresso-100 text-espresso-950 hover:bg-espresso-50" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mobile-nav">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
@@ -151,7 +358,7 @@
               2D Animation · Compositing · Illustration
             </p>
             <p class="mt-2.5 text-xs sm:text-sm text-espresso-700/90 leading-relaxed break-keep max-w-xl">
-              게임 컷신·파츠 애니메이션과 2D 애니메이션 촬영·보정을 중심으로 작업합니다.<br />
+              게임 컷신·파츠 애니메이션과 2D 애니메이션 작업을 중심으로 합니다.<br />
               웹툰 어시스트 및 외주·강의 문의를 받고 있습니다.
             </p>
             <div class="mt-4 flex flex-wrap items-center justify-center sm:justify-start gap-2">
@@ -164,30 +371,39 @@
         </div>
 
         <!-- 중간 브라운 그라데이션: Tools & Career & Edu -->
-        <div class="bg-tool-grad px-7 py-7 sm:px-12 sm:py-9 grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-10 text-espresso-100 border-t border-white/10">
-          <div>
+        <div class="bg-tool-grad px-7 py-7 sm:px-12 sm:py-9 text-espresso-100 border-t border-white/10">
+          <div class="tools-strip pb-6 mb-6 border-b border-white/10">
             <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-3">Tools</div>
-            <div class="space-y-2.5 text-sm leading-relaxed">
-              <div class="flex flex-wrap gap-1.5 items-center">
-                <span class="px-2 py-0.5 rounded bg-white/15 text-white text-[11px] font-bold">MAIN</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3 text-sm leading-relaxed">
+              <div class="flex flex-wrap gap-2 items-center">
+                <span class="min-w-14 text-center px-2.5 py-1 rounded-md bg-white/15 text-white text-[11px] font-bold tracking-wide">MAIN</span>
                 <span class="text-white/95">Adobe After Effects, CLIP STUDIO PAINT EX</span>
               </div>
-              <div class="flex flex-wrap gap-1.5 items-center">
-                <span class="px-2 py-0.5 rounded bg-white/10 text-espresso-300 text-[11px] font-bold">SUB</span>
+              <div class="flex flex-wrap gap-2 items-center">
+                <span class="min-w-14 text-center px-2.5 py-1 rounded-md bg-white/10 text-espresso-300 text-[11px] font-bold tracking-wide">SUB</span>
                 <span class="text-espresso-100/90">Adobe Photoshop, Blender</span>
               </div>
             </div>
           </div>
-
-          <div class="md:border-l md:border-white/15 md:pl-10">
-            <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-3">Career &amp; Edu</div>
-            <ul class="space-y-1.5 text-sm leading-relaxed text-espresso-100/90">
-              <li><span class="text-white font-semibold">2026 — 현재</span> · 대학 출강 (만화·애니메이션)</li>
-              <li><span class="text-white font-semibold">2022 — 2024</span> · (주)엔젤게임즈 아트·영상팀</li>
-              <li><span class="text-white font-semibold">2020 — 현재</span> · 애니메이션·웹툰 입시·실무 강사</li>
-              <li><span class="text-white font-semibold">석사 과정</span> · 재학 중</li>
-              <li><span class="text-white font-semibold">한국애니메이션학회</span> · 정회원</li>
-            </ul>
+          <div>
+            <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-4">Career &amp; Education</div>
+            <div class="grid grid-cols-1 md:grid-cols-[1.55fr_1fr] gap-7 lg:gap-12 text-sm leading-relaxed text-espresso-100/90">
+              <div>
+                <h3 class="text-[11px] font-bold tracking-wider text-espresso-300 mb-2">CAREER</h3>
+                <ul class="space-y-2 career-timeline">
+                  <li><span class="text-white font-semibold">2026 — 현재</span> · 대학 출강 (만화·애니메이션)</li>
+                  <li><span class="text-white font-semibold">2022 — 2024</span> · (주)엔젤게임즈 아트·영상팀</li>
+                  <li><span class="text-white font-semibold">2020 — 현재</span> · 애니메이션·웹툰 입시·실무 강사</li>
+                </ul>
+              </div>
+              <div class="md:border-l md:border-white/15 md:pl-7 lg:pl-9">
+                <h3 class="text-[11px] font-bold tracking-wider text-espresso-300 mb-2">EDUCATION &amp; MEMBERSHIP</h3>
+                <ul class="space-y-2 credential-list">
+                  <li><span class="text-white font-semibold">석사 과정</span> · 재학 중</li>
+                  <li><span class="text-white font-semibold">한국애니메이션학회</span> · 정회원</li>
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -196,13 +412,13 @@
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-6">
             <div>
               <div class="text-xs font-bold tracking-widest text-[#d69f6b] uppercase mb-1">Work Archive</div>
-              <h2 class="text-lg sm:text-xl font-bold text-white">주요 참여작</h2>
+              <h2 class="text-lg sm:text-xl font-bold text-white">주요 참여 프로젝트</h2>
             </div>
             <span class="text-xs text-espresso-300/80 tracking-wide">※ 영상 참여작 기준 (웹툰은 WEBTOON 탭 참고)</span>
           </div>
 
           <div id="work-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-          <div id="work-copyright-note" class="mt-5 pt-3 border-t border-white/10 hidden flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-4 gap-y-1 text-[10px] text-espresso-300/75 tracking-wide"></div>
+          <div id="work-copyright-note" class="mt-5 pt-3 border-t border-white/10 hidden flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-4 gap-y-1 text-[11px] text-espresso-300/90 tracking-wide"></div>
         </div>
       </div>
 
@@ -232,7 +448,7 @@
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
           <p class="text-xs font-bold tracking-widest text-espresso-500 uppercase mb-1">Video Archive</p>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso-950">동영상 포트폴리오</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso-950">영상 포트폴리오</h2>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl sm:rounded-full border border-espresso-100 w-fit" id="video-filters">
@@ -282,7 +498,7 @@
           <p class="text-xs font-bold tracking-widest text-espresso-500 uppercase mb-1">Contact &amp; Inquiry</p>
           <h2 class="text-2xl sm:text-3xl font-extrabold text-espresso-950">수강 · 작업 문의</h2>
           <p class="text-sm text-espresso-500 mt-2 break-keep">
-            애니메이션 · 컴포지팅 외주, 파츠 애니메이션, 웹툰 어시스트 · 작화, 일러스트, 수강 · 강의 문의는 아래 이메일 또는 폼으로 연락해 주세요.
+            애니메이션 작업 및 파츠 애니메이션, 웹툰 어시스트·작화, 일러스트, 수강·강의 관련 문의를 받고 있습니다. 아래 이메일로 직접 연락하거나 문의 내용을 작성해 주세요.
           </p>
         </div>
 
@@ -300,20 +516,20 @@
           <form id="contact-form" class="space-y-4">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-bold text-espresso-800 mb-1.5">이름 / 업체명</label>
-                <input type="text" id="cf-name" required placeholder="홍길동 / 스튜디오"
+                <label for="cf-name" class="block text-xs font-bold text-espresso-800 mb-1.5">이름 / 업체명</label>
+                <input type="text" id="cf-name" name="name" autocomplete="name" required placeholder="홍길동 / 스튜디오"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-espresso-100 bg-espresso-50/40 text-sm focus:outline-none focus:border-espresso-700" />
               </div>
               <div>
-                <label class="block text-xs font-bold text-espresso-800 mb-1.5">회신 이메일</label>
-                <input type="email" id="cf-email" required placeholder="example@email.com"
+                <label for="cf-email" class="block text-xs font-bold text-espresso-800 mb-1.5">회신 이메일</label>
+                <input type="email" id="cf-email" name="email" autocomplete="email" required placeholder="example@email.com"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-espresso-100 bg-espresso-50/40 text-sm focus:outline-none focus:border-espresso-700" />
               </div>
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-espresso-800 mb-1.5">문의 유형</label>
-              <select id="cf-type" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso-100 bg-espresso-50/40 text-sm focus:outline-none focus:border-espresso-700">
+              <label for="cf-type" class="block text-xs font-bold text-espresso-800 mb-1.5">문의 유형</label>
+              <select id="cf-type" name="type" class="w-full px-3.5 py-2.5 rounded-xl border border-espresso-100 bg-espresso-50/40 text-sm focus:outline-none focus:border-espresso-700">
                 <option value="애니메이션 · 컴포지팅 외주">애니메이션 · 컴포지팅 외주</option>
                 <option value="파츠 애니메이션">파츠 애니메이션</option>
                 <option value="웹툰 어시스트 · 작화 외주">웹툰 어시스트 · 작화 외주</option>
@@ -324,8 +540,8 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-espresso-800 mb-1.5">문의 내용</label>
-              <textarea id="cf-msg" rows="5" required placeholder="작업 분량, 일정, 예산, 상업/비상업 여부, 레퍼런스 링크, 포트폴리오 공개 가능 여부 등 간단한 내용을 남겨주시면 빠른 회신이 가능합니다."
+              <label for="cf-msg" class="block text-xs font-bold text-espresso-800 mb-1.5">문의 내용</label>
+              <textarea id="cf-msg" name="message" rows="5" required placeholder="작업 내용과 분량, 희망 일정, 예산(정해진 경우), 참고 링크 등을 적어주세요. 강의 문의라면 희망 분야와 대상도 함께 남겨주세요."
                 class="w-full px-3.5 py-2.5 rounded-xl border border-espresso-100 bg-espresso-50/40 text-sm focus:outline-none focus:border-espresso-700 resize-y"></textarea>
             </div>
 
@@ -333,7 +549,7 @@
               메일 앱으로 문의 보내기
             </button>
             <p class="text-[11px] text-espresso-500 text-center">
-              ※ 메일 앱이 열리지 않으면 상단 이메일을 복사해 직접 보내주세요.
+              ※ 이 양식은 서버로 직접 제출되지 않고 사용 중인 메일 앱을 엽니다. 메일 앱이 열리지 않으면 이메일 주소를 복사해 직접 보내주세요.
             </p>
           </form>
         </div>
@@ -348,7 +564,7 @@
   </footer>
 
   <!-- 일러스트 라이트박스 모달 -->
-  <div id="lightbox-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
+  <div id="lightbox-modal" role="dialog" aria-modal="true" aria-label="일러스트 확대 보기" tabindex="-1" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="closeLightbox(event)">
     <button type="button" onclick="closeLightbox(null, true)" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition z-10" aria-label="닫기">
       &times;
     </button>
@@ -364,7 +580,7 @@
   </div>
 
   <!-- Google Drive 영상 중앙 재생 모달 -->
-  <div id="video-modal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeVideoModal(event)">
+  <div id="video-modal" role="dialog" aria-modal="true" aria-label="영상 플레이어" tabindex="-1" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" onclick="closeVideoModal(event)">
     <button type="button" onclick="closeVideoModal(null, true)" class="fixed top-4 right-4 sm:top-5 sm:right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center text-2xl transition z-10" aria-label="영상 닫기">
       &times;
     </button>
@@ -392,7 +608,7 @@
           <p id="video-modal-title" class="text-white text-sm font-bold leading-snug break-keep"></p>
           <p id="video-modal-desc" class="text-espresso-300 text-xs mt-0.5 break-keep"></p>
           <p id="video-modal-volume-note" class="hidden text-[11px] text-[#d69f6b] mt-1">※ 사운드가 크게 재생될 수 있으니 플레이어 우측 하단 볼륨을 먼저 낮춰 주세요.</p>
-          <p id="video-modal-copyright" class="text-[10px] text-espresso-300/70 mt-1 hidden"></p>
+          <p id="video-modal-copyright" class="text-[11px] text-espresso-300/85 mt-1 hidden"></p>
         </div>
         <a id="video-modal-link" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-full bg-white text-espresso-950 hover:bg-espresso-100 text-xs font-bold whitespace-nowrap flex-shrink-0 transition">
           영상 페이지에서 열기 ↗
@@ -402,7 +618,7 @@
   </div>
 
   <!-- 웹툰 원고 페이지 갤러리 모달 -->
-  <div id="webtoon-viewer-modal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="closeWebtoonViewer(event)">
+  <div id="webtoon-viewer-modal" role="dialog" aria-modal="true" aria-label="웹툰 원고 뷰어" tabindex="-1" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6" onclick="closeWebtoonViewer(event)">
     <div class="relative w-full max-w-6xl max-h-[90vh] bg-espresso-950 rounded-2xl border border-white/10 shadow-2xl flex flex-col overflow-hidden" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-b border-white/10 bg-espresso-950/95 sticky top-0 z-10 shrink-0">
         <div class="min-w-0">
@@ -759,6 +975,23 @@
     let currentVideoFilter = 'all';
     let currentIlluFilter = 'all';
     let toastTimer = null;
+    let lastModalTrigger = null;
+
+    function activateModal(modal) {
+      if (!modal) return;
+      lastModalTrigger = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      const closeButton = modal.querySelector('button[aria-label*=\"닫기\"]');
+      (closeButton || modal).focus();
+    }
+
+    function deactivateModal(modal) {
+      if (modal) modal.classList.add('hidden');
+      document.body.style.overflow = '';
+      if (lastModalTrigger && lastModalTrigger.isConnected) lastModalTrigger.focus();
+      lastModalTrigger = null;
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -832,9 +1065,8 @@
       if (force || (event && event.target.id === 'video-modal')) {
         const modal = document.getElementById('video-modal');
         const iframe = document.getElementById('video-modal-iframe');
-        if (modal) modal.classList.add('hidden');
+        deactivateModal(modal);
         if (iframe) iframe.src = 'about:blank';
-        document.body.style.overflow = '';
       }
     }
     window.closeVideoModal = closeVideoModal;
@@ -868,8 +1100,7 @@
         linkEl.href = v.url || '#';
         linkEl.classList.toggle('hidden', isDrive || !v.url);
       }
-      if (modal) modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      activateModal(modal);
     }
     window.openVideoModal = openVideoModal;
 
@@ -1191,6 +1422,7 @@
     function renderVideoFilters() {
       document.querySelectorAll('.video-filter-btn').forEach(btn => {
         const active = btn.dataset.filter === currentVideoFilter;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         btn.className = active
           ? 'video-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-espresso-950 text-white transition'
           : 'video-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-espresso-500 hover:text-espresso-950 transition';
@@ -1220,7 +1452,7 @@
         let playerHtml = '';
         if (isYouTube) {
           playerHtml = `
-            <button type="button" onclick="playVideoByIndex(this, ${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-black focus:outline-none">
+            <button type="button" onclick="playVideoByIndex(this, ${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-black focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d69f6b]">
               <img src="${thumbSrc}" data-video-thumb="1" data-orig-url="${thumbSrc}" alt="${v.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover ${thumbPos} opacity-95 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
               <div class="absolute inset-0 bg-black/20 group-hover:bg-black/5 transition flex items-center justify-center">
                 <div class="w-14 h-10 rounded-xl bg-red-600/95 group-hover:bg-red-600 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
@@ -1245,7 +1477,7 @@
         } else if (isDrive) {
           const driveThumb = thumbSrc || `https://drive.google.com/thumbnail?id=${embed.id}&sz=w1280`;
           playerHtml = `
-            <button type="button" onclick="openVideoModal(${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none">
+            <button type="button" onclick="openVideoModal(${originalIdx})" class="absolute inset-0 w-full h-full group overflow-hidden bg-espresso-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#d69f6b]">
               <img src="${driveThumb}" data-video-thumb="1" data-orig-url="${driveThumb}" alt="${v.title}" referrerpolicy="no-referrer" class="w-full h-full object-cover ${thumbPos} opacity-90 group-hover:opacity-100 group-hover:scale-105 transition duration-300" loading="lazy" />
               <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition flex items-center justify-center">
                 <div class="w-14 h-10 rounded-xl bg-espresso-950/90 group-hover:bg-espresso-900 border border-white/20 text-white flex items-center justify-center shadow-lg transition transform group-hover:scale-110">
@@ -1378,6 +1610,7 @@
     function renderIlluFilters() {
       document.querySelectorAll('.illu-filter-btn').forEach(btn => {
         const active = btn.dataset.filter === currentIlluFilter;
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
         btn.className = active
           ? 'illu-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-espresso-950 text-white transition'
           : 'illu-filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-espresso-500 hover:text-espresso-950 transition';
@@ -1399,7 +1632,7 @@
         const isCover = item.category === 'cover';
         const fitClass = item.imgFit || (isCover ? 'object-contain' : 'object-cover');
         const posClass = item.imgPos || (isCover ? 'object-center' : 'object-top');
-        const padClass = isCover ? 'p-2' : '';
+        const padClass = isCover ? 'p-2' : ''; 
         const scaleClass = item.imgScale || '';
         const hoverClass = item.hoverScale || (isCover ? 'group-hover:scale-[1.03]' : 'group-hover:scale-105');
         const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
@@ -1419,20 +1652,18 @@
           const tyHover = clamp(1.05 * ty - 0.05 * 31, minTHover, maxTy);
           transformClass = 'illu-crop-img';
           transformStyle = `style="--s:${s}; --tx:${tx.toFixed(1)}%; --ty:${ty.toFixed(1)}%; --s-hover:${sHover}; --tx-hover:${txHover.toFixed(1)}%; --ty-hover:${tyHover.toFixed(1)}%;"`;
-          if (item.crop.bg) {
-            btnStyle = `style="background-color:${item.crop.bg};"`;
-          }
+          // Keep a consistent white image stage for opaque and transparent artwork.
         }
         return `
           <div class="flex flex-col gap-1.5">
-            <button type="button" onclick="openLightbox(${originalIdx})" ${btnStyle} class="group relative overflow-hidden rounded-2xl bg-espresso-100 aspect-[4/5] border border-espresso-100 shadow-sm focus:outline-none w-full ${padClass}">
+            <button type="button" onclick="openLightbox(${originalIdx})" ${btnStyle} class="group relative overflow-hidden rounded-2xl bg-white aspect-[4/5] border border-white shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-espresso-700 focus-visible:ring-offset-2 w-full ${padClass}">
               <img
                 src="${imgSrc}"
                 data-orig-url="${item.img}"
                 alt="${item.title}"
                 referrerpolicy="no-referrer"
                 ${transformStyle}
-                class="block w-full h-full ${fitClass} ${posClass} ${transformClass} transition duration-500"
+                style="background-color:#ffffff;" class="block w-full h-full bg-white ${fitClass} ${posClass} ${transformClass} transition duration-500"
                 loading="lazy"
               />
               <div class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full bg-espresso-950/75 text-white text-[11px] font-semibold backdrop-blur-sm">
@@ -1443,7 +1674,7 @@
                 <div class="text-espresso-100/80 text-xs">${item.desc}</div>
               </div>
             </button>
-            ${item.copyright ? `<p class="text-[10px] text-espresso-500/70 px-1 text-right tracking-wide">${item.copyright}</p>` : ''}
+            ${item.copyright ? `<p class="text-[11px] text-espresso-500/85 px-1 text-right tracking-wide">${item.copyright}</p>` : ''}
           </div>
         `;
       }).join('');
@@ -1469,14 +1700,12 @@
         ? `${item.title} · ${item.desc}  |  ${item.copyright}`
         : `${item.title} · ${item.desc}`;
       document.getElementById('lightbox-caption').textContent = caption;
-      document.getElementById('lightbox-modal').classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      activateModal(document.getElementById('lightbox-modal'));
     }
 
     function closeLightbox(event, force = false) {
       if (force || (event && event.target.id === 'lightbox-modal')) {
-        document.getElementById('lightbox-modal').classList.add('hidden');
-        document.body.style.overflow = '';
+        deactivateModal(document.getElementById('lightbox-modal'));
         const img = document.getElementById('lightbox-img');
         if (img) {
           img.onerror = null;
@@ -1624,8 +1853,7 @@
       });
 
       setWebtoonViewerMode('grid');
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
+      activateModal(modal);
     }
     window.openWebtoonViewer = openWebtoonViewer;
 
@@ -1638,8 +1866,7 @@
           gridEl.style.gridTemplateColumns = '';
         }
         const modal = document.getElementById('webtoon-viewer-modal');
-        if (modal) modal.classList.add('hidden');
-        document.body.style.overflow = '';
+        deactivateModal(modal);
       }
     }
     window.closeWebtoonViewer = closeWebtoonViewer;
@@ -1718,14 +1945,28 @@
       }
 
       document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(btn => {
-        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        btn.addEventListener('click', () => {
+          switchTab(btn.dataset.tab);
+          document.querySelectorAll('.nav-btn, .nav-btn-mobile').forEach(nav => {
+            if (nav.dataset.tab === btn.dataset.tab) nav.setAttribute('aria-current', 'page');
+            else nav.removeAttribute('aria-current');
+          });
+          if (btn.classList.contains('nav-btn-mobile') && mobileNav && mobileMenuBtn) {
+            mobileNav.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            mobileMenuBtn.setAttribute('aria-label', '메뉴 열기');
+          }
+        });
       });
 
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileNav = document.getElementById('mobile-nav');
       if (mobileMenuBtn && mobileNav) {
         mobileMenuBtn.addEventListener('click', () => {
+          const isOpening = mobileNav.classList.contains('hidden');
           mobileNav.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(isOpening));
+          mobileMenuBtn.setAttribute('aria-label', isOpening ? '메뉴 닫기' : '메뉴 열기');
         });
       }
 
@@ -1764,10 +2005,25 @@
       }
 
       document.addEventListener('keydown', (e) => {
+        const activeModal = Array.from(document.querySelectorAll('[role="dialog"]'))
+          .find(modal => !modal.classList.contains('hidden'));
+        if (!activeModal) return;
         if (e.key === 'Escape') {
+          e.preventDefault();
           closeLightbox(null, true);
           closeVideoModal(null, true);
           closeWebtoonViewer(null, true);
+          return;
+        }
+        if (e.key === 'Tab') {
+          const focusable = Array.from(activeModal.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+          )).filter(el => el.offsetParent !== null);
+          if (!focusable.length) { e.preventDefault(); activeModal.focus(); return; }
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
         }
       });
 
