@@ -476,7 +476,7 @@
           company: '미스트소프트',
           role: '공동창업 · 영상 총괄 (연출·Live2D·PV)',
           targetGroup: 'OverCloud',
-          thumb: 'https://pbs.twimg.com/media/GZbx3yQaYAA23tM?format=jpg&name=large',
+          thumb: 'https://overcloud.carrd.co/assets/videos/video02_thumbnail.jpg?v=02f89fc8',
           copyright: 'Copyright © Mistsoft. All rights reserved.'
         },
         {
@@ -563,7 +563,7 @@
           category: 'live2d',
           group: 'OverCloud',
           url: 'https://youtu.be/SaH4PbOJY9o',
-          thumb: 'https://img.tumblbug.com/eyJidWNrZXQiOiJ0dW1ibGJ1Zy1pbWctcHJvZCIsImtleSI6ImNvdmVyLzExMWEyOTNmLTY4NzMtNDY4OS04Y2MzLWFlZjM1MmRkYmRkYi8xNWNhOTBlNS1mNDNkLTQzYzgtOWU3NS02ODJlYzQyYmUzNjEuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTAwMCwiaGVpZ2h0IjoxMDAwLCJ3aXRob3V0RW5sYXJnZW1lbnQiOnRydWUsImZpdCI6bnVsbH0sInJvdW5kQ3JvcCI6ZmFsc2UsInJvdGF0ZSI6bnVsbH19',
+          thumb: 'https://img.tumblbug.com/eyJidWNrZXQiOiJ0dW1ibGJ1Zy1pbWctcHJvZCIsImtleSI6InN0b3J5LzExMWEyOTNmLTY4NzMtNDY4OS04Y2MzLWFlZjM1MmRkYmRkYi9lMTg0OTc5ZC05NDZmLTQ3ZmMtYmQ3MC02YjY5ZmNhZThmNWIuanBlZyIsImVkaXRzIjp7InJlc2l6ZSI6eyJ3aWR0aCI6MTI0MCwid2l0aG91dEVubGFyZ2VtZW50Ijp0cnVlfSwicm90YXRlIjpudWxsfX0=',
           thumbPos: 'object-center',
           desc: '미스트소프트 · OverCloud 파츠 애니메이션 통합본',
           copyright: 'Copyright © Mistsoft. All rights reserved.'
@@ -1703,18 +1703,15 @@
               faviconEl.type = 'image/png';
               faviconEl.href = roundDataUrl;
             } catch (_) {
-              // CORS 제한 시 SVG clipPath 폴백 적용
-              const safeUrl = PORTFOLIO_CONFIG.profileImageUrl.replace(/"/g, '&quot;');
-              const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><clipPath id="r"><circle cx="64" cy="64" r="64"/></clipPath></defs><image href="${safeUrl}" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/></svg>`;
-              faviconEl.type = 'image/svg+xml';
-              faviconEl.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+              // CORS 제한 시 파비콘에서 차단되는 SVG 대신 원본 이미지 URL 유지
+              faviconEl.type = /\.jpe?g(\?|$)/i.test(PORTFOLIO_CONFIG.profileImageUrl) ? 'image/jpeg' : 'image/png';
+              faviconEl.href = PORTFOLIO_CONFIG.profileImageUrl;
             }
           };
           iconImg.onerror = function () {
-            const safeUrl = PORTFOLIO_CONFIG.profileImageUrl.replace(/"/g, '&quot;');
-            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><clipPath id="r"><circle cx="64" cy="64" r="64"/></clipPath></defs><image href="${safeUrl}" width="128" height="128" preserveAspectRatio="xMidYMid slice" clip-path="url(#r)"/></svg>`;
-            faviconEl.type = 'image/svg+xml';
-            faviconEl.href = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+            // Canvas 크롭용 로드 실패 시(CORS 등) 원본 이미지 URL 유지
+            faviconEl.type = /\.jpe?g(\?|$)/i.test(PORTFOLIO_CONFIG.profileImageUrl) ? 'image/jpeg' : 'image/png';
+            faviconEl.href = PORTFOLIO_CONFIG.profileImageUrl;
           };
           iconImg.src = PORTFOLIO_CONFIG.profileImageUrl;
         }
